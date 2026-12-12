@@ -1303,8 +1303,8 @@
 
 .naija-trust-crest__seal {
   position: relative;
-  width: 84px;
-  height: 84px;
+  width: 68px;
+  height: 68px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1312,8 +1312,8 @@
 
 @media (min-width: 640px) {
   .naija-trust-crest__seal {
-    width: 94px;
-    height: 94px;
+    width: 76px;
+    height: 76px;
   }
 }
 
@@ -1337,8 +1337,8 @@
   top: 52%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 36px;
-  height: 36px;
+  width: 30px;
+  height: 30px;
   object-fit: contain;
   pointer-events: none;
 }
