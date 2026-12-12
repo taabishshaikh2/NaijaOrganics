@@ -1,0 +1,420 @@
+/* ==========================================================================
+   Naija ORGANICS — Mobile Slide-Over Navigation Drawer
+   Scoped to header-drawer & #menu-drawer.naija-mobile-drawer
+   ========================================================================== */
+
+.section-header.menu-open {
+  z-index: 100 !important;
+}
+
+.js header-drawer > details > summary::before,
+.js header-drawer > details[open]:not(.menu-opening) > summary::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  background: rgba(31, 36, 33, 0.52);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  visibility: hidden;
+  z-index: 98;
+  cursor: default;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+header-drawer > details[open].menu-opening > summary::before {
+  opacity: 1;
+  visibility: visible;
+}
+
+#menu-drawer.naija-mobile-drawer {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  bottom: 0 !important;
+  width: min(86vw, 370px) !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  background: #ffffff !important;
+  color: #1f2421;
+  border-radius: 0 16px 16px 0;
+  border-right: 1px solid #eae2da;
+  box-shadow: 12px 0 38px rgba(31, 36, 33, 0.22);
+  z-index: 99 !important;
+  overflow: hidden;
+  padding: 0;
+}
+
+.naija-mnav,
+.naija-mnav * {
+  box-sizing: border-box;
+}
+
+.naija-mnav {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  font-family: var(--naija-font-sans, 'Poppins', sans-serif);
+  background: #ffffff;
+}
+
+/* Sticky Top Header */
+.naija-mnav__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid #eae2da;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.naija-mnav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #1f2421;
+}
+
+.naija-mnav__leaf {
+  width: 18px;
+  height: 18px;
+  color: #4a6d52;
+  flex-shrink: 0;
+}
+
+.naija-mnav__wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  line-height: 1;
+}
+
+.naija-mnav__wordmark-main {
+  font-family: var(--naija-font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: 20px;
+  font-weight: 500;
+  color: #1f2421;
+}
+
+.naija-mnav__wordmark-sub {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: #8d7c68;
+  text-transform: uppercase;
+}
+
+.naija-mnav__close {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background: #fbf9eb;
+  border: 1px solid #eae2da;
+  color: #1f2421;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.naija-mnav__close:hover {
+  background: #eae2da;
+}
+
+.naija-mnav__close svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Scrollable Middle Area */
+.naija-mnav__scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 14px 16px 18px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Search Pill */
+.naija-mnav__search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background: #fbf9eb;
+  border: 1px solid #eae2da;
+  border-radius: 12px;
+  padding: 0 12px;
+  height: 42px;
+  transition: border-color 0.2s ease;
+}
+
+.naija-mnav__search:focus-within {
+  border-color: #4a6d52;
+}
+
+.naija-mnav__search-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #8d7c68;
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+
+.naija-mnav__search-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.naija-mnav__search-input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 12.5px;
+  color: #1f2421;
+  outline: none;
+  box-shadow: none !important;
+  padding: 0;
+}
+
+.naija-mnav__search-input::placeholder {
+  color: #8d7c68;
+}
+
+/* 4-Column Quick Category Strip */
+.naija-mnav__cats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #eae2da;
+}
+
+.naija-mnav__cat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  gap: 5px;
+  min-width: 0;
+}
+
+.naija-mnav__cat-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fbf9eb;
+  border: 1px solid #eae2da;
+  display: block;
+}
+
+.naija-mnav__cat-img img,
+.naija-mnav__cat-img svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.naija-mnav__cat-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #1f2421;
+  text-align: center;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* Navigation List & Accordions */
+.naija-mnav__nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.naija-mnav__row-link,
+.naija-mnav__acc-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 2px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #1f2421;
+  text-decoration: none;
+  cursor: pointer;
+  border-bottom: 1px solid #eae2da;
+  user-select: none;
+  transition: color 0.15s ease;
+}
+
+.naija-mnav__acc.is-open .naija-mnav__acc-trigger {
+  border-bottom-color: transparent;
+  color: #4a6d52;
+}
+
+.naija-mnav__row-link.is-active,
+.naija-mnav__acc-trigger.is-active {
+  color: #4a6d52;
+  font-weight: 600;
+}
+
+.naija-mnav__arrow {
+  width: 15px;
+  height: 15px;
+  color: #8d7c68;
+  flex-shrink: 0;
+}
+
+.naija-mnav__chevron {
+  width: 15px;
+  height: 15px;
+  color: #4a6d52;
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+}
+
+.naija-mnav__acc.is-open .naija-mnav__chevron {
+  transform: rotate(180deg);
+}
+
+.naija-mnav__acc-panel {
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eae2da;
+}
+
+.naija-mnav__acc-panel[hidden] {
+  display: none;
+}
+
+.naija-mnav__child-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.naija-mnav__child-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #fbf9eb;
+  border: 1px solid rgba(234, 226, 218, 0.85);
+  text-decoration: none;
+  color: #1f2421;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.naija-mnav__child-card:hover,
+.naija-mnav__child-card.is-active {
+  border-color: #4a6d52;
+  background: #f4f6eb;
+}
+
+.naija-mnav__child-thumb {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #eae2da;
+  flex-shrink: 0;
+}
+
+.naija-mnav__child-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.naija-mnav__child-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.naija-mnav__child-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: #1f2421;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.naija-mnav__child-meta {
+  font-size: 11px;
+  color: #8d7c68;
+  line-height: 1.2;
+}
+
+/* Sticky Bottom Utility Bar */
+.naija-mnav__footer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px 16px;
+  background: #fbf9eb;
+  border-top: 1px solid #eae2da;
+  flex-shrink: 0;
+}
+
+.naija-mnav__foot-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.naija-mnav__foot-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.naija-mnav__foot-btn--outline {
+  background: #ffffff;
+  border: 1px solid #eae2da;
+  color: #1f2421;
+}
+
+.naija-mnav__foot-btn--outline:hover {
+  border-color: #4a6d52;
+}
+
+.naija-mnav__foot-btn--solid {
+  background: #4a6d52;
+  border: 1px solid #4a6d52;
+  color: #fbf9eb;
+}
+
+.naija-mnav__foot-btn--solid:hover {
+  background: #3b5842;
+}
