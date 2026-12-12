@@ -1111,20 +1111,26 @@
 
 /* Purchase Action Card */
 .naija-purchase-card {
+  --naija-badge-bg: #ffffff;
   border-radius: 16px;
   background: #ffffff;
   border: 1px solid var(--naija-beige);
-  padding: 14px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   box-shadow: 0 6px 22px rgba(31, 36, 33, 0.03);
 }
 
 @media (min-width: 640px) {
   .naija-purchase-card {
-    padding: 16px;
+    padding: 18px;
   }
+}
+
+.naija-purchase-card .naija-trust-strip {
+  padding: 14px 4px 2px;
+  border-top: 1px solid var(--naija-beige);
 }
 
 .naija-qty-row {

@@ -16,6 +16,9 @@
 {%- liquid
   assign curr_sym = cart.currency.symbol | default: '₹'
   assign current_variant = product.selected_or_first_available_variant
+  assign trust_badges_block = section.blocks | where: 'type', 'trust_badges' | first
+  assign buy_buttons_blocks = section.blocks | where: 'type', 'buy_buttons'
+  assign has_buy_buttons = buy_buttons_blocks.size
   assign product_form_id = 'naija-product-form-' | append: section.id
   assign subtitle_text = product.metafields.custom.key_benefit.value | default: section.settings.fallback_subtitle
 
@@ -333,10 +336,15 @@
                         </div>
                       {%- endform -%}
                     </product-form>
+                    {%- if trust_badges_block != blank -%}
+                      {% render 'naija-trust-badges', block: trust_badges_block, is_cosmos: is_cosmos %}
+                    {%- endif -%}
                   </div>
 
                 {%- when 'trust_badges' -%}
-                  {% render 'naija-trust-badges', block: block, is_cosmos: is_cosmos %}
+                  {%- if has_buy_buttons == 0 -%}
+                    {% render 'naija-trust-badges', block: block, is_cosmos: is_cosmos %}
+                  {%- endif -%}
 
                 {%- when 'active_offers' -%}
                   {% render 'naija-pdp-offers', product: product, block: block %}
