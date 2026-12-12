@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "name": "t:sections.header.name",
   "type": "header",
@@ -40,35 +49,39 @@
         "mobile_menu": {
           "type": "mobile_menu",
           "settings": {
-            "menu": "main-menu"
+            "menu": "mobile-menu"
           }
         },
         "cat_hair": {
           "type": "mobile_category",
           "settings": {
             "collection": "shampoo-conditioner-for-hair",
-            "title": "Hair"
+            "title": "Hair",
+            "url": ""
           }
         },
         "cat_skin": {
           "type": "mobile_category",
           "settings": {
             "collection": "face-serum",
-            "title": "Skin"
+            "title": "Skin",
+            "url": ""
           }
         },
         "cat_body": {
           "type": "mobile_category",
           "settings": {
             "collection": "body-wash",
-            "title": "Body"
+            "title": "Body",
+            "url": ""
           }
         },
         "cat_soaps": {
           "type": "mobile_category",
           "settings": {
             "collection": "bathing-soaps",
-            "title": "Soaps"
+            "title": "Soaps",
+            "url": ""
           }
         }
       },
@@ -91,6 +104,9 @@
         "enable_country_selector": true,
         "enable_language_selector": true,
         "mobile_logo_position": "center",
+        "mobile_search_placeholder": "Search cleansers, soaps, concerns...",
+        "mobile_track_order_label": "Track Order",
+        "mobile_track_order_url": "",
         "margin_bottom": 0,
         "padding_top": 8,
         "padding_bottom": 8
@@ -102,4 +118,3 @@
     "header"
   ]
 }
-
