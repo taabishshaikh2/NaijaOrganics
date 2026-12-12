@@ -14,6 +14,7 @@
   <script src="{{ 'naija-pdp.js' | asset_url }}" defer="defer"></script>
 
 {%- liquid
+  assign curr_sym = cart.currency.symbol | default: '₹'
   assign current_variant = product.selected_or_first_available_variant
   assign product_form_id = 'naija-product-form-' | append: section.id
   assign subtitle_text = product.metafields.custom.key_benefit.value | default: section.settings.fallback_subtitle
@@ -120,7 +121,7 @@
                   <div class="naija-price-wrap" {{ block.shopify_attributes }}>
                     <div class="naija-price-line">
                       <span class="naija-price-current" data-naija-price>
-                        {{ current_variant.price | money_without_trailing_zeros }}{% if settings.currency_code_enabled %} {{ cart.currency.iso_code }}{% endif %}
+                        {{ current_variant.price | money_without_trailing_zeros | replace: 'Rs. ', curr_sym | replace: 'Rs.', curr_sym }}{% if settings.currency_code_enabled %} {{ cart.currency.iso_code }}{% endif %}
                       </span>
                       <span
                         class="naija-price-compare"
@@ -128,7 +129,7 @@
                         {% unless show_current_compare %}hidden{% endunless %}
                       >
                         {%- if show_current_compare -%}
-                          {{ current_variant.compare_at_price | money_without_trailing_zeros }}{% if settings.currency_code_enabled %} {{ cart.currency.iso_code }}{% endif %}
+                          {{ current_variant.compare_at_price | money_without_trailing_zeros | replace: 'Rs. ', curr_sym | replace: 'Rs.', curr_sym }}{% if settings.currency_code_enabled %} {{ cart.currency.iso_code }}{% endif %}
                         {%- endif -%}
                       </span>
                       <span
@@ -137,7 +138,7 @@
                         {% unless show_current_compare %}hidden{% endunless %}
                       >
                         {%- if show_current_compare -%}
-                          Save {{ current_savings | money_without_trailing_zeros }}{% if settings.currency_code_enabled %} {{ cart.currency.iso_code }}{% endif %}
+                          Save {{ current_savings | money_without_trailing_zeros | replace: 'Rs. ', curr_sym | replace: 'Rs.', curr_sym }}{% if settings.currency_code_enabled %} {{ cart.currency.iso_code }}{% endif %}
                         {%- endif -%}
                       </span>
                     </div>
@@ -203,11 +204,11 @@
                               </div>
                               <div class="naija-pack-tile__price-row">
                                 <span class="naija-pack-tile__price">
-                                  {{ variant.price | money_without_trailing_zeros }}{% if settings.currency_code_enabled %} {{ cart.currency.iso_code }}{% endif %}
+                                  {{ variant.price | money_without_trailing_zeros | replace: 'Rs. ', curr_sym | replace: 'Rs.', curr_sym }}{% if settings.currency_code_enabled %} {{ cart.currency.iso_code }}{% endif %}
                                 </span>
                                 {%- if v_show_compare -%}
                                   <span class="naija-pack-tile__compare">
-                                    {{ variant.compare_at_price | money_without_trailing_zeros }}{% if settings.currency_code_enabled %} {{ cart.currency.iso_code }}{% endif %}
+                                    {{ variant.compare_at_price | money_without_trailing_zeros | replace: 'Rs. ', curr_sym | replace: 'Rs.', curr_sym }}{% if settings.currency_code_enabled %} {{ cart.currency.iso_code }}{% endif %}
                                   </span>
                                 {%- endif -%}
                               </div>
@@ -339,33 +340,6 @@
 
                 {%- when 'active_offers' -%}
                   {% render 'naija-pdp-offers', product: product, block: block %}
-
-                {%- when 'formula_highlights' -%}
-                  {%- if block.settings.enabled -%}
-                    {%- liquid
-                      assign formula_mf = product.metafields.custom.why_you_ll_love_this
-                      assign formula_html = ''
-                      if formula_mf != blank and formula_mf.value != blank
-                        assign formula_html = formula_mf | metafield_tag
-                      elsif block.settings.rich_text != blank
-                        assign formula_html = block.settings.rich_text
-                      endif
-                      assign formula_plain = formula_html | strip_html | strip
-                    -%}
-                    {%- if formula_plain != blank -%}
-                      <div class="naija-formula-box" {{ block.shopify_attributes }}>
-                        {%- if block.settings.heading != blank -%}
-                          <p class="naija-formula-box__eyebrow">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px;" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
-                            <span>{{ block.settings.heading | escape }}</span>
-                          </p>
-                        {%- endif -%}
-                        <div class="naija-formula-rich">
-                          {{ formula_html }}
-                        </div>
-                      </div>
-                    {%- endif -%}
-                  {%- endif -%}
 
                 {%- when 'description' -%}
                   {%- if product.description != blank -%}
@@ -870,6 +844,7 @@
             { "value": "sulphate_free", "label": "Sulphate Free (Atom)" },
             { "value": "cruelty_free", "label": "Cruelty Free (Bunny)" },
             { "value": "vegan", "label": "Vegan (Leaves)" },
+            { "value": "natural_extracts", "label": "100% Natural Extracts (Mortar)" },
             { "value": "natural", "label": "Botanical Leaf" },
             { "value": "india", "label": "Made in India" },
             { "value": "shipping", "label": "Free Shipping" },
@@ -877,6 +852,27 @@
             { "value": "none", "label": "None" }
           ],
           "default": "ecocert"
+        },
+        {
+          "type": "text",
+          "id": "fallback_label_1",
+          "label": "Fallback Text (when not COSMOS Certified)",
+          "default": "100% Natural Extracts"
+        },
+        {
+          "type": "select",
+          "id": "fallback_icon_1",
+          "label": "Fallback Icon (when not COSMOS Certified)",
+          "options": [
+            { "value": "natural_extracts", "label": "100% Natural Extracts (Mortar)" },
+            { "value": "vegan", "label": "Vegan (Leaves)" },
+            { "value": "natural", "label": "Botanical Leaf" },
+            { "value": "india", "label": "Made in India" },
+            { "value": "shipping", "label": "Free Shipping" },
+            { "value": "shield", "label": "Quality Check" },
+            { "value": "none", "label": "None" }
+          ],
+          "default": "natural_extracts"
         },
         {
           "type": "image_picker",
@@ -978,31 +974,6 @@
           "id": "heading",
           "label": "Heading",
           "default": "Active Offers"
-        }
-      ]
-    },
-    {
-      "type": "formula_highlights",
-      "name": "Formula Highlights",
-      "limit": 1,
-      "settings": [
-        {
-          "type": "checkbox",
-          "id": "enabled",
-          "label": "Show Formula Highlights",
-          "default": true,
-          "info": "Bullet points entered in custom.why_you_ll_love_this render with checkmarks."
-        },
-        {
-          "type": "text",
-          "id": "heading",
-          "label": "Heading",
-          "default": "Why you'll love this"
-        },
-        {
-          "type": "richtext",
-          "id": "rich_text",
-          "label": "Fallback highlights (used if metafield is blank)"
         }
       ]
     },
@@ -1225,7 +1196,6 @@
         { "type": "buy_buttons" },
         { "type": "trust_badges" },
         { "type": "active_offers" },
-        { "type": "formula_highlights" },
         { "type": "share" }
       ]
     }

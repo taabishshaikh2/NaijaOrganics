@@ -1,0 +1,179 @@
+{%- liquid
+  assign made_entry = product.metafields.custom.how_it_is_made.value
+  assign made_images = made_entry.images.value | default: made_entry.images
+-%}
+
+{%- if made_entry != blank and made_images != blank and made_images.size > 0 -%}
+  <div
+    class="naija-pdp{% if section.settings.color_scheme != blank and section.settings.color_scheme != 'scheme-1' %} gradient color-{{ section.settings.color_scheme }}{% endif %}"
+    style="{% render 'naija-pdp-fonts', section: section %}"
+  >
+    {%- style -%}
+      .naija-made-{{ section.id }} {
+        padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+        padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+      }
+      @media (min-width: 750px) {
+        .naija-made-{{ section.id }} {
+          padding-top: {{ section.settings.padding_top }}px;
+          padding-bottom: {{ section.settings.padding_bottom }}px;
+        }
+      }
+    {%- endstyle -%}
+
+    <section
+      class="naija-made-section naija-made-{{ section.id }}"
+      data-naija-made-carousel
+      data-autoscroll-ms="{{ section.settings.autoscroll_seconds | default: 4 | times: 1000 }}"
+      aria-labelledby="naija-made-heading-{{ section.id }}"
+    >
+      <div class="naija-pdp-container{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+        {%- if section.settings.heading != blank -%}
+          <h2 id="naija-made-heading-{{ section.id }}" class="naija-made-section__heading">
+            {{ section.settings.heading | escape }}
+          </h2>
+        {%- endif -%}
+
+        <div class="naija-made-stage">
+          <div class="naija-made-track" data-naija-made-track>
+            {%- for img in made_images -%}
+              <div
+                class="naija-made-slide{% if forloop.first %} is-center{% endif %}"
+                data-naija-made-slide
+                data-index="{{ forloop.index0 }}"
+              >
+                <div class="naija-made-card">
+                  <img
+                    src="{{ img | image_url: width: 900 }}"
+                    srcset="
+                      {{ img | image_url: width: 480 }} 480w,
+                      {{ img | image_url: width: 720 }} 720w,
+                      {{ img | image_url: width: 900 }} 900w
+                    "
+                    sizes="(min-width: 990px) 34vw, (min-width: 640px) 46vw, 76vw"
+                    alt="{{ img.alt | default: section.settings.heading | default: product.title | escape }}"
+                    loading="lazy"
+                    width="{{ img.width | default: 800 }}"
+                    height="{{ img.height | default: 900 }}"
+                  >
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+
+          {%- if made_images.size > 1 -%}
+            <button
+              type="button"
+              class="naija-made-nav naija-made-nav--prev"
+              data-naija-made-prev
+              aria-label="Previous slide"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"/>
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="naija-made-nav naija-made-nav--next"
+              data-naija-made-next
+              aria-label="Next slide"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </button>
+          {%- endif -%}
+        </div>
+      </div>
+    </section>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Naija How It's Made",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "How It’s Made"
+    },
+    {
+      "type": "range",
+      "id": "autoscroll_seconds",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Auto-scroll interval",
+      "default": 4
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Typography (Brand Guide)"
+    },
+    {
+      "type": "select",
+      "id": "heading_font",
+      "label": "Heading font",
+      "options": [
+        { "value": "global", "label": "Use Theme Settings" },
+        { "value": "cormorant_garamond", "label": "Melion / Cormorant Garamond (Serif)" },
+        { "value": "poppins", "label": "Poppins (Sans)" },
+        { "value": "theme_default", "label": "Theme Header Font" }
+      ],
+      "default": "global"
+    },
+    {
+      "type": "select",
+      "id": "body_font",
+      "label": "Body font",
+      "options": [
+        { "value": "global", "label": "Use Theme Settings" },
+        { "value": "poppins", "label": "Poppins (Sans)" },
+        { "value": "cormorant_garamond", "label": "Melion / Cormorant Garamond (Serif)" },
+        { "value": "theme_default", "label": "Theme Body Font" }
+      ],
+      "default": "global"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 56
+    }
+  ],
+  "presets": [
+    {
+      "name": "Naija How It's Made"
+    }
+  ]
+}
+{% endschema %}

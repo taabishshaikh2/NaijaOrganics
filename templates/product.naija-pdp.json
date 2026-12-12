@@ -70,14 +70,6 @@
             "heading": "Active Offers"
           }
         },
-        "formula_highlights": {
-          "type": "formula_highlights",
-          "settings": {
-            "enabled": true,
-            "heading": "Why you'll love this",
-            "rich_text": ""
-          }
-        },
         "share": {
           "type": "share",
           "settings": {
@@ -94,7 +86,6 @@
         "buy_buttons",
         "trust_badges",
         "active_offers",
-        "formula_highlights",
         "share"
       ],
       "settings": {
@@ -122,49 +113,46 @@
         "default_natural_origin_pct": "98.75%"
       }
     },
+    "why_skin_loves": {
+      "type": "naija-why-skin-loves",
+      "settings": {
+        "heading": "Why Skin Loves This",
+        "color_scheme": "scheme-1",
+        "heading_font": "global",
+        "body_font": "global",
+        "padding_top": 48,
+        "padding_bottom": 56
+      }
+    },
     "commitments": {
       "type": "naija-product-commitments",
       "blocks": {
         "pillar_1": {
           "type": "pillar",
           "settings": {
-            "icon": "dermatologically",
-            "title": "Dermatologically Tested"
+            "icon": "cruelty_free",
+            "title": "Cruelty Free"
           }
         },
         "pillar_2": {
           "type": "pillar",
           "settings": {
-            "icon": "formulation",
-            "title": "Clear Formulation"
+            "icon": "vegan",
+            "title": "Vegan"
           }
         },
         "pillar_3": {
           "type": "pillar",
           "settings": {
-            "icon": "sustainable",
-            "title": "Sustainable Craft"
+            "icon": "sulphate_free",
+            "title": "Sulphate Free"
           }
         },
         "pillar_4": {
           "type": "pillar",
           "settings": {
-            "icon": "india",
-            "title": "Made in India"
-          }
-        },
-        "pillar_5": {
-          "type": "pillar",
-          "settings": {
             "icon": "extracts",
             "title": "100% Natural Extracts"
-          }
-        },
-        "pillar_6": {
-          "type": "pillar",
-          "settings": {
-            "icon": "vegan",
-            "title": "100% Vegan"
           }
         }
       },
@@ -172,17 +160,38 @@
         "pillar_1",
         "pillar_2",
         "pillar_3",
-        "pillar_4",
-        "pillar_5",
-        "pillar_6"
+        "pillar_4"
       ],
       "settings": {
         "heading": "Committed to You & Nature",
         "color_scheme": "scheme-1",
         "heading_font": "global",
         "body_font": "global",
-        "padding_top": 40,
-        "padding_bottom": 40
+        "padding_top": 48,
+        "padding_bottom": 52
+      }
+    },
+    "how_its_made": {
+      "type": "naija-how-its-made",
+      "settings": {
+        "heading": "How It’s Made",
+        "autoscroll_seconds": 4,
+        "color_scheme": "scheme-1",
+        "heading_font": "global",
+        "body_font": "global",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "video_section": {
+      "type": "naija-video-section",
+      "settings": {
+        "heading": "Crafted in Small Batches",
+        "color_scheme": "scheme-1",
+        "heading_font": "global",
+        "body_font": "global",
+        "padding_top": 56,
+        "padding_bottom": 56
       }
     },
     "accordions": {
@@ -289,7 +298,8 @@
     "related_routine": {
       "type": "naija-related-routine",
       "settings": {
-        "heading": "Complete Your Daily Routine",
+        "heading": "Complete Your Ritual",
+        "subtitle": "Pair with small-batch botanical essentials for daily nourishment",
         "products_to_show": 4,
         "color_scheme": "scheme-1",
         "heading_font": "global",
@@ -301,7 +311,10 @@
   },
   "order": [
     "main",
+    "why_skin_loves",
     "commitments",
+    "how_its_made",
+    "video_section",
     "accordions",
     "reviews",
     "related_routine"

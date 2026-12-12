@@ -3,51 +3,38 @@
   Respects global Theme Settings:
   - settings.card_style (card | standard)
   - settings.card_color_scheme
-  - settings.badge_position
-  - settings.sale_badge_color_scheme
   - settings.currency_code_enabled
   Accepts:
   - item: {Object} Product object
 {% endcomment %}
 {%- liquid
+  assign curr_sym = cart.currency.symbol | default: '₹'
   assign default_v = item.selected_or_first_available_variant
-  assign badge_label = item.metafields.custom.card_badge.value | default: 'COSMOS Organic'
-  assign badge_lc = badge_label | downcase
-  assign is_forest_badge = false
-  if badge_lc contains 'bestseller'
-    assign is_forest_badge = true
-  endif
   assign card_sub = item.metafields.custom.card_subtitle.value | default: item.metafields.custom.key_benefit.value
-  assign card_rating = item.metafields.reviews.rating.value.rating | default: item.metafields.reviews.rating.value
   assign card_style_class = ''
   if settings.card_style == 'standard'
     assign card_style_class = ' naija-routine-card--standard'
   endif
-  assign badge_pos_slug = settings.badge_position | default: 'top left' | replace: ' ', '-'
 -%}
 <article
   class="naija-routine-card{{ card_style_class }}{% if settings.card_color_scheme != blank and settings.card_color_scheme != 'scheme-1' %} color-{{ settings.card_color_scheme }}{% endif %}"
-  data-sale-scheme="{{ settings.sale_badge_color_scheme | escape }}"
 >
   <a href="{{ item.url }}" class="naija-routine-card__media">
     {%- if item.featured_image -%}
       <img
-        src="{{ item.featured_image | image_url: width: 600 }}"
+        src="{{ item.featured_image | image_url: width: 720 }}"
         alt="{{ item.title | escape }}"
         loading="lazy"
-        width="400"
-        height="400"
+        width="500"
+        height="540"
       >
     {%- else -%}
       {{ 'product-1' | placeholder_svg_tag }}
     {%- endif -%}
-    <span class="naija-routine-card__badge naija-routine-card__badge--pos-{{ badge_pos_slug }}{% if is_forest_badge %} naija-routine-card__badge--forest{% endif %}">
-      {{ badge_label | escape }}
-    </span>
   </a>
 
   <div class="naija-routine-card__body">
-    <div>
+    <div class="naija-routine-card__top">
       <div class="naija-routine-card__meta">
         <span class="naija-routine-card__size">
           {%- unless item.has_only_default_variant -%}
@@ -56,12 +43,6 @@
             {{ item.type | default: 'Organic' | escape }}
           {%- endunless -%}
         </span>
-        {%- if card_rating != blank -%}
-          <span class="naija-routine-card__rating">
-            <svg viewBox="0 0 24 24" fill="#dbb489" style="width: 12px; height: 12px;" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            {{ card_rating | round: 1 }}
-          </span>
-        {%- endif -%}
       </div>
 
       <h3 class="naija-routine-card__title">
@@ -75,7 +56,7 @@
 
     <div class="naija-routine-card__footer">
       <span class="naija-routine-card__price">
-        {{ default_v.price | money_without_trailing_zeros }}{% if settings.currency_code_enabled %} {{ cart.currency.iso_code }}{% endif %}
+        {{ default_v.price | money_without_trailing_zeros | replace: 'Rs. ', curr_sym | replace: 'Rs.', curr_sym }}{% if settings.currency_code_enabled %} {{ cart.currency.iso_code }}{% endif %}
       </span>
       <button
         type="button"

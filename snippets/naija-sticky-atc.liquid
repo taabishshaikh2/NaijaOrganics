@@ -4,6 +4,7 @@
   - current_variant: {Object}
   - shipping_text: {String}
 {% endcomment %}
+{%- assign curr_sym = cart.currency.symbol | default: '₹' -%}
 <div
   class="naija-sticky-atc"
   role="region"
@@ -31,7 +32,7 @@
 
     <div class="naija-sticky-atc__row">
       <div class="naija-sticky-atc__price" data-naija-sticky-price>
-        {{ current_variant.price | money_without_trailing_zeros }}{% if settings.currency_code_enabled %} {{ cart.currency.iso_code }}{% endif %}
+        {{ current_variant.price | money_without_trailing_zeros | replace: 'Rs. ', curr_sym | replace: 'Rs.', curr_sym }}{% if settings.currency_code_enabled %} {{ cart.currency.iso_code }}{% endif %}
       </div>
 
       <div class="naija-sticky-atc__actions">

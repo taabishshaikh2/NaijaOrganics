@@ -33,7 +33,9 @@
         assign render_slot = false
       endif
       if require_cosmos and is_cosmos != true
-        assign render_slot = false
+        assign badge_label = block.settings.fallback_label_1 | default: '100% Natural Extracts'
+        assign badge_icon = block.settings.fallback_icon_1 | default: 'natural_extracts'
+        assign badge_img = blank
       endif
       if badge_label == blank and badge_icon == 'none' and badge_img == blank
         assign render_slot = false
@@ -119,6 +121,14 @@
                     <path d="M55 66 C55 55.5 61 49.5 72 50.5 C71 59.5 65.5 66 55 66 Z" />
                     <path d="M55 66 L44.5 54.5 M55 66 L66.5 55" />
                     <path d="M48 58.2 H51.5 M62 59.2 H58.5" />
+                  </g>
+                {%- when 'natural_extracts' -%}
+                  <g stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M40 58 H70 C70 67.5 63.5 74 55 74 C46.5 74 40 67.5 40 58 Z" />
+                    <path d="M47.5 74 L46 77.5 H64 L62.5 74" />
+                    <path d="M58.5 58 L66.5 45.5 C67.3 44.3 69.3 45.5 68.5 46.8 L62 58" />
+                    <circle cx="49" cy="51.5" r="2.1" />
+                    <circle cx="54.2" cy="47.2" r="1.4" />
                   </g>
                 {%- when 'natural' -%}
                   <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">

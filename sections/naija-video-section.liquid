@@ -1,0 +1,154 @@
+{%- assign video_obj = product.metafields.custom.video_section.value -%}
+
+{%- if video_obj != blank -%}
+  <div
+    class="naija-pdp{% if section.settings.color_scheme != blank and section.settings.color_scheme != 'scheme-1' %} gradient color-{{ section.settings.color_scheme }}{% endif %}"
+    style="{% render 'naija-pdp-fonts', section: section %}"
+  >
+    {%- style -%}
+      .naija-video-{{ section.id }} {
+        padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+        padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+      }
+      @media (min-width: 750px) {
+        .naija-video-{{ section.id }} {
+          padding-top: {{ section.settings.padding_top }}px;
+          padding-bottom: {{ section.settings.padding_bottom }}px;
+        }
+      }
+    {%- endstyle -%}
+
+    <section
+      class="naija-video-section naija-video-{{ section.id }}"
+      aria-labelledby="naija-video-heading-{{ section.id }}"
+    >
+      <div class="naija-pdp-container{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+        {%- if section.settings.heading != blank -%}
+          <h2 id="naija-video-heading-{{ section.id }}" class="naija-video-section__heading">
+            {{ section.settings.heading | escape }}
+          </h2>
+        {%- endif -%}
+
+        <div
+          class="naija-video-player"
+          data-naija-video-player
+          role="group"
+          aria-label="{{ section.settings.heading | default: 'Product video' | escape }}"
+        >
+          {{
+            video_obj
+            | video_tag:
+              image_size: '1200x',
+              autoplay: true,
+              loop: true,
+              muted: true,
+              controls: false,
+              playsinline: true
+          }}
+
+          <button
+            type="button"
+            class="naija-video-btn naija-video-btn--center"
+            data-naija-video-play
+            aria-label="Play video"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="8 5 19 12 8 19 8 5"/>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="naija-video-btn naija-video-btn--corner"
+            data-naija-video-pause
+            aria-label="Pause video"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <rect x="7" y="5" width="3.5" height="14" rx="1"/>
+              <rect x="13.5" y="5" width="3.5" height="14" rx="1"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Naija Product Video",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Crafted in Small Batches"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Typography (Brand Guide)"
+    },
+    {
+      "type": "select",
+      "id": "heading_font",
+      "label": "Heading font",
+      "options": [
+        { "value": "global", "label": "Use Theme Settings" },
+        { "value": "cormorant_garamond", "label": "Melion / Cormorant Garamond (Serif)" },
+        { "value": "poppins", "label": "Poppins (Sans)" },
+        { "value": "theme_default", "label": "Theme Header Font" }
+      ],
+      "default": "global"
+    },
+    {
+      "type": "select",
+      "id": "body_font",
+      "label": "Body font",
+      "options": [
+        { "value": "global", "label": "Use Theme Settings" },
+        { "value": "poppins", "label": "Poppins (Sans)" },
+        { "value": "cormorant_garamond", "label": "Melion / Cormorant Garamond (Serif)" },
+        { "value": "theme_default", "label": "Theme Body Font" }
+      ],
+      "default": "global"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 56
+    }
+  ],
+  "presets": [
+    {
+      "name": "Naija Product Video"
+    }
+  ]
+}
+{% endschema %}

@@ -310,8 +310,17 @@
       );
     }
 
-    // Lightbox
+    // Lightbox (portal to document.body so sticky column stacking contexts never clip it)
     if (!isQuickAdd && zoomBtn && lightbox && lightboxImg && imageZoomMode !== 'none') {
+      if (lightbox.id) {
+        document.querySelectorAll('body > [data-naija-lightbox]').forEach((stale) => {
+          if (stale !== lightbox && stale.id === lightbox.id) stale.remove();
+        });
+      }
+      if (lightbox.parentNode !== document.body) {
+        document.body.appendChild(lightbox);
+      }
+
       zoomBtn.addEventListener('click', () => {
         const currentSlide = slides[activeSlideIndex];
         if (!currentSlide || currentSlide.dataset.slideType !== 'image') return;
@@ -320,10 +329,12 @@
         lightboxImg.src = img.dataset.zoomSrc || img.currentSrc || img.src;
         lightboxImg.alt = img.alt || '';
         lightbox.hidden = false;
+        document.body.style.overflow = 'hidden';
       });
 
       const closeLightbox = () => {
         lightbox.hidden = true;
+        document.body.style.overflow = '';
       };
       if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
       lightbox.addEventListener('click', (e) => {
@@ -597,9 +608,140 @@
     });
   }
 
+  function initMadeCarousel(scope) {
+    (scope || document).querySelectorAll('[data-naija-made-carousel]').forEach((section) => {
+      if (section.dataset.naijaBound === 'true') return;
+      section.dataset.naijaBound = 'true';
+
+      const slides = Array.from(section.querySelectorAll('[data-naija-made-slide]'));
+      if (!slides.length) return;
+
+      const prevBtn = section.querySelector('[data-naija-made-prev]');
+      const nextBtn = section.querySelector('[data-naija-made-next]');
+      const intervalMs = Math.max(2000, Number(section.dataset.autoscrollMs) || 4000);
+      let activeIndex = 0;
+      let timerId = null;
+
+      const render = () => {
+        const count = slides.length;
+        const prevIdx = (activeIndex - 1 + count) % count;
+        const nextIdx = (activeIndex + 1) % count;
+
+        slides.forEach((slide, idx) => {
+          slide.classList.remove('is-prev', 'is-center', 'is-next', 'is-hidden');
+          if (idx === activeIndex) {
+            slide.classList.add('is-center');
+          } else if (count >= 3 && idx === prevIdx) {
+            slide.classList.add('is-prev');
+          } else if (count >= 2 && idx === nextIdx) {
+            slide.classList.add('is-next');
+          } else {
+            slide.classList.add('is-hidden');
+          }
+        });
+      };
+
+      const stopTimer = () => {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      };
+
+      const startTimer = () => {
+        stopTimer();
+        if (slides.length <= 1) return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        timerId = setInterval(() => {
+          activeIndex = (activeIndex + 1) % slides.length;
+          render();
+        }, intervalMs);
+      };
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          activeIndex = (activeIndex - 1 + slides.length) % slides.length;
+          render();
+          startTimer();
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          activeIndex = (activeIndex + 1) % slides.length;
+          render();
+          startTimer();
+        });
+      }
+
+      slides.forEach((slide, idx) => {
+        slide.addEventListener('click', () => {
+          if (idx === activeIndex) return;
+          activeIndex = idx;
+          render();
+          startTimer();
+        });
+      });
+
+      section.addEventListener('mouseenter', stopTimer);
+      section.addEventListener('mouseleave', startTimer);
+      section.addEventListener('focusin', stopTimer);
+      section.addEventListener('focusout', startTimer);
+
+      render();
+      startTimer();
+    });
+  }
+
+  function initVideoPlayers(scope) {
+    (scope || document).querySelectorAll('[data-naija-video-player]').forEach((wrap) => {
+      if (wrap.dataset.naijaBound === 'true') return;
+      wrap.dataset.naijaBound = 'true';
+
+      const video = wrap.querySelector('video');
+      if (!video) return;
+
+      video.muted = true;
+      video.playsInline = true;
+      video.loop = true;
+
+      const syncState = () => {
+        wrap.classList.toggle('is-paused', video.paused);
+      };
+
+      const togglePlay = () => {
+        if (video.paused) {
+          const playPromise = video.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => syncState());
+          }
+        } else {
+          video.pause();
+        }
+      };
+
+      video.addEventListener('play', syncState);
+      video.addEventListener('pause', syncState);
+      wrap.addEventListener('click', (e) => {
+        e.preventDefault();
+        togglePlay();
+      });
+
+      // Attempt autoplay cleanly if browser deferred it
+      if (video.paused) {
+        const p = video.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => syncState());
+        }
+      }
+      syncState();
+    });
+  }
+
   function boot(scope) {
     (scope || document).querySelectorAll('[data-naija-pdp-root]').forEach(initNaijaPdp);
     initAccordions(scope);
+    initMadeCarousel(scope);
+    initVideoPlayers(scope);
     initRoutineSection(scope);
     enhanceJudgemeBadges(scope);
   }
