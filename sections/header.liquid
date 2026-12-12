@@ -158,7 +158,7 @@
   -%}
   <header class="header header--{{ section.settings.logo_position }} header--mobile-{{ section.settings.mobile_logo_position }} page-width{% if section.settings.menu_type_desktop == 'drawer' %} drawer-menu{% endif %}{% if section.settings.menu != blank %} header--has-menu{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if social_links %} header--has-social{% endif %}{% if shop.customer_accounts_enabled %} header--has-account{% endif %}{% if localization_forms %} header--has-localizations{% endif %}">
     {%- liquid
-      if section.settings.menu != blank or section.settings.mobile_menu != blank
+      if section.settings.menu != blank or section.settings.mobile_menu_handle != blank
         render 'header-drawer'
       endif
 
@@ -644,10 +644,10 @@
       "label": "t:sections.header.settings.mobile_logo_position.label"
     },
     {
-      "type": "link_list",
-      "id": "mobile_menu",
-      "label": "Mobile drawer menu",
-      "info": "Optional dedicated menu for the mobile drawer. Defaults to Main menu if left blank."
+      "type": "text",
+      "id": "mobile_menu_handle",
+      "label": "Mobile drawer menu handle (optional)",
+      "info": "Enter a Navigation menu handle (e.g. mobile-menu) to use a separate mobile menu. Defaults to Main menu if blank."
     },
     {
       "type": "text",

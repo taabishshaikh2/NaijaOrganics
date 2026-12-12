@@ -7,7 +7,11 @@
   {% render 'header-drawer' %}
 {% endcomment %}
 {%- liquid
-  assign drawer_menu = section.settings.mobile_menu | default: section.settings.menu
+  assign custom_mobile_handle = section.settings.mobile_menu_handle | strip
+  assign drawer_menu = section.settings.menu
+  if custom_mobile_handle != blank and linklists[custom_mobile_handle] != blank
+    assign drawer_menu = linklists[custom_mobile_handle]
+  endif
   assign curr_sym = cart.currency.symbol | default: '₹'
   assign category_blocks = section.blocks | where: 'type', 'mobile_category'
 -%}
@@ -32,7 +36,7 @@
         {%- comment -%} Top Drawer Header {%- endcomment -%}
         <div class="naija-mnav__top">
           <a href="{{ routes.root_url }}" class="naija-mnav__brand" aria-label="{{ shop.name | escape }}">
-            <svg class="naija-mnav__leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="naija-mnav__leaf" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
               <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
             </svg>
@@ -49,7 +53,7 @@
             data-naija-mnav-close
             aria-label="{{ 'accessibility.close' | t }}"
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
               <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
             </svg>
           </a>
