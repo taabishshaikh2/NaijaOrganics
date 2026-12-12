@@ -1,0 +1,1234 @@
+<section
+  id="MainProduct-{{ section.id }}"
+  class="section-{{ section.id }}-padding{% if section.settings.color_scheme != blank and section.settings.color_scheme != 'scheme-1' %} gradient color-{{ section.settings.color_scheme }}{% endif %}"
+  data-section="{{ section.id }}"
+>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  {{ 'naija-pdp.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'naija-pdp.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign product_form_id = 'naija-product-form-' | append: section.id
+  assign subtitle_text = product.metafields.custom.key_benefit.value | default: section.settings.fallback_subtitle
+
+  assign is_cosmos = false
+  if product.metafields.custom.cosmos_certified.value == true
+    assign is_cosmos = true
+  endif
+
+  assign rating_val = product.metafields.reviews.rating.value.rating | default: product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count.value | default: 0 | plus: 0
+
+  assign variant_title_lc = current_variant.title | downcase
+  assign current_is_multipack = false
+  if variant_title_lc contains '×' or variant_title_lc contains 'duo' or variant_title_lc contains 'trio' or variant_title_lc contains 'pack' or variant_title_lc contains 'combo' or variant_title_lc contains 'set' or variant_title_lc contains '2 x' or variant_title_lc contains '3 x'
+    assign current_is_multipack = true
+  endif
+
+  assign show_current_compare = false
+  if current_is_multipack and current_variant.compare_at_price > current_variant.price
+    assign show_current_compare = true
+    assign current_savings = current_variant.compare_at_price | minus: current_variant.price
+  endif
+-%}
+
+<div
+  class="naija-pdp product{% if section.settings.color_scheme != blank and section.settings.color_scheme != 'scheme-1' %} gradient color-{{ section.settings.color_scheme }}{% endif %}"
+  style="{% render 'naija-pdp-fonts', section: section %}"
+  data-naija-pdp-root
+  data-section-id="{{ section.id }}"
+>
+  {%- style -%}
+    .naija-pdp-hero-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    }
+    @media (min-width: 750px) {
+      .naija-pdp-hero-{{ section.id }} {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+  {%- endstyle -%}
+
+  <div class="naija-pdp-hero naija-pdp-hero-{{ section.id }}">
+    <div class="naija-pdp-container">
+      <div
+        class="
+          naija-pdp-split
+          naija-pdp-split--media-{{ section.settings.media_size | default: 'medium' }}
+          naija-pdp-split--pos-{{ section.settings.media_position | default: 'left' }}
+          {% if section.settings.enable_sticky_info %}naija-pdp-split--sticky{% endif %}
+        "
+      >
+        {%- comment -%} Media Gallery Column {%- endcomment -%}
+        <div class="naija-pdp-media-col">
+          {% render 'naija-pdp-gallery', product: product, section: section, current_variant: current_variant %}
+        </div>
+
+        {%- comment -%} Buy Box Column (Sense-Compatible Dynamic Blocks) {%- endcomment -%}
+        <div class="naija-pdp-info-col naija-buybox-sticky">
+          <div class="naija-buybox{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+            {%- for block in section.blocks -%}
+              {%- case block.type -%}
+                {%- when '@app' -%}
+                  <div class="naija-rating-row naija-app-block" {{ block.shopify_attributes }}>
+                    {% render block %}
+                  </div>
+
+                {%- when 'text' -%}
+                  {%- assign text_plain = block.settings.text | strip_html | strip -%}
+                  {%- if text_plain != blank -%}
+                    <p
+                      class="naija-text-block{% if block.settings.text_style == 'uppercase' %} naija-text-block--uppercase{% elsif block.settings.text_style == 'subtitle' %} naija-text-block--subtitle{% endif %}"
+                      {{ block.shopify_attributes }}
+                    >
+                      {{- block.settings.text -}}
+                    </p>
+                  {%- endif -%}
+
+                {%- when 'title' -%}
+                  <div {{ block.shopify_attributes }}>
+                    <h1 class="naija-buybox__title">{{ product.title | escape }}</h1>
+                    {%- assign block_subtitle = block.settings.subtitle | default: subtitle_text -%}
+                    {%- if block.settings.show_subtitle and block_subtitle != blank -%}
+                      <p class="naija-buybox__subtitle">{{ block_subtitle | escape }}</p>
+                    {%- endif -%}
+                  </div>
+
+                {%- when 'rating' -%}
+                  {%- if rating_count > 0 -%}
+                    <div class="naija-rating-row" {{ block.shopify_attributes }}>
+                      <a href="#reviews" class="naija-rating-pill" aria-label="Jump to customer reviews">
+                        <span class="naija-stars" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="currentColor" style="width: 14px; height: 14px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </span>
+                        <span class="naija-rating-pill__score">{{ rating_val | round: 1 }}</span>
+                        <span class="naija-rating-pill__count">({{ rating_count }})</span>
+                      </a>
+                    </div>
+                  {%- endif -%}
+
+                {%- when 'price' -%}
+                  <div class="naija-price-wrap" {{ block.shopify_attributes }}>
+                    <div class="naija-price-line">
+                      <span class="naija-price-current" data-naija-price>
+                        {{ current_variant.price | money_without_trailing_zeros }}{% if settings.currency_code_enabled %} {{ cart.currency.iso_code }}{% endif %}
+                      </span>
+                      <span
+                        class="naija-price-compare"
+                        data-naija-compare
+                        {% unless show_current_compare %}hidden{% endunless %}
+                      >
+                        {%- if show_current_compare -%}
+                          {{ current_variant.compare_at_price | money_without_trailing_zeros }}{% if settings.currency_code_enabled %} {{ cart.currency.iso_code }}{% endif %}
+                        {%- endif -%}
+                      </span>
+                      <span
+                        class="naija-price-save{% if settings.sale_badge_color_scheme != blank and settings.sale_badge_color_scheme != 'scheme-5' %} color-{{ settings.sale_badge_color_scheme }}{% endif %}"
+                        data-naija-save
+                        {% unless show_current_compare %}hidden{% endunless %}
+                      >
+                        {%- if show_current_compare -%}
+                          Save {{ current_savings | money_without_trailing_zeros }}{% if settings.currency_code_enabled %} {{ cart.currency.iso_code }}{% endif %}
+                        {%- endif -%}
+                      </span>
+                    </div>
+                    {%- if block.settings.show_mrp_badge -%}
+                      <p class="naija-mrp-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                          <path d="m9 12 2 2 4-4"/>
+                        </svg>
+                        <span>{{ block.settings.mrp_text | default: 'MRP inclusive of all taxes' | escape }}</span>
+                      </p>
+                    {%- endif -%}
+                  </div>
+
+                {%- when 'variant_picker' -%}
+                  {%- unless product.has_only_default_variant -%}
+                    <div class="naija-pack-section" {{ block.shopify_attributes }}>
+                      {%- if block.settings.picker_type == 'naija_tiles' -%}
+                        <div class="naija-pack-header">
+                          <span class="naija-pack-label">{{ block.settings.label | default: 'Choose Pack Size' | escape }}</span>
+                          <span class="naija-pack-selected-name" data-naija-selected-label>
+                            {{ current_variant.title | escape }}
+                          </span>
+                        </div>
+
+                        <div class="naija-pack-grid" role="radiogroup" aria-label="Pack size">
+                          {%- for variant in product.variants -%}
+                            {%- liquid
+                              assign v_title_lc = variant.title | downcase
+                              assign v_is_multi = false
+                              if v_title_lc contains '×' or v_title_lc contains 'duo' or v_title_lc contains 'trio' or v_title_lc contains 'pack' or v_title_lc contains 'combo' or v_title_lc contains 'set' or v_title_lc contains '2 x' or v_title_lc contains '3 x'
+                                assign v_is_multi = true
+                              endif
+
+                              if v_is_multi
+                                if v_title_lc contains 'trio' or v_title_lc contains '3 x' or v_title_lc contains '3×' or v_title_lc contains '× 3' or v_title_lc contains 'x 3' or v_title_lc contains 'pack of 3' or v_title_lc contains 'pack of 4' or v_title_lc contains '4 ' or v_title_lc contains 'free'
+                                  assign v_sub = 'Best Value'
+                                elsif v_title_lc contains 'duo' or v_title_lc contains '2 x' or v_title_lc contains '2×' or v_title_lc contains '× 2' or v_title_lc contains 'x 2' or v_title_lc contains 'pack of 2'
+                                  assign v_sub = 'Duo Pack'
+                                else
+                                  assign v_sub = 'Value Pack'
+                                endif
+                              else
+                                assign v_sub = 'Single'
+                              endif
+
+                              assign v_show_compare = false
+                              if v_is_multi and variant.compare_at_price > variant.price
+                                assign v_show_compare = true
+                              endif
+                            -%}
+                            <button
+                              type="button"
+                              role="radio"
+                              aria-checked="{% if variant.id == current_variant.id %}true{% else %}false{% endif %}"
+                              data-naija-pack-tile
+                              data-variant-id="{{ variant.id }}"
+                              class="naija-pack-tile{% if variant.id == current_variant.id %} is-active{% endif %}{% unless variant.available %} is-sold-out{% endunless %}"
+                            >
+                              <div>
+                                <p class="naija-pack-tile__title">{{ variant.title | escape }}</p>
+                                <p class="naija-pack-tile__sub">{{ v_sub | escape }}</p>
+                              </div>
+                              <div class="naija-pack-tile__price-row">
+                                <span class="naija-pack-tile__price">
+                                  {{ variant.price | money_without_trailing_zeros }}{% if settings.currency_code_enabled %} {{ cart.currency.iso_code }}{% endif %}
+                                </span>
+                                {%- if v_show_compare -%}
+                                  <span class="naija-pack-tile__compare">
+                                    {{ variant.compare_at_price | money_without_trailing_zeros }}{% if settings.currency_code_enabled %} {{ cart.currency.iso_code }}{% endif %}
+                                  </span>
+                                {%- endif -%}
+                              </div>
+                            </button>
+                          {%- endfor -%}
+                        </div>
+                      {%- elsif block.settings.picker_type == 'dropdown' -%}
+                        {%- for option in product.options_with_values -%}
+                          <div class="naija-pack-header">
+                            <label class="naija-pack-label" for="Option-{{ section.id }}-{{ forloop.index0 }}">
+                              {{ option.name | escape }}
+                            </label>
+                          </div>
+                          <select
+                            id="Option-{{ section.id }}-{{ forloop.index0 }}"
+                            class="naija-variant-select"
+                            data-naija-variant-select
+                            data-naija-option-index="{{ forloop.index0 }}"
+                          >
+                            {%- for value in option.values -%}
+                              <option value="{{ value | escape }}"{% if option.selected_value == value %} selected="selected"{% endif %}>
+                                {{ value | escape }}
+                              </option>
+                            {%- endfor -%}
+                          </select>
+                        {%- endfor -%}
+                      {%- else -%}
+                        {%- for option in product.options_with_values -%}
+                          <div class="naija-pack-header">
+                            <span class="naija-pack-label">{{ option.name | escape }}</span>
+                          </div>
+                          <div class="naija-variant-pills" data-naija-option-index="{{ forloop.index0 }}">
+                            {%- for value in option.values -%}
+                              {%- assign radio_id = section.id | append: '-' | append: option.position | append: '-' | append: forloop.index0 -%}
+                              <input
+                                type="radio"
+                                id="{{ radio_id }}"
+                                name="option-{{ option.position }}-{{ section.id }}"
+                                value="{{ value | escape }}"
+                                class="naija-variant-pill-input"
+                                data-naija-variant-option
+                                {% if option.selected_value == value %}checked{% endif %}
+                              >
+                              <label class="naija-variant-pill-label" for="{{ radio_id }}">
+                                {{ value | escape }}
+                              </label>
+                            {%- endfor -%}
+                          </div>
+                        {%- endfor -%}
+                      {%- endif -%}
+                    </div>
+                  {%- endunless -%}
+
+                {%- when 'quantity_selector' -%}
+                  <div class="naija-qty-row" {{ block.shopify_attributes }}>
+                    <span class="naija-qty-label">Quantity</span>
+
+                    <div class="naija-qty-capsule">
+                      <button
+                        type="button"
+                        class="naija-qty-btn"
+                        data-naija-qty-minus
+                        aria-label="Decrease quantity"
+                        disabled
+                      >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width: 14px; height: 14px;" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                      </button>
+                      <span class="naija-qty-value" data-naija-qty-value aria-live="polite">1</span>
+                      <button
+                        type="button"
+                        class="naija-qty-btn"
+                        data-naija-qty-plus
+                        aria-label="Increase quantity"
+                      >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width: 14px; height: 14px;" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                {%- when 'buy_buttons' -%}
+                  <div class="naija-purchase-card" {{ block.shopify_attributes }}>
+                    <product-form class="product-form" data-hide-errors="false" data-section-id="{{ section.id }}">
+                      <div class="product-form__error-message-wrapper" role="alert" hidden>
+                        <span class="product-form__error-message"></span>
+                      </div>
+
+                      {%- form 'product', product, id: product_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                        <input
+                          type="hidden"
+                          name="id"
+                          value="{{ current_variant.id }}"
+                          {% unless current_variant.available %}disabled{% endunless %}
+                          class="product-variant-id"
+                        >
+                        <input type="hidden" name="quantity" value="1">
+
+                        <div class="naija-desktop-ctas">
+                          <button
+                            type="submit"
+                            name="add"
+                            data-naija-desktop-atc
+                            class="naija-btn-atc naija-btn-shimmer"
+                            {% unless current_variant.available %}disabled aria-disabled="true"{% endunless %}
+                          >
+                            <span data-naija-atc-text>
+                              {%- if current_variant.available -%}Add to Cart{%- else -%}Sold Out{%- endif -%}
+                            </span>
+                            {%- render 'loading-spinner' -%}
+                          </button>
+
+                          {%- if block.settings.show_dynamic_checkout -%}
+                            <button
+                              type="button"
+                              data-naija-buy-now
+                              data-gokwik-no-decorate="true"
+                              class="naija-btn-buy"
+                              {% unless current_variant.available %}disabled{% endunless %}
+                            >
+                              Buy It Now
+                            </button>
+                          {%- endif -%}
+                        </div>
+                      {%- endform -%}
+                    </product-form>
+                  </div>
+
+                {%- when 'trust_badges' -%}
+                  {% render 'naija-trust-badges', block: block, is_cosmos: is_cosmos %}
+
+                {%- when 'active_offers' -%}
+                  {% render 'naija-pdp-offers', product: product, block: block %}
+
+                {%- when 'formula_highlights' -%}
+                  {%- if block.settings.enabled -%}
+                    {%- liquid
+                      assign formula_mf = product.metafields.custom.why_you_ll_love_this
+                      assign formula_html = ''
+                      if formula_mf != blank and formula_mf.value != blank
+                        assign formula_html = formula_mf | metafield_tag
+                      elsif block.settings.rich_text != blank
+                        assign formula_html = block.settings.rich_text
+                      endif
+                      assign formula_plain = formula_html | strip_html | strip
+                    -%}
+                    {%- if formula_plain != blank -%}
+                      <div class="naija-formula-box" {{ block.shopify_attributes }}>
+                        {%- if block.settings.heading != blank -%}
+                          <p class="naija-formula-box__eyebrow">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px;" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+                            <span>{{ block.settings.heading | escape }}</span>
+                          </p>
+                        {%- endif -%}
+                        <div class="naija-formula-rich">
+                          {{ formula_html }}
+                        </div>
+                      </div>
+                    {%- endif -%}
+                  {%- endif -%}
+
+                {%- when 'description' -%}
+                  {%- if product.description != blank -%}
+                    <div class="naija-buybox-description rte quick-add-hidden" {{ block.shopify_attributes }}>
+                      {{ product.description }}
+                    </div>
+                  {%- endif -%}
+
+                {%- when 'collapsible_tab' -%}
+                  {%- capture tab_body -%}
+                    {{ block.settings.content }}
+                    {{ block.settings.page.content }}
+                  {%- endcapture -%}
+                  {%- assign tab_plain = tab_body | strip_html | strip -%}
+                  {%- if tab_plain != blank -%}
+                    <details class="naija-buybox-accordion quick-add-hidden" {{ block.shopify_attributes }}>
+                      <summary>
+                        <span>{{ block.settings.heading | default: block.settings.page.title | escape }}</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px;" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                      </summary>
+                      <div class="naija-buybox-accordion__content rte">
+                        {{ tab_body }}
+                      </div>
+                    </details>
+                  {%- endif -%}
+
+                {%- when 'share' -%}
+                  <div class="naija-share-wrap" {{ block.shopify_attributes }}>
+                    {%- assign share_url = product.selected_variant.url | default: product.url | prepend: request.origin -%}
+                    {% render 'share-button', block: block, share_link: share_url %}
+                  </div>
+
+                {%- when 'sku' -%}
+                  <p
+                    class="naija-sku{% if block.settings.text_style == 'uppercase' %} naija-text-block--uppercase{% elsif block.settings.text_style == 'subtitle' %} naija-text-block--subtitle{% endif %}"
+                    data-naija-sku
+                    {% if current_variant.sku == blank %}hidden{% endif %}
+                    {{ block.shopify_attributes }}
+                  >
+                    SKU: {{ current_variant.sku | escape }}
+                  </p>
+
+                {%- when 'inventory' -%}
+                  <p
+                    class="naija-inventory{% if block.settings.text_style == 'uppercase' %} naija-text-block--uppercase{% elsif block.settings.text_style == 'subtitle' %} naija-text-block--subtitle{% endif %}"
+                    {{ block.shopify_attributes }}
+                  >
+                    {%- if current_variant.inventory_management == 'shopify' -%}
+                      {%- if current_variant.inventory_quantity > 0 -%}
+                        {%- if current_variant.inventory_quantity <= block.settings.inventory_threshold -%}
+                          {%- if block.settings.show_inventory_quantity -%}
+                            Low stock — {{ current_variant.inventory_quantity }} left
+                          {%- else -%}
+                            Low stock
+                          {%- endif -%}
+                        {%- else -%}
+                          {%- if block.settings.show_inventory_quantity -%}
+                            In stock ({{ current_variant.inventory_quantity }} available)
+                          {%- else -%}
+                            In stock
+                          {%- endif -%}
+                        {%- endif -%}
+                      {%- else -%}
+                        {%- if current_variant.inventory_policy == 'continue' -%}
+                          Pre-order available
+                        {%- else -%}
+                          Out of stock
+                        {%- endif -%}
+                      {%- endif -%}
+                    {%- endif -%}
+                  </p>
+
+                {%- when 'icon-with-text' -%}
+                  <div
+                    class="naija-icon-with-text{% if block.settings.layout == 'vertical' %} naija-icon-with-text--vertical{% endif %}"
+                    {{ block.shopify_attributes }}
+                  >
+                    {% render 'icon-with-text', block: block %}
+                  </div>
+
+                {%- when 'custom_liquid' -%}
+                  {%- assign rendered_liquid = block.settings.custom_liquid | strip -%}
+                  {%- if rendered_liquid != blank -%}
+                    <div {{ block.shopify_attributes }}>
+                      {{ rendered_liquid }}
+                    </div>
+                  {%- endif -%}
+              {%- endcase -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} Mobile Sticky Bottom Dock (< 990px) {%- endcomment -%}
+  {% render 'naija-sticky-atc', current_variant: current_variant, shipping_text: section.settings.sticky_shipping_text %}
+
+  {%- comment -%} Product Variant JSON for Instant Client Sync {%- endcomment -%}
+  <script type="application/json" data-naija-product-json>
+    {
+      "currencySymbol": {{ cart.currency.symbol | default: '₹' | json }},
+      "currencyCodeEnabled": {{ settings.currency_code_enabled | json }},
+      "currencyIso": {{ cart.currency.iso_code | json }},
+      "initialVariantId": {{ current_variant.id | json }},
+      "variants": [
+        {%- for variant in product.variants -%}
+          {%- liquid
+            assign v_title_lc = variant.title | downcase
+            assign v_is_multi = false
+            if v_title_lc contains '×' or v_title_lc contains 'duo' or v_title_lc contains 'trio' or v_title_lc contains 'pack' or v_title_lc contains 'combo' or v_title_lc contains 'set' or v_title_lc contains '2 x' or v_title_lc contains '3 x'
+              assign v_is_multi = true
+            endif
+
+            assign slide_idx = -1
+            if variant.featured_media
+              for m in product.media
+                if m.id == variant.featured_media.id
+                  assign slide_idx = forloop.index0
+                  break
+                endif
+              endfor
+            endif
+          -%}
+          {
+            "id": {{ variant.id | json }},
+            "title": {{ variant.title | json }},
+            "options": {{ variant.options | json }},
+            "sku": {{ variant.sku | json }},
+            "price": {{ variant.price | json }},
+            "compareAtPrice": {{ variant.compare_at_price | json }},
+            "available": {{ variant.available | json }},
+            "isMultiPack": {{ v_is_multi | json }},
+            "featuredMediaId": {{ variant.featured_media.id | json }},
+            "slideIndex": {{ slide_idx | json }}
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+</div>
+</section>
+
+{% schema %}
+{
+  "name": "Naija Product Hero",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_info",
+      "default": true,
+      "label": "Enable sticky content on desktop"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Typography (Brand Guide)"
+    },
+    {
+      "type": "select",
+      "id": "heading_font",
+      "label": "Heading font",
+      "options": [
+        { "value": "global", "label": "Use Theme Settings" },
+        { "value": "cormorant_garamond", "label": "Melion / Cormorant Garamond (Serif)" },
+        { "value": "poppins", "label": "Poppins (Sans)" },
+        { "value": "theme_default", "label": "Theme Header Font" }
+      ],
+      "default": "global"
+    },
+    {
+      "type": "select",
+      "id": "body_font",
+      "label": "Body font",
+      "options": [
+        { "value": "global", "label": "Use Theme Settings" },
+        { "value": "poppins", "label": "Poppins (Sans)" },
+        { "value": "cormorant_garamond", "label": "Melion / Cormorant Garamond (Serif)" },
+        { "value": "theme_default", "label": "Theme Body Font" }
+      ],
+      "default": "global"
+    },
+    {
+      "type": "header",
+      "content": "Media",
+      "info": "Configure product media display and zoom behavior."
+    },
+    {
+      "type": "select",
+      "id": "media_size",
+      "options": [
+        { "value": "small", "label": "Small" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "large", "label": "Large" }
+      ],
+      "default": "medium",
+      "label": "Desktop media width",
+      "info": "Media is automatically optimized for mobile."
+    },
+    {
+      "type": "checkbox",
+      "id": "constrain_to_viewport",
+      "default": true,
+      "label": "Constrain media to screen height"
+    },
+    {
+      "type": "select",
+      "id": "media_fit",
+      "options": [
+        { "value": "contain", "label": "Original" },
+        { "value": "cover", "label": "Fill" }
+      ],
+      "default": "cover",
+      "label": "Media fit"
+    },
+    {
+      "type": "select",
+      "id": "gallery_layout",
+      "options": [
+        { "value": "stacked", "label": "Stacked" },
+        { "value": "columns", "label": "2 columns" },
+        { "value": "thumbnail", "label": "Thumbnails" },
+        { "value": "thumbnail_slider", "label": "Thumbnail carousel" }
+      ],
+      "default": "thumbnail_slider",
+      "label": "Desktop layout"
+    },
+    {
+      "type": "select",
+      "id": "media_position",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left",
+      "label": "Desktop media position",
+      "info": "Position is automatically optimized for mobile."
+    },
+    {
+      "type": "select",
+      "id": "image_zoom",
+      "options": [
+        { "value": "lightbox", "label": "Open lightbox" },
+        { "value": "hover", "label": "Click and hover" },
+        { "value": "none", "label": "No zoom" }
+      ],
+      "default": "lightbox",
+      "label": "Image zoom",
+      "info": "Click and hover defaults to open lightbox on mobile."
+    },
+    {
+      "type": "select",
+      "id": "mobile_thumbnails",
+      "options": [
+        { "value": "columns", "label": "2 columns" },
+        { "value": "show", "label": "Show thumbnails" },
+        { "value": "hide", "label": "Hide thumbnails" }
+      ],
+      "default": "show",
+      "label": "Mobile layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_variants",
+      "default": false,
+      "label": "Hide other variants’ media after selecting a variant"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_video_looping",
+      "default": false,
+      "label": "Enable video looping"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 48
+    },
+    {
+      "type": "header",
+      "content": "Naija Content & ECOCERT Card"
+    },
+    {
+      "type": "text",
+      "id": "fallback_subtitle",
+      "label": "Fallback 1-Line Subtitle",
+      "default": "ECOCERT COSMOS Organic botanical cleanse crafted in small batches"
+    },
+    {
+      "type": "text",
+      "id": "sticky_shipping_text",
+      "label": "Mobile sticky bar shipping banner",
+      "default": "Free Shipping Above ₹499"
+    },
+    {
+      "type": "text",
+      "id": "gallery_badge_text",
+      "label": "Top-left gallery pill (shown when COSMOS Certified is true)",
+      "default": "ECOCERT COSMOS Organic"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_ecocert_slide",
+      "label": "Show ECOCERT COSMOS slide (when COSMOS Certified is true)",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "default_total_organic_pct",
+      "label": "Default Total Organic Farming %",
+      "default": "41.20%"
+    },
+    {
+      "type": "text",
+      "id": "default_plant_organic_pct",
+      "label": "Default Organic Plant Origin %",
+      "default": "95.80%"
+    },
+    {
+      "type": "text",
+      "id": "default_natural_origin_pct",
+      "label": "Default Total Natural Origin %",
+      "default": "98.75%"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "default": "Text block",
+          "label": "Text"
+        },
+        {
+          "type": "select",
+          "id": "text_style",
+          "options": [
+            { "value": "body", "label": "Body" },
+            { "value": "subtitle", "label": "Subtitle" },
+            { "value": "uppercase", "label": "Uppercase" }
+          ],
+          "default": "body",
+          "label": "Text style"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "name": "Title",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_subtitle",
+          "label": "Show 1-line subtitle",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle (optional or dynamic source)"
+        }
+      ]
+    },
+    {
+      "type": "rating",
+      "name": "Product rating",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Displays a single star with the product rating average and review count."
+        }
+      ]
+    },
+    {
+      "type": "price",
+      "name": "Price",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_mrp_badge",
+          "label": "Show MRP tax badge",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "mrp_text",
+          "label": "MRP badge text",
+          "default": "MRP inclusive of all taxes"
+        }
+      ]
+    },
+    {
+      "type": "variant_picker",
+      "name": "Variant picker",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "picker_type",
+          "options": [
+            { "value": "naija_tiles", "label": "Naija pack tiles" },
+            { "value": "button", "label": "Pills" },
+            { "value": "dropdown", "label": "Dropdown" }
+          ],
+          "default": "naija_tiles",
+          "label": "Type"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Tile header label",
+          "default": "Choose Pack Size"
+        }
+      ]
+    },
+    {
+      "type": "quantity_selector",
+      "name": "Quantity selector",
+      "limit": 1
+    },
+    {
+      "type": "buy_buttons",
+      "name": "Buy buttons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_dynamic_checkout",
+          "default": true,
+          "label": "Show Buy Now button"
+        }
+      ]
+    },
+    {
+      "type": "trust_badges",
+      "name": "Trust Badges Strip",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Badge 1"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_1",
+          "label": "Show Badge 1",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "cosmos_conditional_1",
+          "label": "Only show when COSMOS Certified is true",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "label_1",
+          "label": "Text",
+          "default": "COSMOS Certified"
+        },
+        {
+          "type": "select",
+          "id": "icon_1",
+          "label": "Icon",
+          "options": [
+            { "value": "ecocert", "label": "COSMOS Shield" },
+            { "value": "sulphate_free", "label": "Sulphate Free (Atom)" },
+            { "value": "cruelty_free", "label": "Cruelty Free (Bunny)" },
+            { "value": "vegan", "label": "Vegan (Leaves)" },
+            { "value": "natural", "label": "Botanical Leaf" },
+            { "value": "india", "label": "Made in India" },
+            { "value": "shipping", "label": "Free Shipping" },
+            { "value": "shield", "label": "Quality Check" },
+            { "value": "none", "label": "None" }
+          ],
+          "default": "ecocert"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_1",
+          "label": "Custom icon image (optional)"
+        },
+        {
+          "type": "header",
+          "content": "Badge 2"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_2",
+          "label": "Show Badge 2",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "label_2",
+          "label": "Text",
+          "default": "Sulphate Free"
+        },
+        {
+          "type": "select",
+          "id": "icon_2",
+          "label": "Icon",
+          "options": [
+            { "value": "ecocert", "label": "COSMOS Shield" },
+            { "value": "sulphate_free", "label": "Sulphate Free (Atom)" },
+            { "value": "cruelty_free", "label": "Cruelty Free (Bunny)" },
+            { "value": "vegan", "label": "Vegan (Leaves)" },
+            { "value": "natural", "label": "Botanical Leaf" },
+            { "value": "india", "label": "Made in India" },
+            { "value": "shipping", "label": "Free Shipping" },
+            { "value": "shield", "label": "Quality Check" },
+            { "value": "none", "label": "None" }
+          ],
+          "default": "sulphate_free"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_2",
+          "label": "Custom icon image (optional)"
+        },
+        {
+          "type": "header",
+          "content": "Badge 3"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_3",
+          "label": "Show Badge 3",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "label_3",
+          "label": "Text",
+          "default": "Cruelty Free"
+        },
+        {
+          "type": "select",
+          "id": "icon_3",
+          "label": "Icon",
+          "options": [
+            { "value": "ecocert", "label": "COSMOS Shield" },
+            { "value": "sulphate_free", "label": "Sulphate Free (Atom)" },
+            { "value": "cruelty_free", "label": "Cruelty Free (Bunny)" },
+            { "value": "vegan", "label": "Vegan (Leaves)" },
+            { "value": "natural", "label": "Botanical Leaf" },
+            { "value": "india", "label": "Made in India" },
+            { "value": "shipping", "label": "Free Shipping" },
+            { "value": "shield", "label": "Quality Check" },
+            { "value": "none", "label": "None" }
+          ],
+          "default": "cruelty_free"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_3",
+          "label": "Custom icon image (optional)"
+        }
+      ]
+    },
+    {
+      "type": "active_offers",
+      "name": "Active Offers",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "enabled",
+          "label": "Show Active Offers",
+          "default": true,
+          "info": "Offers load automatically from the product's active offers metaobject list metafield."
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Active Offers"
+        }
+      ]
+    },
+    {
+      "type": "formula_highlights",
+      "name": "Formula Highlights",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "enabled",
+          "label": "Show Formula Highlights",
+          "default": true,
+          "info": "Bullet points entered in custom.why_you_ll_love_this render with checkmarks."
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Why you'll love this"
+        },
+        {
+          "type": "richtext",
+          "id": "rich_text",
+          "label": "Fallback highlights (used if metafield is blank)"
+        }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "Description",
+      "limit": 1
+    },
+    {
+      "type": "collapsible_tab",
+      "name": "Collapsible row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "Collapsible row",
+          "label": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Row content"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "Row content from page"
+        }
+      ]
+    },
+    {
+      "type": "share",
+      "name": "Share",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "share_label",
+          "label": "Text",
+          "default": "Share"
+        }
+      ]
+    },
+    {
+      "type": "sku",
+      "name": "SKU",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "text_style",
+          "options": [
+            { "value": "body", "label": "Body" },
+            { "value": "subtitle", "label": "Subtitle" },
+            { "value": "uppercase", "label": "Uppercase" }
+          ],
+          "default": "body",
+          "label": "Text style"
+        }
+      ]
+    },
+    {
+      "type": "inventory",
+      "name": "Inventory status",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "select",
+          "id": "text_style",
+          "options": [
+            { "value": "body", "label": "Body" },
+            { "value": "subtitle", "label": "Subtitle" },
+            { "value": "uppercase", "label": "Uppercase" }
+          ],
+          "default": "body",
+          "label": "Text style"
+        },
+        {
+          "type": "range",
+          "id": "inventory_threshold",
+          "label": "Low inventory threshold",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 10
+        },
+        {
+          "type": "checkbox",
+          "id": "show_inventory_quantity",
+          "label": "Show inventory count",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "icon-with-text",
+      "name": "Icon with text",
+      "settings": [
+        {
+          "type": "select",
+          "id": "layout",
+          "options": [
+            { "value": "horizontal", "label": "Horizontal" },
+            { "value": "vertical", "label": "Vertical" }
+          ],
+          "default": "horizontal",
+          "label": "Layout"
+        },
+        {
+          "type": "header",
+          "content": "Content"
+        },
+        {
+          "type": "select",
+          "id": "icon_1",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "check_mark", "label": "Check mark" },
+            { "value": "heart", "label": "Heart" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "plant", "label": "Plant" },
+            { "value": "recycle", "label": "Recycle" },
+            { "value": "return", "label": "Return" },
+            { "value": "star", "label": "Star" },
+            { "value": "truck", "label": "Truck" }
+          ],
+          "default": "heart",
+          "label": "First icon"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_1",
+          "label": "First image"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading_1",
+          "default": "Heading",
+          "label": "First heading"
+        },
+        {
+          "type": "select",
+          "id": "icon_2",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "check_mark", "label": "Check mark" },
+            { "value": "heart", "label": "Heart" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "plant", "label": "Plant" },
+            { "value": "recycle", "label": "Recycle" },
+            { "value": "return", "label": "Return" },
+            { "value": "star", "label": "Star" },
+            { "value": "truck", "label": "Truck" }
+          ],
+          "default": "return",
+          "label": "Second icon"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_2",
+          "label": "Second image"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading_2",
+          "default": "Heading",
+          "label": "Second heading"
+        },
+        {
+          "type": "select",
+          "id": "icon_3",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "check_mark", "label": "Check mark" },
+            { "value": "heart", "label": "Heart" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "plant", "label": "Plant" },
+            { "value": "recycle", "label": "Recycle" },
+            { "value": "return", "label": "Return" },
+            { "value": "star", "label": "Star" },
+            { "value": "truck", "label": "Truck" }
+          ],
+          "default": "truck",
+          "label": "Third icon"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_3",
+          "label": "Third image"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "heading_3",
+          "default": "Heading",
+          "label": "Third heading"
+        }
+      ]
+    },
+    {
+      "type": "custom_liquid",
+      "name": "Custom Liquid",
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "custom_liquid",
+          "label": "Custom Liquid"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Naija Product Hero",
+      "blocks": [
+        { "type": "title" },
+        { "type": "rating" },
+        { "type": "price" },
+        { "type": "variant_picker" },
+        { "type": "quantity_selector" },
+        { "type": "buy_buttons" },
+        { "type": "trust_badges" },
+        { "type": "active_offers" },
+        { "type": "formula_highlights" },
+        { "type": "share" }
+      ]
+    }
+  ]
+}
+{% endschema %}

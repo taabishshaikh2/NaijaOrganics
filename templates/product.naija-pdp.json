@@ -1,0 +1,298 @@
+{
+  "sections": {
+    "main": {
+      "type": "naija-main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "show_subtitle": true
+          }
+        },
+        "judge_me_preview_badge": {
+          "type": "shopify:\/\/apps\/judge-me-reviews\/blocks\/preview_badge\/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "show_mrp_badge": true,
+            "mrp_text": "MRP inclusive of all taxes"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "naija_tiles",
+            "label": "Choose Pack Size"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true
+          }
+        },
+        "trust_badges": {
+          "type": "trust_badges",
+          "settings": {
+            "show_1": true,
+            "cosmos_conditional_1": true,
+            "label_1": "COSMOS Certified",
+            "icon_1": "ecocert",
+            "show_2": true,
+            "label_2": "Sulphate Free",
+            "icon_2": "sulphate_free",
+            "show_3": true,
+            "label_3": "Cruelty Free",
+            "icon_3": "cruelty_free"
+          }
+        },
+        "active_offers": {
+          "type": "active_offers",
+          "settings": {
+            "enabled": true,
+            "heading": "Active Offers"
+          }
+        },
+        "formula_highlights": {
+          "type": "formula_highlights",
+          "settings": {
+            "enabled": true,
+            "heading": "Why you'll love this",
+            "rich_text": ""
+          }
+        },
+        "share": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "judge_me_preview_badge",
+        "price",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons",
+        "trust_badges",
+        "active_offers",
+        "formula_highlights",
+        "share"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "heading_font": "global",
+        "body_font": "global",
+        "media_size": "medium",
+        "constrain_to_viewport": true,
+        "media_fit": "cover",
+        "gallery_layout": "thumbnail_slider",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "mobile_thumbnails": "show",
+        "hide_variants": false,
+        "enable_video_looping": false,
+        "padding_top": 24,
+        "padding_bottom": 48,
+        "fallback_subtitle": "ECOCERT COSMOS Organic botanical cleanse crafted in small batches",
+        "sticky_shipping_text": "Free Shipping Above ₹499",
+        "gallery_badge_text": "ECOCERT COSMOS Organic",
+        "show_ecocert_slide": true,
+        "default_total_organic_pct": "41.20%",
+        "default_plant_organic_pct": "95.80%",
+        "default_natural_origin_pct": "98.75%"
+      }
+    },
+    "commitments": {
+      "type": "naija-product-commitments",
+      "blocks": {
+        "pillar_1": {
+          "type": "pillar",
+          "settings": {
+            "icon": "dermatologically",
+            "title": "Dermatologically Tested"
+          }
+        },
+        "pillar_2": {
+          "type": "pillar",
+          "settings": {
+            "icon": "formulation",
+            "title": "Clear Formulation"
+          }
+        },
+        "pillar_3": {
+          "type": "pillar",
+          "settings": {
+            "icon": "sustainable",
+            "title": "Sustainable Craft"
+          }
+        },
+        "pillar_4": {
+          "type": "pillar",
+          "settings": {
+            "icon": "india",
+            "title": "Made in India"
+          }
+        },
+        "pillar_5": {
+          "type": "pillar",
+          "settings": {
+            "icon": "extracts",
+            "title": "100% Natural Extracts"
+          }
+        },
+        "pillar_6": {
+          "type": "pillar",
+          "settings": {
+            "icon": "vegan",
+            "title": "100% Vegan"
+          }
+        }
+      },
+      "block_order": [
+        "pillar_1",
+        "pillar_2",
+        "pillar_3",
+        "pillar_4",
+        "pillar_5",
+        "pillar_6"
+      ],
+      "settings": {
+        "heading": "Committed to You & Nature",
+        "color_scheme": "scheme-1",
+        "heading_font": "global",
+        "body_font": "global",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "accordions": {
+      "type": "naija-product-accordions",
+      "blocks": {
+        "description": {
+          "type": "accordion",
+          "settings": {
+            "title": "Description",
+            "summary": "ECOCERT COSMOS Organic botanical cleanse crafted in small batches",
+            "use_product_description": true,
+            "metafield_source": "none",
+            "body": "",
+            "open_by_default": true
+          }
+        },
+        "key_benefits": {
+          "type": "accordion",
+          "settings": {
+            "title": "Key Benefits",
+            "summary": "Botanical nourishment for every skin type",
+            "use_product_description": false,
+            "metafield_source": "key_benefits",
+            "body": "",
+            "open_by_default": false
+          }
+        },
+        "why_choose": {
+          "type": "accordion",
+          "settings": {
+            "title": "Why Choose Naija",
+            "summary": "Certified organic purity without compromise",
+            "use_product_description": false,
+            "metafield_source": "why_choose_naija",
+            "body": "",
+            "open_by_default": false
+          }
+        },
+        "how_to_use": {
+          "type": "accordion",
+          "settings": {
+            "title": "How to Use",
+            "summary": "Simple steps for daily cleansing",
+            "use_product_description": false,
+            "metafield_source": "how_to_use",
+            "body": "",
+            "open_by_default": false
+          }
+        },
+        "ingredients": {
+          "type": "accordion",
+          "settings": {
+            "title": "INCI",
+            "summary": "Full transparent botanical ingredient list",
+            "use_product_description": false,
+            "metafield_source": "ingredients",
+            "body": "",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": [
+        "description",
+        "key_benefits",
+        "why_choose",
+        "how_to_use",
+        "ingredients"
+      ],
+      "settings": {
+        "eyebrow": "Product Guide",
+        "heading": "Ritual Details",
+        "intro_description": "Everything you need to know about our botanical formulations—benefits, ethos, and daily ritual steps.",
+        "color_scheme": "scheme-1",
+        "heading_font": "global",
+        "body_font": "global",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "reviews": {
+      "type": "naija-product-reviews",
+      "blocks": {
+        "judge_me_reviews_review_widget_hqKifQ": {
+          "type": "shopify:\/\/apps\/judge-me-reviews\/blocks\/review_widget\/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_hqKifQ"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading_font": "global",
+        "body_font": "global",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "related_routine": {
+      "type": "naija-related-routine",
+      "settings": {
+        "heading": "Complete Your Daily Routine",
+        "products_to_show": 4,
+        "color_scheme": "scheme-1",
+        "heading_font": "global",
+        "body_font": "global",
+        "padding_top": 48,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "main",
+    "commitments",
+    "accordions",
+    "reviews",
+    "related_routine"
+  ]
+}

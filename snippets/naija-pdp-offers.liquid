@@ -1,0 +1,71 @@
+{% comment %}
+  Naija ORGANICS — Active Offers Horizontal Strip
+  Accepts:
+  - product: {Object}
+  - block: {Object} (optional active_offers block)
+{% endcomment %}
+{%- liquid
+  assign offers_enabled = true
+  assign offers_heading = 'Active Offers'
+  if block
+    if block.settings.enabled == false
+      assign offers_enabled = false
+    endif
+    if block.settings.heading != blank
+      assign offers_heading = block.settings.heading
+    endif
+  endif
+  assign offers_list = product.metafields.custom.active_offers.value
+-%}
+{%- if offers_enabled and offers_list != blank -%}
+  {%- capture offers_cards -%}
+    {%- for offer in offers_list -%}
+      {%- liquid
+        assign offer_title = offer.title.value | default: offer.title | default: offer.heading.value | default: offer.heading
+        assign offer_desc = offer.description.value | default: offer.description | default: offer.subtitle.value | default: offer.subtitle
+        assign offer_code = offer.code.value | default: offer.code | default: offer.discount_code.value | default: offer.discount_code
+      -%}
+      {%- if offer_title != blank or offer_desc != blank or offer_code != blank -%}
+        <div class="naija-offer-card">
+          <div>
+            {%- if offer_title != blank -%}
+              <p class="naija-offer-card__title">{{ offer_title | escape }}</p>
+            {%- endif -%}
+            {%- if offer_desc != blank -%}
+              <p class="naija-offer-card__desc">{{ offer_desc | escape }}</p>
+            {%- endif -%}
+          </div>
+
+          {%- if offer_code != blank -%}
+            <div class="naija-offer-card__footer">
+              <span class="naija-offer-card__code">
+                Code: <strong>{{ offer_code | escape }}</strong>
+              </span>
+
+              <button
+                type="button"
+                class="naija-copy-btn"
+                data-naija-copy-code="{{ offer_code | escape }}"
+                aria-label="Copy discount code {{ offer_code | escape }}"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 12px; height: 12px;" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span data-naija-copy-label>Copy</span>
+              </button>
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- assign trimmed_offers = offers_cards | strip -%}
+  {%- if trimmed_offers != blank -%}
+    <div id="active-offers" class="naija-offers" aria-label="{{ offers_heading | escape }}" {% if block %}{{ block.shopify_attributes }}{% endif %}>
+      <h2 class="naija-offers__heading">{{ offers_heading | escape }}</h2>
+      <div class="naija-offers__track naija-drawer-scroll">
+        {{ trimmed_offers }}
+      </div>
+    </div>
+  {%- endif -%}
+{%- endif -%}

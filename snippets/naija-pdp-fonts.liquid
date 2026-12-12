@@ -1,0 +1,37 @@
+{% comment %}
+  Naija ORGANICS — Font Resolution Helper
+  Resolves section font override -> global Theme Settings (settings.naija_heading_font / naija_body_font) -> Brand Guide defaults.
+  Outputs CSS variable declarations suitable for an inline style attribute.
+  Accepts:
+  - section: {Object}
+{% endcomment %}
+{%- liquid
+  assign heading_choice = section.settings.heading_font | default: 'global'
+  if heading_choice == 'global'
+    assign heading_choice = settings.naija_heading_font | default: 'cormorant_garamond'
+  endif
+
+  assign body_choice = section.settings.body_font | default: 'global'
+  if body_choice == 'global'
+    assign body_choice = settings.naija_body_font | default: 'poppins'
+  endif
+
+  case heading_choice
+    when 'poppins'
+      assign resolved_serif = "'Poppins', -apple-system, BlinkMacSystemFont, sans-serif"
+    when 'theme_default'
+      assign resolved_serif = settings.type_header_font.family | append: ', ' | append: settings.type_header_font.fallback_families
+    else
+      assign resolved_serif = "'Cormorant Garamond', Georgia, serif"
+  endcase
+
+  case body_choice
+    when 'cormorant_garamond'
+      assign resolved_sans = "'Cormorant Garamond', Georgia, serif"
+    when 'theme_default'
+      assign resolved_sans = settings.type_body_font.family | append: ', ' | append: settings.type_body_font.fallback_families
+    else
+      assign resolved_sans = "'Poppins', -apple-system, BlinkMacSystemFont, sans-serif"
+  endcase
+-%}
+--naija-font-serif: {{ resolved_serif }}; --naija-font-sans: {{ resolved_sans }}; --font-heading-family: {{ resolved_serif }}; --font-body-family: {{ resolved_sans }}; --naija-page-width: {{ settings.page_width | default: 1280 }}px;

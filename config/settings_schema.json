@@ -145,6 +145,32 @@
         "unit": "%",
         "label": "t:settings_schema.typography.settings.body_scale.label",
         "default": 100
+      },
+      {
+        "type": "header",
+        "content": "Naija Brand Fonts"
+      },
+      {
+        "type": "select",
+        "id": "naija_heading_font",
+        "label": "Brand display / heading font",
+        "options": [
+          { "value": "cormorant_garamond", "label": "Cormorant Garamond (Brand Serif)" },
+          { "value": "poppins", "label": "Poppins (Brand Sans)" },
+          { "value": "theme_default", "label": "Use Theme Header Font Picker" }
+        ],
+        "default": "cormorant_garamond"
+      },
+      {
+        "type": "select",
+        "id": "naija_body_font",
+        "label": "Brand body / UI font",
+        "options": [
+          { "value": "poppins", "label": "Poppins (Brand Sans)" },
+          { "value": "cormorant_garamond", "label": "Cormorant Garamond (Brand Serif)" },
+          { "value": "theme_default", "label": "Use Theme Body Font Picker" }
+        ],
+        "default": "poppins"
       }
     ]
   },

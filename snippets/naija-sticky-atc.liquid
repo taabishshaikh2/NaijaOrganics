@@ -1,0 +1,59 @@
+{% comment %}
+  Naija ORGANICS — Mobile Sticky Add-to-Cart Dock (< 990px)
+  Accepts:
+  - current_variant: {Object}
+  - shipping_text: {String}
+{% endcomment %}
+<div
+  class="naija-sticky-atc"
+  role="region"
+  aria-label="Quick purchase actions"
+>
+  <div class="naija-sticky-atc__inner">
+    <div
+      class="naija-sticky-atc__ship"
+      role="note"
+      aria-label="{{ shipping_text | default: 'Free Shipping Above ₹499' | escape }}"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        style="width: 16px; height: 16px; flex-shrink: 0; color: #1f2421;"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M12 2l2.1 1.4 2.5-.3 1.2 2.2 2.3 1-.2 2.5 1.5 2-.9 2.3.8 2.4-1.8 1.6-.3 2.5-2.4.5-1.6 1.9-2.4-.7-2.2 1.2-1.9-1.6-2.5.1-1-2.3-2.2-1.1.3-2.5L2 12l1.4-2.1-.3-2.5 2.2-1.2 1-2.3 2.5.2 2-1.5 2.3.9L12 2z" />
+        <circle cx="9.6" cy="9.6" r="1.15" fill="#dbb489" />
+        <circle cx="14.4" cy="14.4" r="1.15" fill="#dbb489" />
+        <path d="M14.7 9.3l-5.4 5.4" stroke="#dbb489" stroke-width="1.7" stroke-linecap="round" />
+      </svg>
+      <span>{{ shipping_text | default: 'Free Shipping Above ₹499' | escape }}</span>
+    </div>
+
+    <div class="naija-sticky-atc__row">
+      <div class="naija-sticky-atc__price" data-naija-sticky-price>
+        {{ current_variant.price | money_without_trailing_zeros }}{% if settings.currency_code_enabled %} {{ cart.currency.iso_code }}{% endif %}
+      </div>
+
+      <div class="naija-sticky-atc__actions">
+        <button
+          type="button"
+          class="naija-sticky-atc__btn-atc"
+          data-naija-sticky-atc
+          {% unless current_variant.available %}disabled{% endunless %}
+        >
+          {%- if current_variant.available -%}Add to Cart{%- else -%}Sold Out{%- endif -%}
+        </button>
+
+        <button
+          type="button"
+          class="naija-sticky-atc__btn-buy naija-btn-shimmer"
+          data-naija-sticky-buy
+          data-gokwik-no-decorate="true"
+          {% unless current_variant.available %}disabled{% endunless %}
+        >
+          Buy It Now
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

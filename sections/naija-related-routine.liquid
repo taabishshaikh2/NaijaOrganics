@@ -1,0 +1,160 @@
+{%- assign curated_products = product.metafields.custom.routine_products.value -%}
+
+<div
+  class="naija-pdp{% if section.settings.color_scheme != blank and section.settings.color_scheme != 'scheme-1' %} gradient color-{{ section.settings.color_scheme }}{% endif %}"
+  style="{% render 'naija-pdp-fonts', section: section %}"
+>
+  {%- style -%}
+    .naija-routine-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    }
+    @media (min-width: 750px) {
+      .naija-routine-{{ section.id }} {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+  {%- endstyle -%}
+
+  <section
+    class="naija-routine naija-routine-{{ section.id }}"
+    data-naija-routine
+    aria-labelledby="naija-routine-heading-{{ section.id }}"
+  >
+    <div class="naija-pdp-container{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+      <div class="naija-routine__header">
+        <h2 id="naija-routine-heading-{{ section.id }}" class="naija-routine__title">
+          {{ section.settings.heading | escape }}
+        </h2>
+
+        <div class="naija-routine__arrows">
+          <button
+            type="button"
+            class="naija-routine__arrow-btn"
+            data-naija-routine-prev
+            aria-label="Scroll previous product"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px;" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button
+            type="button"
+            class="naija-routine__arrow-btn"
+            data-naija-routine-next
+            aria-label="Scroll next product"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px;" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      {%- if curated_products != blank -%}
+        <div class="naija-routine__track naija-drawer-scroll" data-naija-routine-track>
+          {%- for item in curated_products limit: section.settings.products_to_show -%}
+            {% render 'naija-routine-card', item: item %}
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <product-recommendations
+          data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.products_to_show }}"
+        >
+          {%- if recommendations.performed and recommendations.products_count > 0 -%}
+            <div class="naija-routine__track naija-drawer-scroll" data-naija-routine-track>
+              {%- for item in recommendations.products -%}
+                {% render 'naija-routine-card', item: item %}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </product-recommendations>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Naija Related Routine",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Complete Your Daily Routine"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4,
+      "label": "Products to show"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Typography (Brand Guide)"
+    },
+    {
+      "type": "select",
+      "id": "heading_font",
+      "label": "Heading font",
+      "options": [
+        { "value": "global", "label": "Use Theme Settings" },
+        { "value": "cormorant_garamond", "label": "Melion / Cormorant Garamond (Serif)" },
+        { "value": "poppins", "label": "Poppins (Sans)" },
+        { "value": "theme_default", "label": "Theme Header Font" }
+      ],
+      "default": "global"
+    },
+    {
+      "type": "select",
+      "id": "body_font",
+      "label": "Body font",
+      "options": [
+        { "value": "global", "label": "Use Theme Settings" },
+        { "value": "poppins", "label": "Poppins (Sans)" },
+        { "value": "cormorant_garamond", "label": "Melion / Cormorant Garamond (Serif)" },
+        { "value": "theme_default", "label": "Theme Body Font" }
+      ],
+      "default": "global"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 64
+    }
+  ],
+  "presets": [
+    {
+      "name": "Naija Related Routine"
+    }
+  ]
+}
+{% endschema %}

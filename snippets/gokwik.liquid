@@ -328,6 +328,13 @@ function getProductForm(btn) {
   let form = btn.closest("form");
   if (form && !form.querySelector('[name="id"]')) form = null;
   if (!form) {
+    const sectionRoot = btn.closest('[data-section-id]');
+    if (sectionRoot) {
+      const sectionForm = sectionRoot.querySelector("form[action*='/cart/add']");
+      if (sectionForm && sectionForm.querySelector('[name="id"]')) form = sectionForm;
+    }
+  }
+  if (!form) {
     const forms = document.querySelectorAll("form[action*='/cart/add']");
     form = Array.from(forms).find(f => f.offsetParent !== null && f.querySelector('[name="id"]'));
   }
@@ -746,6 +753,7 @@ function watchSoldOutState(gokwikBtn, addToCartBtn) {
 // ── BUTTON DECORATION ───────────────────────────────────────────────────
 function decorateButton(el) {
   if (!el || el.dataset.gkDecorated) return;
+  if (el.dataset.gokwikNoDecorate === 'true') return;
   el.dataset.gkDecorated = 'true';
 
   if (!['BUTTON', 'A', 'INPUT'].includes(el.tagName)) return;

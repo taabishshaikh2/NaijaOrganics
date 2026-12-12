@@ -1,0 +1,282 @@
+<div
+  class="naija-pdp{% if section.settings.color_scheme != blank and section.settings.color_scheme != 'scheme-1' %} gradient color-{{ section.settings.color_scheme }}{% endif %}"
+  style="{% render 'naija-pdp-fonts', section: section %}"
+>
+  {%- style -%}
+    .naija-accordions-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    }
+    @media (min-width: 750px) {
+      .naija-accordions-{{ section.id }} {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+  {%- endstyle -%}
+
+  {%- capture accordions_markup -%}
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign rendered_panel = ''
+        if block.settings.use_product_description
+          if product.description != blank
+            assign rendered_panel = product.description
+          endif
+        elsif block.settings.metafield_source != blank and block.settings.metafield_source != 'none'
+          assign mf_obj = product.metafields.custom[block.settings.metafield_source]
+          if mf_obj != blank and mf_obj.value != blank
+            assign rendered_panel = mf_obj | metafield_tag
+          endif
+        else
+          assign rendered_panel = block.settings.body
+        endif
+        assign panel_plain = rendered_panel | strip_html | strip
+      -%}
+      {%- if panel_plain != blank or rendered_panel contains '<img' -%}
+        <div
+          class="naija-accordion-item{% if block.settings.open_by_default %} is-open{% endif %}"
+          data-naija-accordion-item
+          {{ block.shopify_attributes }}
+        >
+          <button
+            type="button"
+            class="naija-accordion-trigger"
+            data-naija-accordion-trigger
+            aria-expanded="{% if block.settings.open_by_default %}true{% else %}false{% endif %}"
+          >
+            <div>
+              <h3>{{ block.settings.title | escape }}</h3>
+              {%- if block.settings.summary != blank -%}
+                <p class="naija-accordion-summary">{{ block.settings.summary | escape }}</p>
+              {%- endif -%}
+            </div>
+            <span class="naija-accordion-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </button>
+          <div class="naija-accordion-panel">
+            <div class="naija-accordion-rte">
+              {{ rendered_panel }}
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- assign accordions_trimmed = accordions_markup | strip -%}
+  {%- if accordions_trimmed != blank -%}
+    <section
+      id="details"
+      class="naija-accordions-section naija-accordions-{{ section.id }}"
+      aria-labelledby="naija-details-heading-{{ section.id }}"
+    >
+      <div class="naija-pdp-container">
+        <div class="naija-accordions-grid{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+          <div class="naija-accordions-intro">
+            {%- if section.settings.eyebrow != blank -%}
+              <p class="naija-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+            {%- endif -%}
+            <h2 id="naija-details-heading-{{ section.id }}" class="naija-accordions-intro__title">
+              {{ section.settings.heading | escape }}
+            </h2>
+            {%- if section.settings.intro_description != blank -%}
+              <p class="naija-accordions-intro__desc">
+                {{ section.settings.intro_description | escape }}
+              </p>
+            {%- endif -%}
+          </div>
+
+          <div class="naija-accordions-card" data-naija-accordions>
+            {{ accordions_trimmed }}
+          </div>
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Naija Ritual Accordions",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Product Guide"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Ritual Details"
+    },
+    {
+      "type": "textarea",
+      "id": "intro_description",
+      "label": "Intro description",
+      "default": "Everything you need to know about our botanical formulations—benefits, ethos, and daily ritual steps."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Typography (Brand Guide)"
+    },
+    {
+      "type": "select",
+      "id": "heading_font",
+      "label": "Heading font",
+      "options": [
+        { "value": "global", "label": "Use Theme Settings" },
+        { "value": "cormorant_garamond", "label": "Melion / Cormorant Garamond (Serif)" },
+        { "value": "poppins", "label": "Poppins (Sans)" },
+        { "value": "theme_default", "label": "Theme Header Font" }
+      ],
+      "default": "global"
+    },
+    {
+      "type": "select",
+      "id": "body_font",
+      "label": "Body font",
+      "options": [
+        { "value": "global", "label": "Use Theme Settings" },
+        { "value": "poppins", "label": "Poppins (Sans)" },
+        { "value": "cormorant_garamond", "label": "Melion / Cormorant Garamond (Serif)" },
+        { "value": "theme_default", "label": "Theme Body Font" }
+      ],
+      "default": "global"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "accordion",
+      "name": "Accordion Row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Accordion Title",
+          "default": "Description"
+        },
+        {
+          "type": "text",
+          "id": "summary",
+          "label": "Subtitle / Summary Line (optional)"
+        },
+        {
+          "type": "checkbox",
+          "id": "use_product_description",
+          "label": "Use product description",
+          "default": false,
+          "info": "Automatically renders the product's main description when available."
+        },
+        {
+          "type": "select",
+          "id": "metafield_source",
+          "label": "Product metafield source",
+          "options": [
+            { "value": "none", "label": "Custom body / dynamic source" },
+            { "value": "key_benefits", "label": "Key Benefits (custom.key_benefits)" },
+            { "value": "why_choose_naija", "label": "Why Choose Naija (custom.why_choose_naija)" },
+            { "value": "how_to_use", "label": "How to Use (custom.how_to_use)" },
+            { "value": "ingredients", "label": "INCI (custom.ingredients)" }
+          ],
+          "default": "none",
+          "info": "Automatically reads the selected custom metafield when populated, or falls back to Accordion Body below."
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "Accordion Body",
+          "info": "Write content directly or connect a product metafield via dynamic source."
+        },
+        {
+          "type": "checkbox",
+          "id": "open_by_default",
+          "label": "Open by default",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Naija Ritual Accordions",
+      "blocks": [
+        {
+          "type": "accordion",
+          "settings": {
+            "title": "Description",
+            "use_product_description": true,
+            "open_by_default": true
+          }
+        },
+        {
+          "type": "accordion",
+          "settings": {
+            "title": "Key Benefits",
+            "summary": "Botanical nourishment for every skin type",
+            "metafield_source": "key_benefits"
+          }
+        },
+        {
+          "type": "accordion",
+          "settings": {
+            "title": "Why Choose Naija",
+            "summary": "Certified organic purity without compromise",
+            "metafield_source": "why_choose_naija"
+          }
+        },
+        {
+          "type": "accordion",
+          "settings": {
+            "title": "How to Use",
+            "summary": "Simple steps for daily cleansing",
+            "metafield_source": "how_to_use"
+          }
+        },
+        {
+          "type": "accordion",
+          "settings": {
+            "title": "INCI",
+            "summary": "Full transparent botanical ingredient list",
+            "metafield_source": "ingredients"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
