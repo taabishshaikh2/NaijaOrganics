@@ -7,11 +7,8 @@
   {% render 'header-drawer' %}
 {% endcomment %}
 {%- liquid
-  assign custom_mobile_handle = section.settings.mobile_menu_handle | strip
-  assign drawer_menu = section.settings.menu
-  if custom_mobile_handle != blank and linklists[custom_mobile_handle] != blank
-    assign drawer_menu = linklists[custom_mobile_handle]
-  endif
+  assign mobile_menu_block = section.blocks | where: 'type', 'mobile_menu' | first
+  assign drawer_menu = mobile_menu_block.settings.menu | default: section.settings.menu
   assign curr_sym = cart.currency.symbol | default: '₹'
   assign category_blocks = section.blocks | where: 'type', 'mobile_category'
 -%}

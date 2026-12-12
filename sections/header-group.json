@@ -37,6 +37,12 @@
     "header": {
       "type": "header",
       "blocks": {
+        "mobile_menu": {
+          "type": "mobile_menu",
+          "settings": {
+            "menu": "main-menu"
+          }
+        },
         "cat_hair": {
           "type": "mobile_category",
           "settings": {
@@ -67,6 +73,7 @@
         }
       },
       "block_order": [
+        "mobile_menu",
         "cat_hair",
         "cat_skin",
         "cat_body",

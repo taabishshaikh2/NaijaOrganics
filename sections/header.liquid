@@ -158,7 +158,8 @@
   -%}
   <header class="header header--{{ section.settings.logo_position }} header--mobile-{{ section.settings.mobile_logo_position }} page-width{% if section.settings.menu_type_desktop == 'drawer' %} drawer-menu{% endif %}{% if section.settings.menu != blank %} header--has-menu{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if social_links %} header--has-social{% endif %}{% if shop.customer_accounts_enabled %} header--has-account{% endif %}{% if localization_forms %} header--has-localizations{% endif %}">
     {%- liquid
-      if section.settings.menu != blank or section.settings.mobile_menu_handle != blank
+      assign mobile_menu_block = section.blocks | where: 'type', 'mobile_menu' | first
+      if section.settings.menu != blank or mobile_menu_block.settings.menu != blank
         render 'header-drawer'
       endif
 
@@ -645,12 +646,6 @@
     },
     {
       "type": "text",
-      "id": "mobile_menu_handle",
-      "label": "Mobile drawer menu handle (optional)",
-      "info": "Enter a Navigation menu handle (e.g. mobile-menu) to use a separate mobile menu. Defaults to Main menu if blank."
-    },
-    {
-      "type": "text",
       "id": "mobile_search_placeholder",
       "label": "Mobile drawer search placeholder",
       "default": "Search cleansers, soaps, concerns..."
@@ -708,6 +703,19 @@
   "blocks": [
     {
       "type": "@app"
+    },
+    {
+      "type": "mobile_menu",
+      "name": "Mobile Menu",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Mobile drawer menu",
+          "info": "Defaults to Header Main menu if left empty."
+        }
+      ]
     },
     {
       "type": "mobile_category",
