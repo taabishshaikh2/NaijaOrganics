@@ -5,8 +5,8 @@
   >
     {%- style -%}
       .naija-hero-{{ section.id }} {
-        padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-        padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+        padding-top: 0;
+        padding-bottom: {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px;
       }
       @media (min-width: 750px) {
         .naija-hero-{{ section.id }} {
@@ -83,42 +83,50 @@
             {%- endfor -%}
           </div>
 
-          {%- if section.settings.show_arrows and section.blocks.size > 1 -%}
-            <button
-              type="button"
-              class="naija-hero__arrow naija-hero__arrow--prev"
-              data-naija-hero-prev
-              aria-label="Previous banner"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="15 18 9 12 15 6"/>
-              </svg>
-            </button>
-            <button
-              type="button"
-              class="naija-hero__arrow naija-hero__arrow--next"
-              data-naija-hero-next
-              aria-label="Next banner"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="9 18 15 12 9 6"/>
-              </svg>
-            </button>
+          {%- if section.blocks.size > 1 -%}
+            {%- if section.settings.show_arrows or section.settings.show_arrows_mobile -%}
+              <button
+                type="button"
+                class="naija-hero__arrow naija-hero__arrow--prev{% unless section.settings.show_arrows %} naija-hero--hide-desktop{% endunless %}{% unless section.settings.show_arrows_mobile %} naija-hero--hide-mobile{% endunless %}"
+                data-naija-hero-prev
+                aria-label="Previous banner"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"/>
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="naija-hero__arrow naija-hero__arrow--next{% unless section.settings.show_arrows %} naija-hero--hide-desktop{% endunless %}{% unless section.settings.show_arrows_mobile %} naija-hero--hide-mobile{% endunless %}"
+                data-naija-hero-next
+                aria-label="Next banner"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"/>
+                </svg>
+              </button>
+            {%- endif -%}
           {%- endif -%}
         </div>
 
-        {%- if section.settings.show_controls and section.blocks.size > 1 -%}
-          <div class="naija-hero__dots" role="tablist" aria-label="Select banner">
-            {%- for block in section.blocks -%}
-              <button
-                type="button"
-                class="naija-hero__dot{% if forloop.first %} is-active{% endif %}"
-                data-naija-hero-dot="{{ forloop.index0 }}"
-                aria-label="Banner {{ forloop.index }}"
-                aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
-              ></button>
-            {%- endfor -%}
-          </div>
+        {%- if section.blocks.size > 1 -%}
+          {%- if section.settings.show_controls or section.settings.show_controls_mobile -%}
+            <div
+              class="naija-hero__dots{% unless section.settings.show_controls %} naija-hero--hide-desktop{% endunless %}{% unless section.settings.show_controls_mobile %} naija-hero--hide-mobile{% endunless %}"
+              role="tablist"
+              aria-label="Select banner"
+            >
+              {%- for block in section.blocks -%}
+                <button
+                  type="button"
+                  class="naija-hero__dot{% if forloop.first %} is-active{% endif %}"
+                  data-naija-hero-dot="{{ forloop.index0 }}"
+                  aria-label="Banner {{ forloop.index }}"
+                  aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+                ></button>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
         {%- endif -%}
       </div>
     </section>
@@ -135,14 +143,26 @@
     {
       "type": "checkbox",
       "id": "show_controls",
-      "label": "Show bottom dot controls",
+      "label": "Show bottom dot controls (Desktop)",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_controls_mobile",
+      "label": "Show bottom dot controls (Mobile)",
       "default": true
     },
     {
       "type": "checkbox",
       "id": "show_arrows",
-      "label": "Show left/right arrows",
+      "label": "Show left/right arrows (Desktop)",
       "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows_mobile",
+      "label": "Show left/right arrows (Mobile)",
+      "default": false
     },
     {
       "type": "checkbox",
