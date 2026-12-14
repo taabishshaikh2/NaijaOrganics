@@ -1,4 +1,4 @@
-{%- assign video_obj = product.metafields.custom.video_section.value -%}
+{%- assign video_obj = section.settings.video -%}
 
 {%- if video_obj != blank -%}
   <div
@@ -85,6 +85,12 @@
       "id": "heading",
       "label": "Heading",
       "default": "Crafted in Small Batches"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video",
+      "info": "Connect your product video metafield using the Dynamic Source icon."
     },
     {
       "type": "color_scheme",
