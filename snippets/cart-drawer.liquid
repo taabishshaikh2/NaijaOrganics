@@ -422,7 +422,9 @@
             id="CartDrawer-Checkout"
             class="cart__checkout-button button naija-cd__checkout"
             name="checkout"
+            value="checkout"
             form="CartDrawer-Form"
+            data-gokwik-no-decorate="true"
             {% if cart == empty %}
               disabled
             {% endif %}
@@ -432,7 +434,7 @@
               <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
             </svg>
             <span>
-              {{ settings.cart_checkout_label | default: 'Proceed to Checkout' | escape }} —
+              {{ settings.cart_checkout_label | default: 'Order Now' | escape }} —
               {{ cart.total_price | money_without_trailing_zeros | replace: 'Rs. ', curr_sym | replace: 'Rs.', curr_sym }}
             </span>
           </button>

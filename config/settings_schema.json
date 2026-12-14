@@ -1588,7 +1588,7 @@
         "type": "text",
         "id": "cart_checkout_label",
         "label": "Checkout button prefix",
-        "default": "Proceed to Checkout"
+        "default": "Order Now"
       }
     ]
   },
