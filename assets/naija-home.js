@@ -2,75 +2,6 @@
   if (window.__naijaHomeLoaded) return;
   window.__naijaHomeLoaded = true;
 
-  async function naijaAddToCart(variantId, btn) {
-    if (!variantId || !btn || btn.disabled) return;
-    const originalHtml = btn.innerHTML;
-    btn.disabled = true;
-    btn.dataset.adding = 'true';
-
-    const cartEl =
-      document.querySelector('cart-notification') || document.querySelector('cart-drawer');
-    const body = { id: Number(variantId), quantity: 1 };
-    if (cartEl && typeof cartEl.getSectionsToRender === 'function') {
-      body.sections = cartEl.getSectionsToRender().map((s) => s.id);
-      body.sections_url = window.location.pathname;
-    }
-
-    try {
-      const addUrl =
-        (window.routes && window.routes.cart_add_url) ||
-        ((window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/') +
-          'cart/add.js';
-
-      const res = await fetch(addUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Requested-With': 'XMLHttpRequest',
-        },
-        body: JSON.stringify(body),
-      });
-      const data = await res.json();
-
-      if (!res.ok || data.status) {
-        btn.textContent = 'Unavailable';
-        setTimeout(() => {
-          btn.innerHTML = originalHtml;
-          btn.disabled = false;
-          delete btn.dataset.adding;
-        }, 1500);
-        return;
-      }
-
-      if (typeof publish === 'function' && window.PUB_SUB_EVENTS) {
-        publish(PUB_SUB_EVENTS.cartUpdate, {
-          source: 'naija-home',
-          productVariantId: variantId,
-          cartData: data,
-        });
-      }
-
-      if (cartEl && typeof cartEl.renderContents === 'function') {
-        if (cartEl.classList.contains('is-empty')) cartEl.classList.remove('is-empty');
-        cartEl.renderContents(data);
-      } else {
-        window.location.href = (window.routes && window.routes.cart_url) || '/cart';
-      }
-
-      btn.textContent = btn.classList.contains('naija-reel__add') ? '✓' : 'Added';
-      setTimeout(() => {
-        btn.innerHTML = originalHtml;
-        btn.disabled = false;
-        delete btn.dataset.adding;
-      }, 1200);
-    } catch (err) {
-      console.error('Naija add to cart error:', err);
-      btn.innerHTML = originalHtml;
-      btn.disabled = false;
-      delete btn.dataset.adding;
-    }
-  }
-
   function initHeroSliders(scope) {
     (scope || document).querySelectorAll('[data-naija-hero]').forEach((hero) => {
       if (hero.dataset.naijaBound === 'true') return;
@@ -383,14 +314,6 @@
       onScroll();
     });
   }
-
-  document.addEventListener('click', (e) => {
-    const atcBtn = e.target.closest('[data-naija-home-atc]');
-    if (!atcBtn) return;
-    e.preventDefault();
-    e.stopPropagation();
-    naijaAddToCart(atcBtn.dataset.variantId, atcBtn);
-  });
 
   function initDragScroll(scope) {
     (scope || document)

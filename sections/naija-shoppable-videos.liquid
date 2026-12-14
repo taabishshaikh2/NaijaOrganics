@@ -133,16 +133,41 @@
                     </div>
                   </a>
 
-                  <button
-                    type="button"
-                    class="naija-reel__add"
-                    data-naija-home-atc
-                    data-variant-id="{{ prod_v.id }}"
-                    aria-label="Add {{ prod.title | escape }} to cart"
-                    {% unless prod_v.available %}disabled{% endunless %}
-                  >
-                    +
-                  </button>
+                  {%- assign reel_form_id = 'naija-reel-form-' | append: section.id | append: '-' | append: block.id -%}
+                  <div class="naija-reel__quickadd no-js-hidden">
+                    <product-form data-section-id="{{ section.id }}">
+                      {%- form 'product',
+                        prod,
+                        id: reel_form_id,
+                        class: 'naija-reel__form',
+                        novalidate: 'novalidate',
+                        data-type: 'add-to-cart-form'
+                      -%}
+                        <input
+                          type="hidden"
+                          name="id"
+                          value="{{ prod_v.id }}"
+                          class="product-variant-id"
+                          {% unless prod_v.available %}disabled{% endunless %}
+                        >
+                        <button
+                          id="{{ reel_form_id }}-submit"
+                          type="submit"
+                          name="add"
+                          class="naija-reel__add"
+                          aria-haspopup="dialog"
+                          aria-label="Add {{ prod.title | escape }} to cart"
+                          aria-live="polite"
+                          data-sold-out-message="true"
+                          {% unless prod_v.available %}disabled{% endunless %}
+                        >
+                          <span>+</span>
+                          <span class="sold-out-message hidden">{{ 'products.product.sold_out' | t }}</span>
+                          {%- render 'loading-spinner' -%}
+                        </button>
+                      {%- endform -%}
+                    </product-form>
+                  </div>
                 </div>
               {%- endif -%}
             </article>

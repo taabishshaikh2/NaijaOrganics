@@ -151,19 +151,46 @@
               </div>
             </a>
 
-            <button
-              type="button"
-              class="naija-compare__add"
-              data-naija-home-atc
-              data-variant-id="{{ prod_v.id }}"
-              {% unless prod_v.available %}disabled{% endunless %}
-            >
-              {%- if prod_v.available -%}
-                {{ section.settings.cta_label | default: '+ Add' | escape }}
-              {%- else -%}
-                Sold Out
-              {%- endif -%}
-            </button>
+            {%- assign compare_form_id = 'naija-compare-form-' | append: section.id -%}
+            <div class="naija-compare__quickadd no-js-hidden">
+              <product-form data-section-id="{{ section.id }}">
+                {%- form 'product',
+                  feat_prod,
+                  id: compare_form_id,
+                  class: 'naija-compare__form',
+                  novalidate: 'novalidate',
+                  data-type: 'add-to-cart-form'
+                -%}
+                  <input
+                    type="hidden"
+                    name="id"
+                    value="{{ prod_v.id }}"
+                    class="product-variant-id"
+                    {% unless prod_v.available %}disabled{% endunless %}
+                  >
+                  <button
+                    id="{{ compare_form_id }}-submit"
+                    type="submit"
+                    name="add"
+                    class="naija-compare__add"
+                    aria-haspopup="dialog"
+                    aria-live="polite"
+                    data-sold-out-message="true"
+                    {% unless prod_v.available %}disabled{% endunless %}
+                  >
+                    <span>
+                      {%- if prod_v.available -%}
+                        {{ section.settings.cta_label | default: '+ Add' | escape }}
+                      {%- else -%}
+                        Sold Out
+                      {%- endif -%}
+                    </span>
+                    <span class="sold-out-message hidden">{{ 'products.product.sold_out' | t }}</span>
+                    {%- render 'loading-spinner' -%}
+                  </button>
+                {%- endform -%}
+              </product-form>
+            </div>
           </div>
         {%- endif -%}
       </div>
