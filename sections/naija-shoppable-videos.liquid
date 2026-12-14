@@ -1,0 +1,287 @@
+{%- if section.blocks.size > 0 -%}
+  {%- assign curr_sym = cart.currency.symbol | default: '₹' -%}
+  <div
+    class="naija-home-section{% if section.settings.color_scheme != blank and section.settings.color_scheme != 'scheme-1' %} gradient color-{{ section.settings.color_scheme }}{% endif %}"
+    style="{% render 'naija-pdp-fonts', section: section %}"
+  >
+    {%- style -%}
+      .naija-videos-{{ section.id }} {
+        padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+        padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+      }
+      @media (min-width: 750px) {
+        .naija-videos-{{ section.id }} {
+          padding-top: {{ section.settings.padding_top }}px;
+          padding-bottom: {{ section.settings.padding_bottom }}px;
+        }
+      }
+    {%- endstyle -%}
+
+    <section
+      class="naija-videos-sec naija-videos-{{ section.id }}"
+      data-naija-reels
+      aria-labelledby="naija-videos-heading-{{ section.id }}"
+    >
+      <div class="naija-home-container{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+        {%- if section.settings.heading != blank or section.settings.subtitle != blank -%}
+          <div class="naija-section-head">
+            {%- if section.settings.heading != blank -%}
+              <h2 id="naija-videos-heading-{{ section.id }}" class="naija-section-head__title">
+                {{ section.settings.heading | escape }}
+              </h2>
+            {%- endif -%}
+            {%- if section.settings.subtitle != blank -%}
+              <p class="naija-section-head__sub">{{ section.settings.subtitle | escape }}</p>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        <div class="naija-videos__grid naija-mobile-carousel">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign vid_obj = block.settings.video
+              assign vid_url = block.settings.video_url | strip
+              assign poster = block.settings.poster_image | default: vid_obj.preview_image
+              assign prod = block.settings.product
+              assign prod_v = prod.selected_or_first_available_variant
+            -%}
+            <article class="naija-reel" data-naija-reel {{ block.shopify_attributes }}>
+              <div class="naija-reel__media" data-naija-reel-media>
+                {%- if vid_obj != blank -%}
+                  {{
+                    vid_obj
+                    | video_tag:
+                      image_size: '720x',
+                      autoplay: false,
+                      loop: true,
+                      muted: true,
+                      controls: false,
+                      playsinline: true,
+                      class: 'naija-reel__video'
+                  }}
+                {%- elsif vid_url != blank -%}
+                  <video
+                    class="naija-reel__video"
+                    playsinline
+                    muted
+                    loop
+                    preload="metadata"
+                    {% if poster != blank %}poster="{{ poster | image_url: width: 720 }}"{% endif %}
+                  >
+                    <source src="{{ vid_url | escape }}" type="video/mp4">
+                  </video>
+                {%- elsif poster != blank -%}
+                  <img
+                    src="{{ poster | image_url: width: 720 }}"
+                    alt="{{ block.settings.handle | default: prod.title | default: 'Routine video' | escape }}"
+                    class="naija-reel__poster"
+                    loading="lazy"
+                    width="{{ poster.width | default: 540 }}"
+                    height="{{ poster.height | default: 840 }}"
+                  >
+                {%- else -%}
+                  {{ 'lifestyle-1' | placeholder_svg_tag: 'naija-reel__poster' }}
+                {%- endif -%}
+
+                <div class="naija-reel__top">
+                  {%- if block.settings.handle != blank -%}
+                    <span class="naija-reel__handle">{{ block.settings.handle | escape }}</span>
+                  {%- else -%}
+                    <span></span>
+                  {%- endif -%}
+
+                  <span
+                    class="naija-reel__duration"
+                    data-naija-reel-duration
+                    {% if block.settings.duration == blank %}hidden{% endif %}
+                  >
+                    {{- block.settings.duration | escape -}}
+                  </span>
+                </div>
+
+                {%- if vid_obj != blank or vid_url != blank -%}
+                  <button
+                    type="button"
+                    class="naija-reel__play"
+                    aria-label="Play or pause video"
+                  >
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <polygon points="7 4 20 12 7 20 7 4"/>
+                    </svg>
+                  </button>
+                {%- endif -%}
+              </div>
+
+              {%- if prod != blank -%}
+                <div class="naija-reel__prod">
+                  <a href="{{ prod.url }}" class="naija-reel__prod-link">
+                    {%- if prod.featured_image != blank -%}
+                      <img
+                        src="{{ prod.featured_image | image_url: width: 120 }}"
+                        alt="{{ prod.title | escape }}"
+                        class="naija-reel__thumb"
+                        loading="lazy"
+                        width="36"
+                        height="36"
+                      >
+                    {%- endif -%}
+                    <div class="naija-reel__prod-info">
+                      <div class="naija-reel__prod-title">{{ prod.title | escape }}</div>
+                      <div class="naija-reel__prod-price">
+                        {{ prod_v.price | money_without_trailing_zeros | replace: 'Rs. ', curr_sym | replace: 'Rs.', curr_sym }}
+                      </div>
+                    </div>
+                  </a>
+
+                  <button
+                    type="button"
+                    class="naija-reel__add"
+                    data-naija-home-atc
+                    data-variant-id="{{ prod_v.id }}"
+                    aria-label="Add {{ prod.title | escape }} to cart"
+                    {% unless prod_v.available %}disabled{% endunless %}
+                  >
+                    +
+                  </button>
+                </div>
+              {%- endif -%}
+            </article>
+          {%- endfor -%}
+        </div>
+      </div>
+    </section>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Naija Shoppable Videos",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "In Real Routines"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Creators & community members sharing daily rituals"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Typography (Brand Guide)"
+    },
+    {
+      "type": "select",
+      "id": "heading_font",
+      "label": "Heading font",
+      "options": [
+        { "value": "global", "label": "Use Theme Settings" },
+        { "value": "cormorant_garamond", "label": "Cormorant Garamond (Serif)" },
+        { "value": "poppins", "label": "Poppins (Sans)" },
+        { "value": "theme_default", "label": "Theme Header Font" }
+      ],
+      "default": "global"
+    },
+    {
+      "type": "select",
+      "id": "body_font",
+      "label": "Body font",
+      "options": [
+        { "value": "global", "label": "Use Theme Settings" },
+        { "value": "poppins", "label": "Poppins (Sans)" },
+        { "value": "cormorant_garamond", "label": "Cormorant Garamond (Serif)" },
+        { "value": "theme_default", "label": "Theme Body Font" }
+      ],
+      "default": "global"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 56
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video_card",
+      "name": "Shoppable Video",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Shopify hosted video"
+        },
+        {
+          "type": "text",
+          "id": "video_url",
+          "label": "Video URL (.mp4, optional)",
+          "info": "Used if no Shopify hosted video is selected above."
+        },
+        {
+          "type": "image_picker",
+          "id": "poster_image",
+          "label": "Cover / poster image (optional)"
+        },
+        {
+          "type": "text",
+          "id": "handle",
+          "label": "Instagram handle",
+          "default": "@ananya.botanicals"
+        },
+        {
+          "type": "text",
+          "id": "duration",
+          "label": "Duration badge (optional)",
+          "info": "Auto-detected from video when left blank."
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Linked product"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Naija Shoppable Videos",
+      "blocks": [
+        { "type": "video_card", "settings": { "handle": "@ananya.botanicals" } },
+        { "type": "video_card", "settings": { "handle": "@tanya.skindiary" } },
+        { "type": "video_card", "settings": { "handle": "@arjun.hairrituals" } },
+        { "type": "video_card", "settings": { "handle": "@kavya.slowliving" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

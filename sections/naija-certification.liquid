@@ -1,0 +1,257 @@
+<div
+  class="naija-home-section{% if section.settings.color_scheme != blank and section.settings.color_scheme != 'scheme-1' %} gradient color-{{ section.settings.color_scheme }}{% endif %}"
+  style="{% render 'naija-pdp-fonts', section: section %}"
+>
+  {%- style -%}
+    .naija-cert-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    }
+    @media (min-width: 750px) {
+      .naija-cert-{{ section.id }} {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+  {%- endstyle -%}
+
+  <section
+    id="ecocert-difference"
+    class="naija-cert naija-cert-{{ section.id }}"
+    aria-labelledby="naija-cert-heading-{{ section.id }}"
+  >
+    <div class="naija-home-container{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+      <div class="naija-cert__grid">
+        <div class="naija-cert__media-wrap">
+          <div class="naija-cert__media">
+            {%- if section.settings.image != blank -%}
+              <img
+                src="{{ section.settings.image | image_url: width: 1000 }}"
+                srcset="
+                  {{ section.settings.image | image_url: width: 540 }} 540w,
+                  {{ section.settings.image | image_url: width: 800 }} 800w,
+                  {{ section.settings.image | image_url: width: 1100 }} 1100w
+                "
+                sizes="(min-width: 990px) 46vw, 94vw"
+                alt="{{ section.settings.heading | default: 'ECOCERT COSMOS Organic' | escape }}"
+                loading="lazy"
+                width="{{ section.settings.image.width | default: 900 }}"
+                height="{{ section.settings.image.height | default: 790 }}"
+              >
+            {%- else -%}
+              {{ 'image' | placeholder_svg_tag }}
+            {%- endif -%}
+          </div>
+
+          {%- if section.settings.show_badge and section.settings.badge_title != blank -%}
+            <div class="naija-cert__badge">
+              <svg class="naija-cert__badge-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.5 2"/>
+                <circle cx="20" cy="20" r="13" stroke="currentColor" stroke-width="1.2"/>
+                <text x="20" y="18.5" text-anchor="middle" font-size="5" font-weight="700" fill="currentColor">ECO</text>
+                <text x="20" y="24" text-anchor="middle" font-size="4.6" font-weight="700" fill="currentColor">CERT</text>
+              </svg>
+              <div>
+                <div class="naija-cert__badge-title">{{ section.settings.badge_title | escape }}</div>
+                {%- if section.settings.badge_subtitle != blank -%}
+                  <div class="naija-cert__badge-sub">{{ section.settings.badge_subtitle | escape }}</div>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+
+        <div class="naija-cert__content">
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="naija-cert__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          {%- endif -%}
+
+          {%- if section.settings.heading != blank -%}
+            <h2 id="naija-cert-heading-{{ section.id }}" class="naija-cert__heading">
+              {{ section.settings.heading | escape }}
+            </h2>
+          {%- endif -%}
+
+          {%- if section.settings.description != blank -%}
+            <p class="naija-cert__desc">{{ section.settings.description | escape }}</p>
+          {%- endif -%}
+
+          {%- if section.blocks.size > 0 -%}
+            <ul class="naija-cert__list">
+              {%- for block in section.blocks -%}
+                {%- if block.settings.text != blank -%}
+                  <li class="naija-cert__item" {{ block.shopify_attributes }}>
+                    <span class="naija-cert__check" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"/>
+                      </svg>
+                    </span>
+                    <span>{{ block.settings.text | escape }}</span>
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+
+          {%- if section.settings.button_label != blank -%}
+            <a
+              href="{{ section.settings.button_link | default: '#' }}"
+              class="naija-cert__btn"
+            >
+              <span>{{ section.settings.button_label | escape }}</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Naija Certification Split",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Certification image"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badge",
+      "label": "Show floating badge on image",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "badge_title",
+      "label": "Badge title",
+      "default": "ECOCERT GREENLIFE"
+    },
+    {
+      "type": "text",
+      "id": "badge_subtitle",
+      "label": "Badge subtitle",
+      "default": "COSMOS-Organic Standard"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "VERIFIED INTEGRITY • SOIL TO BOTTLE"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Title",
+      "default": "ECOCERT COSMOS-Organic Certified"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "At Naija ORGANICS, purity is audited—not assumed. Every certified formulation meets the global COSMOS-Organic benchmark: verifying organic farming origins, green chemistry processing, 100% vegan ethics, and small-batch freshness crafted in Karnataka."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Explore Our Standards"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Typography (Brand Guide)"
+    },
+    {
+      "type": "select",
+      "id": "heading_font",
+      "label": "Heading font",
+      "options": [
+        { "value": "global", "label": "Use Theme Settings" },
+        { "value": "cormorant_garamond", "label": "Cormorant Garamond (Serif)" },
+        { "value": "poppins", "label": "Poppins (Sans)" },
+        { "value": "theme_default", "label": "Theme Header Font" }
+      ],
+      "default": "global"
+    },
+    {
+      "type": "select",
+      "id": "body_font",
+      "label": "Body font",
+      "options": [
+        { "value": "global", "label": "Use Theme Settings" },
+        { "value": "poppins", "label": "Poppins (Sans)" },
+        { "value": "cormorant_garamond", "label": "Cormorant Garamond (Serif)" },
+        { "value": "theme_default", "label": "Theme Body Font" }
+      ],
+      "default": "global"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 56
+    }
+  ],
+  "blocks": [
+    {
+      "type": "highlight",
+      "name": "Checklist Point",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Point text",
+          "default": "Certified soil-to-bottle organic farming & biodegradable plant chemistry"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Naija Certification Split",
+      "blocks": [
+        { "type": "highlight", "settings": { "text": "Certified soil-to-bottle organic farming & biodegradable plant chemistry" } },
+        { "type": "highlight", "settings": { "text": "Zero sulphates (SLS/SLES), parabens, silicones, or synthetic fragrances" } },
+        { "type": "highlight", "settings": { "text": "100% vegan, cruelty-free & small-batch crafted in Ankola, Karnataka" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

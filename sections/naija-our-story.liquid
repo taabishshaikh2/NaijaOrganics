@@ -1,0 +1,346 @@
+{%- if section.blocks.size > 0 -%}
+  {%- assign first_step = section.blocks.first -%}
+  {%- assign total_steps_padded = section.blocks.size -%}
+  {%- if section.blocks.size < 10 -%}
+    {%- assign total_steps_padded = '0' | append: section.blocks.size -%}
+  {%- endif -%}
+
+  <div
+    class="naija-home-section{% if section.settings.color_scheme != blank and section.settings.color_scheme != 'scheme-1' %} gradient color-{{ section.settings.color_scheme }}{% endif %}"
+    style="{% render 'naija-pdp-fonts', section: section %}"
+  >
+    {%- style -%}
+      .naija-story-{{ section.id }} {
+        padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+        padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+      }
+      @media (min-width: 750px) {
+        .naija-story-{{ section.id }} {
+          padding-top: {{ section.settings.padding_top }}px;
+          padding-bottom: {{ section.settings.padding_bottom }}px;
+        }
+      }
+    {%- endstyle -%}
+
+    <section
+      class="naija-story-sec naija-story-{{ section.id }}"
+      data-naija-story
+      aria-labelledby="naija-story-heading-{{ section.id }}"
+    >
+      <div class="naija-home-container">
+        <div class="naija-story__head">
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="naija-story__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          {%- endif -%}
+
+          {%- if section.settings.heading != blank -%}
+            <h2 id="naija-story-heading-{{ section.id }}" class="naija-story__heading">
+              {{ section.settings.heading | escape }}
+            </h2>
+          {%- endif -%}
+
+          {%- if section.settings.subtitle != blank -%}
+            <p class="naija-story__sub">{{ section.settings.subtitle | escape }}</p>
+          {%- endif -%}
+        </div>
+
+        <div class="naija-story__layout">
+          <div class="naija-story__sticky-col">
+            <div class="naija-story__stage">
+              {%- for block in section.blocks -%}
+                {%- assign step_img = block.settings.image -%}
+                {%- if step_img != blank -%}
+                  <img
+                    src="{{ step_img | image_url: width: 1000 }}"
+                    srcset="
+                      {{ step_img | image_url: width: 540 }} 540w,
+                      {{ step_img | image_url: width: 840 }} 840w,
+                      {{ step_img | image_url: width: 1100 }} 1100w
+                    "
+                    sizes="(min-width: 990px) 42vw, 92vw"
+                    alt="{{ block.settings.title | default: section.settings.heading | escape }}"
+                    class="naija-story__stage-img{% if forloop.first %} is-active{% endif %}"
+                    data-naija-story-img="{{ forloop.index0 }}"
+                    loading="lazy"
+                    width="{{ step_img.width | default: 800 }}"
+                    height="{{ step_img.height | default: 920 }}"
+                  >
+                {%- else -%}
+                  {%- assign ph_class = 'naija-story__stage-img' -%}
+                  {%- if forloop.first -%}
+                    {%- assign ph_class = 'naija-story__stage-img is-active' -%}
+                  {%- endif -%}
+                  <div class="{{ ph_class }}" data-naija-story-img="{{ forloop.index0 }}">
+                    {{ 'lifestyle-1' | placeholder_svg_tag }}
+                  </div>
+                {%- endif -%}
+              {%- endfor -%}
+
+              <div class="naija-story__stage-top">
+                <span class="naija-story__stage-tag">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                  </svg>
+                  <span data-naija-story-eyebrow>{{ first_step.settings.eyebrow | escape }}</span>
+                </span>
+                <span class="naija-story__stage-count" data-naija-story-count>01 / {{ total_steps_padded }}</span>
+              </div>
+
+              <div class="naija-story__stage-overlay">
+                <div class="naija-story__stage-title" data-naija-story-title>
+                  {{ first_step.settings.title | escape }}
+                </div>
+                <p class="naija-story__stage-cap" data-naija-story-cap>
+                  {{ first_step.settings.image_caption | escape }}
+                </p>
+              </div>
+
+              <div class="naija-story__stage-bar">
+                <div class="naija-story__stage-fill" data-naija-story-bar-fill></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="naija-story__timeline">
+              <div class="naija-story__rail" aria-hidden="true">
+                <div class="naija-story__rail-fill" data-naija-story-rail-fill></div>
+              </div>
+
+              {%- for block in section.blocks -%}
+                {%- assign step_num_padded = forloop.index -%}
+                {%- if forloop.index < 10 -%}
+                  {%- assign step_num_padded = '0' | append: forloop.index -%}
+                {%- endif -%}
+                <article
+                  class="naija-story__step{% if forloop.first %} is-active is-passed{% endif %}"
+                  data-naija-story-step="{{ forloop.index0 }}"
+                  data-eyebrow="{{ block.settings.eyebrow | escape }}"
+                  data-title="{{ block.settings.title | escape }}"
+                  data-caption="{{ block.settings.image_caption | escape }}"
+                  {{ block.shopify_attributes }}
+                >
+                  <span class="naija-story__node" aria-hidden="true">{{ forloop.index }}</span>
+
+                  {%- if block.settings.image != blank -%}
+                    <img
+                      src="{{ block.settings.image | image_url: width: 900 }}"
+                      srcset="
+                        {{ block.settings.image | image_url: width: 480 }} 480w,
+                        {{ block.settings.image | image_url: width: 760 }} 760w
+                      "
+                      sizes="92vw"
+                      alt="{{ block.settings.title | default: section.settings.heading | escape }}"
+                      class="naija-story__step-mobile-img"
+                      loading="lazy"
+                      width="{{ block.settings.image.width | default: 800 }}"
+                      height="{{ block.settings.image.height | default: 600 }}"
+                    >
+                  {%- endif -%}
+
+                  <div class="naija-story__step-meta">
+                    <span class="naija-story__step-num">{{ step_num_padded }}</span>
+                    <span class="naija-story__step-line" aria-hidden="true"></span>
+                    {%- if block.settings.eyebrow != blank -%}
+                      <span class="naija-story__step-eyebrow">{{ block.settings.eyebrow | escape }}</span>
+                    {%- endif -%}
+                  </div>
+
+                  {%- if block.settings.title != blank -%}
+                    <h3 class="naija-story__step-title">{{ block.settings.title | escape }}</h3>
+                  {%- endif -%}
+
+                  {%- if block.settings.description != blank -%}
+                    <p class="naija-story__step-desc">{{ block.settings.description | escape }}</p>
+                  {%- endif -%}
+                </article>
+              {%- endfor -%}
+            </div>
+
+            {%- if section.settings.button_label != blank -%}
+              <div class="naija-story__cta-wrap">
+                <a href="{{ section.settings.button_link | default: '#' }}" class="naija-story__cta">
+                  <span>{{ section.settings.button_label | escape }}</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                  </svg>
+                </a>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Naija Our Story Timeline",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "OUR STORY • CRAFTED WITH PATIENCE"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Where Nature Meets Nurture"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Derived from Sanskrit meaning “authentic”, Naija blends organic Indian botanicals with unhurried small-batch integrity."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Explore button label",
+      "default": "Explore Our Story"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Explore button link"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Typography (Brand Guide)"
+    },
+    {
+      "type": "select",
+      "id": "heading_font",
+      "label": "Heading font",
+      "options": [
+        { "value": "global", "label": "Use Theme Settings" },
+        { "value": "cormorant_garamond", "label": "Cormorant Garamond (Serif)" },
+        { "value": "poppins", "label": "Poppins (Sans)" },
+        { "value": "theme_default", "label": "Theme Header Font" }
+      ],
+      "default": "global"
+    },
+    {
+      "type": "select",
+      "id": "body_font",
+      "label": "Body font",
+      "options": [
+        { "value": "global", "label": "Use Theme Settings" },
+        { "value": "poppins", "label": "Poppins (Sans)" },
+        { "value": "cormorant_garamond", "label": "Cormorant Garamond (Serif)" },
+        { "value": "theme_default", "label": "Theme Body Font" }
+      ],
+      "default": "global"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Story Step",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Step image"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Step tag / eyebrow",
+          "default": "Karnataka Origins"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Step title",
+          "default": "Rooted in Pure Botanical Soil"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Step description",
+          "default": "Born in Ankola along the lush foothills of the Western Ghats, Naija (“authentic” in Sanskrit) sources cold-pressed plant oils, leaves, and floral distillates close to our formulation studio."
+        },
+        {
+          "type": "text",
+          "id": "image_caption",
+          "label": "Image overlay caption (desktop)",
+          "default": "Western Ghats harvest • Ankola, Karnataka"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Naija Our Story Timeline",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "eyebrow": "Karnataka Origins",
+            "title": "Rooted in Pure Botanical Soil",
+            "description": "Born in Ankola along the lush foothills of the Western Ghats, Naija (“authentic” in Sanskrit) sources cold-pressed plant oils, leaves, and floral distillates close to our formulation studio.",
+            "image_caption": "Western Ghats harvest • Ankola, Karnataka"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "eyebrow": "Small-Batch Precision",
+            "title": "Unhurried Craft Without Shortcuts",
+            "description": "Every cleanser, lotion, and soap bar is poured in small batches—never diluted with petrochemicals, SLS/SLES sulphates, silicones, or synthetic perfumes.",
+            "image_caption": "Small-batch compounding • Fresh botanical batches"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "eyebrow": "Verified Integrity",
+            "title": "Independently Audited Standards",
+            "description": "From 100% vegan and cruelty-free formulas across the range to ECOCERT COSMOS-Organic audited cleansers and conditioners, every ingredient on our label is transparent.",
+            "image_caption": "Small-batch amber apothecary bottling"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

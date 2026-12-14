@@ -1,0 +1,397 @@
+(() => {
+  if (window.__naijaHomeLoaded) return;
+  window.__naijaHomeLoaded = true;
+
+  async function naijaAddToCart(variantId, btn) {
+    if (!variantId || !btn || btn.disabled) return;
+    const originalHtml = btn.innerHTML;
+    btn.disabled = true;
+    btn.dataset.adding = 'true';
+
+    const cartEl =
+      document.querySelector('cart-notification') || document.querySelector('cart-drawer');
+    const body = { id: Number(variantId), quantity: 1 };
+    if (cartEl && typeof cartEl.getSectionsToRender === 'function') {
+      body.sections = cartEl.getSectionsToRender().map((s) => s.id);
+      body.sections_url = window.location.pathname;
+    }
+
+    try {
+      const addUrl =
+        (window.routes && window.routes.cart_add_url) ||
+        ((window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/') +
+          'cart/add.js';
+
+      const res = await fetch(addUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Requested-With': 'XMLHttpRequest',
+        },
+        body: JSON.stringify(body),
+      });
+      const data = await res.json();
+
+      if (!res.ok || data.status) {
+        btn.textContent = 'Unavailable';
+        setTimeout(() => {
+          btn.innerHTML = originalHtml;
+          btn.disabled = false;
+          delete btn.dataset.adding;
+        }, 1500);
+        return;
+      }
+
+      if (typeof publish === 'function' && window.PUB_SUB_EVENTS) {
+        publish(PUB_SUB_EVENTS.cartUpdate, {
+          source: 'naija-home',
+          productVariantId: variantId,
+          cartData: data,
+        });
+      }
+
+      if (cartEl && typeof cartEl.renderContents === 'function') {
+        if (cartEl.classList.contains('is-empty')) cartEl.classList.remove('is-empty');
+        cartEl.renderContents(data);
+      } else {
+        window.location.href = (window.routes && window.routes.cart_url) || '/cart';
+      }
+
+      btn.textContent = btn.classList.contains('naija-reel__add') ? '✓' : 'Added';
+      setTimeout(() => {
+        btn.innerHTML = originalHtml;
+        btn.disabled = false;
+        delete btn.dataset.adding;
+      }, 1200);
+    } catch (err) {
+      console.error('Naija add to cart error:', err);
+      btn.innerHTML = originalHtml;
+      btn.disabled = false;
+      delete btn.dataset.adding;
+    }
+  }
+
+  function initHeroSliders(scope) {
+    (scope || document).querySelectorAll('[data-naija-hero]').forEach((hero) => {
+      if (hero.dataset.naijaBound === 'true') return;
+      hero.dataset.naijaBound = 'true';
+
+      const track = hero.querySelector('[data-naija-hero-track]');
+      const slides = Array.from(hero.querySelectorAll('[data-naija-hero-slide]'));
+      if (!track || slides.length <= 1) return;
+
+      const dots = Array.from(hero.querySelectorAll('[data-naija-hero-dot]'));
+      const prevBtn = hero.querySelector('[data-naija-hero-prev]');
+      const nextBtn = hero.querySelector('[data-naija-hero-next]');
+      const autoRotate = hero.dataset.autoRotate === 'true';
+      const intervalMs = Math.max(2500, Number(hero.dataset.speedMs) || 5000);
+
+      let index = 0;
+      let timer = null;
+
+      const goTo = (nextIdx) => {
+        index = ((nextIdx % slides.length) + slides.length) % slides.length;
+        track.style.transform = `translate3d(-${index * 100}%, 0, 0)`;
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('is-active', i === index);
+          dot.setAttribute('aria-current', i === index ? 'true' : 'false');
+        });
+      };
+
+      const stop = () => {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+      };
+
+      const start = () => {
+        stop();
+        if (!autoRotate) return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        timer = setInterval(() => {
+          if (!document.hidden) goTo(index + 1);
+        }, intervalMs);
+      };
+
+      if (prevBtn) prevBtn.addEventListener('click', () => { goTo(index - 1); start(); });
+      if (nextBtn) nextBtn.addEventListener('click', () => { goTo(index + 1); start(); });
+      dots.forEach((dot, i) => dot.addEventListener('click', () => { goTo(i); start(); }));
+
+      let touchX = null;
+      hero.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches.length === 1) {
+          touchX = e.touches[0].clientX;
+          stop();
+        }
+      }, { passive: true });
+      hero.addEventListener('touchend', (e) => {
+        if (touchX === null || !e.changedTouches || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        touchX = null;
+        if (Math.abs(dx) > 40) goTo(dx < 0 ? index + 1 : index - 1);
+        start();
+      }, { passive: true });
+
+      hero.addEventListener('mouseenter', stop);
+      hero.addEventListener('mouseleave', start);
+      goTo(0);
+      start();
+    });
+  }
+
+  function initConcernTabs(scope) {
+    (scope || document).querySelectorAll('[data-naija-concerns]').forEach((sec) => {
+      if (sec.dataset.naijaBound === 'true') return;
+      sec.dataset.naijaBound = 'true';
+
+      const tabs = Array.from(sec.querySelectorAll('[data-naija-concern-tab]'));
+      const panels = Array.from(sec.querySelectorAll('[data-naija-concern-panel]'));
+      if (!tabs.length) return;
+
+      const activate = (id) => {
+        tabs.forEach((tab) => {
+          const active = tab.dataset.naijaConcernTab === id;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        panels.forEach((panel) => {
+          const active = panel.dataset.naijaConcernPanel === id;
+          panel.classList.toggle('is-active', active);
+          panel.hidden = !active;
+        });
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => activate(tab.dataset.naijaConcernTab));
+      });
+    });
+  }
+
+  function initComparisonSliders(scope) {
+    (scope || document).querySelectorAll('[data-naija-compare]').forEach((box) => {
+      if (box.dataset.naijaBound === 'true') return;
+      box.dataset.naijaBound = 'true';
+
+      const divider = box.querySelector('[data-naija-compare-divider]');
+      const minPct = 10;
+      const maxPct = 90;
+      let pct = Math.min(maxPct, Math.max(minPct, Number(box.dataset.initial) || 50));
+      let dragging = false;
+
+      const render = (nextPct) => {
+        pct = Math.min(maxPct, Math.max(minPct, nextPct));
+        box.style.setProperty('--naija-split', `${pct}%`);
+        if (divider) divider.setAttribute('aria-valuenow', String(Math.round(pct)));
+      };
+
+      const updateFromClientX = (clientX) => {
+        const rect = box.getBoundingClientRect();
+        if (!rect.width) return;
+        const ratio = ((clientX - rect.left) / rect.width) * 100;
+        render(ratio);
+      };
+
+      box.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.naija-compare__product')) return;
+        dragging = true;
+        box.setPointerCapture && box.setPointerCapture(e.pointerId);
+        updateFromClientX(e.clientX);
+      });
+
+      box.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        updateFromClientX(e.clientX);
+      });
+
+      const stopDrag = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        box.releasePointerCapture && e.pointerId != null && box.releasePointerCapture(e.pointerId);
+      };
+
+      box.addEventListener('pointerup', stopDrag);
+      box.addEventListener('pointercancel', stopDrag);
+
+      if (divider) {
+        divider.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowLeft') { e.preventDefault(); render(pct - 5); }
+          if (e.key === 'ArrowRight') { e.preventDefault(); render(pct + 5); }
+        });
+      }
+
+      render(pct);
+    });
+  }
+
+  function initShoppableVideos(scope) {
+    (scope || document).querySelectorAll('[data-naija-reels]').forEach((sec) => {
+      if (sec.dataset.naijaBound === 'true') return;
+      sec.dataset.naijaBound = 'true';
+
+      const reels = Array.from(sec.querySelectorAll('[data-naija-reel]'));
+
+      reels.forEach((reel) => {
+        const media = reel.querySelector('[data-naija-reel-media]');
+        const video = reel.querySelector('video');
+        const durationEl = reel.querySelector('[data-naija-reel-duration]');
+        if (!media || !video) return;
+
+        if (durationEl && !durationEl.textContent.trim()) {
+          const formatDuration = () => {
+            if (!Number.isFinite(video.duration) || video.duration <= 0) return;
+            const total = Math.round(video.duration);
+            const mins = Math.floor(total / 60);
+            const secs = String(total % 60).padStart(2, '0');
+            durationEl.textContent = `${mins}:${secs}`;
+            durationEl.hidden = false;
+          };
+          if (video.readyState >= 1) formatDuration();
+          video.addEventListener('loadedmetadata', formatDuration, { once: true });
+        }
+
+        const sync = () => reel.classList.toggle('is-playing', !video.paused);
+        video.addEventListener('play', sync);
+        video.addEventListener('pause', sync);
+
+        media.addEventListener('click', () => {
+          if (video.paused) {
+            reels.forEach((other) => {
+              if (other === reel) return;
+              const ov = other.querySelector('video');
+              if (ov && !ov.paused) ov.pause();
+            });
+            video.muted = false;
+            const p = video.play();
+            if (p && typeof p.catch === 'function') {
+              p.catch(() => {
+                video.muted = true;
+                video.play().catch(() => {});
+              });
+            }
+          } else {
+            video.pause();
+          }
+        });
+      });
+    });
+  }
+
+  function initStoryTimelines(scope) {
+    (scope || document).querySelectorAll('[data-naija-story]').forEach((sec) => {
+      if (sec.dataset.naijaBound === 'true') return;
+      sec.dataset.naijaBound = 'true';
+
+      const steps = Array.from(sec.querySelectorAll('[data-naija-story-step]'));
+      const stageImgs = Array.from(sec.querySelectorAll('[data-naija-story-img]'));
+      const countEl = sec.querySelector('[data-naija-story-count]');
+      const eyebrowEl = sec.querySelector('[data-naija-story-eyebrow]');
+      const titleEl = sec.querySelector('[data-naija-story-title]');
+      const capEl = sec.querySelector('[data-naija-story-cap]');
+      const stageFill = sec.querySelector('[data-naija-story-bar-fill]');
+      const railFill = sec.querySelector('[data-naija-story-rail-fill]');
+      if (!steps.length) return;
+
+      let activeIdx = 0;
+
+      const setActive = (idx) => {
+        const clamped = Math.max(0, Math.min(steps.length - 1, idx));
+        activeIdx = clamped;
+
+        steps.forEach((step, i) => {
+          step.classList.toggle('is-active', i === clamped);
+          step.classList.toggle('is-passed', i <= clamped);
+        });
+
+        stageImgs.forEach((img, i) => {
+          img.classList.toggle('is-active', i === clamped);
+        });
+
+        const activeStep = steps[clamped];
+        if (countEl) {
+          const totalPad = String(steps.length).padStart(2, '0');
+          const curPad = String(clamped + 1).padStart(2, '0');
+          countEl.textContent = `${curPad} / ${totalPad}`;
+        }
+        if (eyebrowEl) eyebrowEl.textContent = activeStep.dataset.eyebrow || '';
+        if (titleEl) titleEl.textContent = activeStep.dataset.title || '';
+        if (capEl) capEl.textContent = activeStep.dataset.caption || '';
+
+        const pct = ((clamped + 1) / steps.length) * 100;
+        if (stageFill) stageFill.style.width = `${pct}%`;
+
+        if (railFill) {
+          const progress = steps.length > 1 ? (clamped / (steps.length - 1)) * 100 : 100;
+          railFill.style.height = `${progress}%`;
+        }
+      };
+
+      steps.forEach((step, i) => {
+        step.addEventListener('click', () => {
+          setActive(i);
+          step.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+
+      const onScroll = () => {
+        if (window.innerWidth < 990) {
+          setActive(activeIdx);
+          return;
+        }
+        const focusY = window.innerHeight * 0.45;
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        steps.forEach((step, i) => {
+          const rect = step.getBoundingClientRect();
+          const mid = rect.top + rect.height * 0.35;
+          const dist = Math.abs(mid - focusY);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestIdx = i;
+          }
+        });
+        if (bestIdx !== activeIdx) setActive(bestIdx);
+      };
+
+      let ticking = false;
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(() => {
+            onScroll();
+            ticking = false;
+          });
+        },
+        { passive: true }
+      );
+
+      setActive(0);
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const atcBtn = e.target.closest('[data-naija-home-atc]');
+    if (!atcBtn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    naijaAddToCart(atcBtn.dataset.variantId, atcBtn);
+  });
+
+  function boot(scope) {
+    initHeroSliders(scope);
+    initConcernTabs(scope);
+    initComparisonSliders(scope);
+    initShoppableVideos(scope);
+    initStoryTimelines(scope);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => boot(document));
+  } else {
+    boot(document);
+  }
+
+  document.addEventListener('shopify:section:load', (e) => boot(e.target));
+})();

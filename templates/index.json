@@ -1,1 +1,406 @@
-{"sections":{"slideshow_UVMgx7":{"type":"slideshow","blocks":{"slide_cU3GVW":{"type":"slide","settings":{"image":"shopify:\/\/shop_images\/1920_x_750_px.png","heading":"","heading_size":"h2","subheading":"","button_label":"","link":"shopify:\/\/collections\/all","button_style_secondary":false,"box_align":"middle-left","show_text_box":false,"text_alignment":"left","image_overlay_opacity":0,"color_scheme":"","text_alignment_mobile":"center"}},"slide_rmpqKW":{"type":"slide","settings":{"image":"shopify:\/\/shop_images\/hair-mask-ban.jpg","heading":"","heading_size":"h2","subheading":"","button_label":"","link":"","button_style_secondary":false,"box_align":"top-left","show_text_box":false,"text_alignment":"left","image_overlay_opacity":0,"color_scheme":"scheme-1","text_alignment_mobile":"center"}},"slide_8wg3ge":{"type":"slide","settings":{"image":"shopify:\/\/shop_images\/Lip_Balm_Banner.png","heading":"","heading_size":"h2","subheading":"","button_label":"","link":"shopify:\/\/collections\/all","button_style_secondary":false,"box_align":"middle-center","show_text_box":false,"text_alignment":"left","image_overlay_opacity":0,"color_scheme":"scheme-1","text_alignment_mobile":"center"}},"slide_aVJwta":{"type":"slide","settings":{"image":"shopify:\/\/shop_images\/NAIJA_NEW_SET_BANNERS-01.png","heading":"","heading_size":"h2","subheading":"","button_label":"","link":"shopify:\/\/collections\/all","button_style_secondary":true,"box_align":"middle-left","show_text_box":false,"text_alignment":"left","image_overlay_opacity":0,"color_scheme":"","text_alignment_mobile":"center"}}},"block_order":["slide_cU3GVW","slide_rmpqKW","slide_8wg3ge","slide_aVJwta"],"settings":{"layout":"full_bleed","slide_height":"adapt_image","slider_visual":"dots","auto_rotate":false,"change_slides_speed":3,"image_behavior":"none","show_text_below":false,"accessibility_info":""}},"featured_collection_H9Bmpw":{"type":"featured-collection","name":"t:sections.featured-collection.presets.name","settings":{"title":"Best sellers","heading_size":"h2","description":"","show_description":false,"description_style":"body","collection":"bestsellers","products_to_show":4,"columns_desktop":4,"full_width":false,"show_view_all":true,"view_all_style":"solid","enable_desktop_slider":true,"color_scheme":"","image_ratio":"adapt","image_shape":"default","show_secondary_image":true,"show_vendor":false,"show_rating":true,"enable_quick_add":true,"columns_mobile":"2","swipe_on_mobile":true,"padding_top":0,"padding_bottom":0}},"featured-collection":{"type":"featured-collection","settings":{"title":"Handmade Organic soaps","heading_size":"h2","description":"","show_description":false,"description_style":"subtitle","collection":"bathing-soaps","products_to_show":10,"columns_desktop":5,"full_width":false,"show_view_all":false,"view_all_style":"solid","enable_desktop_slider":true,"color_scheme":"scheme-1","image_ratio":"square","image_shape":"default","show_secondary_image":true,"show_vendor":false,"show_rating":true,"enable_quick_add":true,"columns_mobile":"2","swipe_on_mobile":true,"padding_top":0,"padding_bottom":0}},"featured_collection_w7PLmR":{"type":"featured-collection","name":"t:sections.featured-collection.presets.name","settings":{"title":"Lip balm","heading_size":"h2","description":"","show_description":false,"description_style":"body","collection":"lip-balm","products_to_show":4,"columns_desktop":4,"full_width":false,"show_view_all":true,"view_all_style":"solid","enable_desktop_slider":false,"color_scheme":"","image_ratio":"adapt","image_shape":"default","show_secondary_image":false,"show_vendor":false,"show_rating":false,"enable_quick_add":false,"columns_mobile":"2","swipe_on_mobile":false,"padding_top":36,"padding_bottom":36}},"featured_collection_eF38QM":{"type":"featured-collection","name":"t:sections.featured-collection.presets.name","settings":{"title":"Bodywashes","heading_size":"h2","description":"","show_description":false,"description_style":"body","collection":"body-wash","products_to_show":4,"columns_desktop":4,"full_width":false,"show_view_all":true,"view_all_style":"solid","enable_desktop_slider":false,"color_scheme":"","image_ratio":"adapt","image_shape":"default","show_secondary_image":false,"show_vendor":false,"show_rating":false,"enable_quick_add":false,"columns_mobile":"2","swipe_on_mobile":false,"padding_top":36,"padding_bottom":36}},"rich_text_n4hPdq":{"type":"rich-text","blocks":{"heading_re6tHX":{"type":"heading","settings":{"heading":"CLEAN INGREDIENTS, POWERFUL RESULTS","heading_size":"h2"}},"text_eNjYaN":{"type":"text","settings":{"text":"<h1><strong>Taking care of your skin is both physical and emotional, you’ll know it once you get started<\/strong><\/h1>"}},"button_9LyyrF":{"type":"button","settings":{"button_label":"Read More","button_link":"shopify:\/\/collections\/skin-lotion","button_style_secondary":false,"button_label_2":"","button_link_2":"","button_style_secondary_2":false}}},"block_order":["heading_re6tHX","text_eNjYaN","button_9LyyrF"],"settings":{"desktop_content_position":"center","content_alignment":"left","color_scheme":"scheme-3","full_width":true,"padding_top":40,"padding_bottom":52}},"collection_list_UTtz7L":{"type":"collection-list","blocks":{"featured_collection_4UwCJn":{"type":"featured_collection","settings":{"collection":"body-wash"}},"featured_collection_47hFmp":{"type":"featured_collection","settings":{"collection":"shampoo-conditioner-for-hair"}},"featured_collection_Vk9iRq":{"type":"featured_collection","settings":{"collection":"skin-lotion"}},"featured_collection_b6ncLh":{"type":"featured_collection","settings":{"collection":"face-serum"}}},"block_order":["featured_collection_4UwCJn","featured_collection_47hFmp","featured_collection_Vk9iRq","featured_collection_b6ncLh"],"settings":{"title":"Shop by Category","heading_size":"h2","image_ratio":"square","columns_desktop":4,"color_scheme":"","show_view_all":false,"columns_mobile":"1","swipe_on_mobile":false,"padding_top":36,"padding_bottom":36}},"multicolumn_zRbFJP":{"type":"multicolumn","blocks":{"column_mbEpK6":{"type":"column","settings":{"image":"shopify:\/\/shop_images\/Naija_Call_Outs-05.png","title":"","text":"","link_label":"","link":""}},"column_VtAPxb":{"type":"column","settings":{"image":"shopify:\/\/shop_images\/Naija_Call_Outs-02.png","title":"","text":"","link_label":"","link":""}},"column_7LXmrd":{"type":"column","settings":{"image":"shopify:\/\/shop_images\/Naija_Call_Outs-03.png","title":"","text":"","link_label":"","link":""}},"column_XafPfp":{"type":"column","settings":{"image":"shopify:\/\/shop_images\/Naija_Call_Outs-01.png","title":"","text":"","link_label":"","link":""}},"column_JUitHm":{"type":"column","settings":{"image":"shopify:\/\/shop_images\/Naija_Call_Outs-12.png","title":"","text":"","link_label":"","link":""}},"column_rWHGHr":{"type":"column","settings":{"image":"shopify:\/\/shop_images\/Naija_Call_Outs-11.png","title":"","text":"","link_label":"","link":""}}},"block_order":["column_mbEpK6","column_VtAPxb","column_7LXmrd","column_XafPfp","column_JUitHm","column_rWHGHr"],"settings":{"title":"Committed to You & Nature","heading_size":"h2","image_width":"full","image_ratio":"adapt","columns_desktop":6,"column_alignment":"center","background_style":"none","button_label":"","button_link":"","color_scheme":"scheme-1","columns_mobile":"2","swipe_on_mobile":true,"padding_top":36,"padding_bottom":36}},"image_with_text_gn8aFP":{"type":"image-with-text","blocks":{"heading_Dhkxy4":{"type":"heading","settings":{"heading":"ECOCERT Cosmos-Organic Certified","heading_size":"h2"}},"text_mXfwxD":{"type":"text","settings":{"text":"<p>Naija Organics is one of India's first brands to offer personal care products certified by EcoCert COSMOS Organic. They use natural and organic ingredients, ensuring high standards of purity and sustainability. Their products are 100% vegan and cruelty-free, avoiding harmful chemicals like sulfates and parabens. By making products in small batches, Naija Organics ensures they are fresh and high quality, setting a new standard for eco-friendly beauty in India​<\/p>","text_style":"body"}},"button_eQFzWp":{"type":"button","settings":{"button_label":"Read More","button_link":"shopify:\/\/blogs\/skincare-by-naija\/what-is-cosmos-ecocert-certified","button_style_secondary":false}}},"block_order":["heading_Dhkxy4","text_mXfwxD","button_eQFzWp"],"settings":{"image":"shopify:\/\/shop_images\/Naija_Ecocert_Image.png","height":"adapt","desktop_image_width":"medium","layout":"text_first","desktop_content_position":"middle","desktop_content_alignment":"left","content_layout":"overlap","section_color_scheme":"","color_scheme":"","image_behavior":"none","mobile_content_alignment":"left","padding_top":36,"padding_bottom":36}},"featured_collection_hGC3Gi":{"type":"featured-collection","settings":{"title":"Organic Face Serums","heading_size":"h2","description":"","show_description":false,"description_style":"body","collection":"face-serum","products_to_show":6,"columns_desktop":3,"full_width":false,"show_view_all":true,"view_all_style":"solid","enable_desktop_slider":false,"color_scheme":"","image_ratio":"adapt","image_shape":"default","show_secondary_image":false,"show_vendor":false,"show_rating":true,"enable_quick_add":true,"columns_mobile":"2","swipe_on_mobile":true,"padding_top":36,"padding_bottom":36}},"slideshow_xwiV4k":{"type":"slideshow","blocks":{"slide_X4JXKG":{"type":"slide","settings":{"image":"shopify:\/\/shop_images\/NAIJA_NEW_SET_BANNERS-04.png","heading":"","heading_size":"h2","subheading":"","button_label":"","link":"shopify:\/\/collections\/face-serum","button_style_secondary":false,"box_align":"top-left","show_text_box":false,"text_alignment":"left","image_overlay_opacity":0,"color_scheme":"","text_alignment_mobile":"center"}}},"block_order":["slide_X4JXKG"],"settings":{"layout":"full_bleed","slide_height":"medium","slider_visual":"counter","auto_rotate":false,"change_slides_speed":5,"image_behavior":"none","show_text_below":true,"accessibility_info":"Slideshow about our brand"}},"image_with_text_ypemaJ":{"type":"image-with-text","blocks":{"heading_6VyqDC":{"type":"heading","settings":{"heading":"Naija Organics Hair Cleanser & Conditioner","heading_size":"h2"}},"text_cUBBDt":{"type":"text","settings":{"text":"<p>Discover the ultimate hair care duo with <strong>Naija Organics Hair Cleanser and Conditioner<\/strong>, crafted for both men and women. Enriched with natural ingredients like <strong>Amla, Mulethi, Hibiscus, and Brahmi<\/strong>, our sulfate-free and paraben-free formula effectively reduces hair fall and scalp irritation while promoting hair growth and vitality. Suitable for all hair types, this nourishing combo cleanses and conditions, leaving your hair soft, shiny, and manageable. Embrace the power of nature and elevate your hair care routine with Naija Organics for healthier, stronger, and more radiant hair.<\/p>","text_style":"body"}},"button_Dk9DjK":{"type":"button","settings":{"button_label":"Hair Cleanser & Conditioner","button_link":"shopify:\/\/collections\/shampoo-conditioner-for-hair","button_style_secondary":false}}},"block_order":["heading_6VyqDC","text_cUBBDt","button_Dk9DjK"],"settings":{"image":"shopify:\/\/shop_images\/Naija_Website_Square_Images-04.png","height":"adapt","desktop_image_width":"medium","layout":"text_first","desktop_content_position":"top","desktop_content_alignment":"left","content_layout":"no-overlap","section_color_scheme":"","color_scheme":"","image_behavior":"none","mobile_content_alignment":"left","padding_top":36,"padding_bottom":36}},"video_hKzEbd":{"type":"video","settings":{"heading":"Welcome to Naija Organics","heading_size":"h2","enable_video_looping":true,"video":"shopify:\/\/files\/videos\/Naija Brand Video Re.mp4","video_url":"https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc","cover_image":"shopify:\/\/shop_images\/Naija_Amazon_Brandstore-11.png","description":"","full_width":false,"color_scheme":"","padding_top":36,"padding_bottom":36}},"video_dtYY7x":{"type":"video","name":"t:sections.video.presets.name","settings":{"heading":"Discover Organic Sandalwood & Turmeric Soap","heading_size":"h2","enable_video_looping":true,"video_url":"https:\/\/www.youtube.com\/watch?v=xXVKmOH6kdE","cover_image":"shopify:\/\/shop_images\/WhatsApp_Image_2026-08-05_at_4.17.19_PM.jpg","description":"Handcrafted with botanical ingredients to gently cleanse, nourish and care for your skin. 100% vegan, cruelty-free, and thoughtfully crafted for everyday care.","full_width":false,"color_scheme":"","padding_top":36,"padding_bottom":36}},"custom_liquid_RRjPPy":{"type":"custom-liquid","name":"t:sections.custom-liquid.presets.name","settings":{"custom_liquid":"<div class=\"naija-video-grid\">\n\n  <div class=\"naija-video-item\">\n    <video autoplay muted loop playsinline controls>\n      <source src=\"https:\/\/cdn.shopify.com\/videos\/c\/o\/v\/43af4f9e48ff40a4b806373da3b23089.mp4\">\n    <\/video>\n  <\/div>\n\n  <div class=\"naija-video-item\">\n    <video autoplay muted loop playsinline controls>\n      <source src=\"https:\/\/cdn.shopify.com\/videos\/c\/o\/v\/3d1548e5ee5045cbbac9a4dcfb7e5ee8.mp4\">\n    <\/video>\n <\/div>\n\n<div class=\"naija-video-item\">\n    <video autoplay muted loop playsinline controls>\n      <source src=\"https:\/\/cdn.shopify.com\/videos\/c\/o\/v\/664410fb1ca84d0cbc37a01d2ccd39bf.mp4\">\n    <\/video>\n<\/div>\n\n\n<div class=\"naija-video-item\">\n    <video autoplay muted loop playsinline controls>\n      <source src=\"https:\/\/cdn.shopify.com\/videos\/c\/o\/v\/69fff73f5a2d418f9e2a9cc36319be77.mp4\">\n    <\/video>\n<\/div>\n\n<div class=\"naija-video-item\">\n    <video autoplay muted loop playsinline controls>\n      <source src=\"https:\/\/cdn.shopify.com\/videos\/c\/o\/v\/36349e9b680b4934b1b3def2e2bd6284.mp4\">\n    <\/video>\n<\/div>\n \n\n<\/div>\n\n<style>\n.naija-video-grid {\n  display: grid;\n  grid-template-columns: repeat(5, 1fr);\n  gap: 10px;\n}\n\n.naija-video-item {\n  width: 100%;\n  aspect-ratio: 8 \/ 16;\n  overflow: hidden;\n  border-radius: 12px;\n}\n\n.naija-video-item video {\n  width: 100%;\n  height: 100%;\n  display: block;\n  object-fit: cover;\n}\n\n@media screen and (max-width: 749px) {\n  .naija-video-grid {\n    grid-template-columns: repeat(3, 1fr);\n    gap: 8px;\n  }\n\n  .naija-video-item {\n    border-radius: 8px;\n  }\n}\n<\/style>","color_scheme":"","padding_top":40,"padding_bottom":52}},"featured_blog_d4yUyJ":{"type":"featured-blog","settings":{"heading":"Everything Organic","heading_size":"h2","blog":"skincare-by-naija","post_limit":3,"columns_desktop":3,"color_scheme":"","show_image":true,"show_date":true,"show_author":false,"show_view_all":true,"padding_top":36,"padding_bottom":36}},"multicolumn_mf8EWp":{"type":"multicolumn","blocks":{"column_yaeQ68":{"type":"column","settings":{"image":"shopify:\/\/shop_images\/Naija_Call_Outs-16.png","title":"","text":"","link_label":"","link":""}},"column_J8FNFT":{"type":"column","settings":{"image":"shopify:\/\/shop_images\/Naija_Call_Outs-15.png","title":"","text":"","link_label":"","link":""}},"column_9jYzFb":{"type":"column","settings":{"image":"shopify:\/\/shop_images\/Naija_Call_Outs-17.png","title":"","text":"","link_label":"","link":""}},"column_fX6xjy":{"type":"column","settings":{"image":"shopify:\/\/shop_images\/Naija_Call_Outs-18.png","title":"","text":"","link_label":"","link":""}}},"block_order":["column_yaeQ68","column_J8FNFT","column_9jYzFb","column_fX6xjy"],"settings":{"title":"Exclusively on naijaorganics.in","heading_size":"h2","image_width":"full","image_ratio":"adapt","columns_desktop":4,"column_alignment":"center","background_style":"none","button_label":"","button_link":"","color_scheme":"scheme-1","columns_mobile":"2","swipe_on_mobile":true,"padding_top":36,"padding_bottom":36}}},"order":["slideshow_UVMgx7","featured_collection_H9Bmpw","featured-collection","featured_collection_w7PLmR","featured_collection_eF38QM","rich_text_n4hPdq","collection_list_UTtz7L","multicolumn_zRbFJP","image_with_text_gn8aFP","featured_collection_hGC3Gi","slideshow_xwiV4k","image_with_text_ypemaJ","video_hKzEbd","video_dtYY7x","custom_liquid_RRjPPy","featured_blog_d4yUyJ","multicolumn_mf8EWp"]}
+{
+  "sections": {
+    "hero_banner": {
+      "type": "naija-hero-banner",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "desktop_image": "shopify://shop_images/1920_x_750_px.png",
+            "link": "shopify://collections/all"
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "desktop_image": "shopify://shop_images/hair-mask-ban.jpg",
+            "link": "shopify://collections/shampoo-conditioner-for-hair"
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "desktop_image": "shopify://shop_images/Lip_Balm_Banner.png",
+            "link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2",
+        "slide_3"
+      ],
+      "settings": {
+        "show_controls": true,
+        "show_arrows": false,
+        "auto_rotate": true,
+        "change_slides_speed": 5,
+        "color_scheme": "scheme-1",
+        "heading_font": "global",
+        "body_font": "global",
+        "padding_top": 16,
+        "padding_bottom": 24
+      }
+    },
+    "categories": {
+      "type": "naija-categories",
+      "blocks": {
+        "cat_hair": {
+          "type": "category",
+          "settings": {
+            "collection": "shampoo-conditioner-for-hair",
+            "title": "Hair Care"
+          }
+        },
+        "cat_skin": {
+          "type": "category",
+          "settings": {
+            "collection": "face-serum",
+            "title": "Skin Care"
+          }
+        },
+        "cat_body": {
+          "type": "category",
+          "settings": {
+            "collection": "body-wash",
+            "title": "Body Care"
+          }
+        },
+        "cat_soaps": {
+          "type": "category",
+          "settings": {
+            "collection": "bathing-soaps",
+            "title": "Handmade Soaps"
+          }
+        },
+        "cat_lotions": {
+          "type": "category",
+          "settings": {
+            "collection": "skin-lotion",
+            "title": "Lotions & Care"
+          }
+        },
+        "cat_bestsellers": {
+          "type": "category",
+          "settings": {
+            "collection": "bestsellers",
+            "title": "Bestsellers"
+          }
+        }
+      },
+      "block_order": [
+        "cat_hair",
+        "cat_skin",
+        "cat_body",
+        "cat_soaps",
+        "cat_lotions",
+        "cat_bestsellers"
+      ],
+      "settings": {
+        "heading": "Shop By Categories",
+        "button_label": "View all products",
+        "button_link": "shopify://collections/all",
+        "color_scheme": "scheme-1",
+        "heading_font": "global",
+        "body_font": "global",
+        "padding_top": 40,
+        "padding_bottom": 44
+      }
+    },
+    "bestsellers": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Bestsellers",
+        "heading_size": "h2",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "collection": "bestsellers",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "full_width": false,
+        "show_view_all": false,
+        "view_all_style": "solid",
+        "enable_desktop_slider": false,
+        "color_scheme": "scheme-1",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "enable_quick_add": true,
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 44,
+        "padding_bottom": 48
+      }
+    },
+    "shop_by_concerns": {
+      "type": "naija-concern-tabs",
+      "blocks": {
+        "tab_dry": {
+          "type": "concern_tab",
+          "settings": {
+            "label": "Dry & Dull Skin",
+            "collection": "skin-lotion"
+          }
+        },
+        "tab_hair": {
+          "type": "concern_tab",
+          "settings": {
+            "label": "Frizz & Hairfall Care",
+            "collection": "shampoo-conditioner-for-hair"
+          }
+        },
+        "tab_body": {
+          "type": "concern_tab",
+          "settings": {
+            "label": "Daily Refresh & Odor Control",
+            "collection": "body-wash"
+          }
+        },
+        "tab_soaps": {
+          "type": "concern_tab",
+          "settings": {
+            "label": "Sensitive & Reactive Skin",
+            "collection": "bathing-soaps"
+          }
+        }
+      },
+      "block_order": [
+        "tab_dry",
+        "tab_hair",
+        "tab_body",
+        "tab_soaps"
+      ],
+      "settings": {
+        "heading": "Shop By Concerns",
+        "products_to_show": 4,
+        "color_scheme": "scheme-1",
+        "heading_font": "global",
+        "body_font": "global",
+        "padding_top": 52,
+        "padding_bottom": 56
+      }
+    },
+    "botanical_results": {
+      "type": "naija-comparison",
+      "settings": {
+        "heading": "Visible Botanical Results",
+        "subtitle": "Drag the comparison handle to explore visible botanical transformation",
+        "before_label": "BEFORE",
+        "after_label": "AFTER",
+        "initial_position": 50,
+        "cta_label": "+ Add",
+        "color_scheme": "scheme-1",
+        "heading_font": "global",
+        "body_font": "global",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "certification": {
+      "type": "naija-certification",
+      "blocks": {
+        "pt_1": {
+          "type": "highlight",
+          "settings": {
+            "text": "Certified soil-to-bottle organic farming & biodegradable plant chemistry"
+          }
+        },
+        "pt_2": {
+          "type": "highlight",
+          "settings": {
+            "text": "Zero sulphates (SLS/SLES), parabens, silicones, or synthetic fragrances"
+          }
+        },
+        "pt_3": {
+          "type": "highlight",
+          "settings": {
+            "text": "100% vegan, cruelty-free & small-batch crafted in Ankola, Karnataka"
+          }
+        }
+      },
+      "block_order": [
+        "pt_1",
+        "pt_2",
+        "pt_3"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Naija_Ecocert_Image.png",
+        "show_badge": true,
+        "badge_title": "ECOCERT GREENLIFE",
+        "badge_subtitle": "COSMOS-Organic Standard",
+        "eyebrow": "VERIFIED INTEGRITY • SOIL TO BOTTLE",
+        "heading": "ECOCERT COSMOS-Organic Certified",
+        "description": "At Naija ORGANICS, purity is audited—not assumed. Every certified formulation meets the global COSMOS-Organic benchmark: verifying organic farming origins, green chemistry processing, 100% vegan ethics, and small-batch freshness crafted in Karnataka.",
+        "button_label": "Explore Our Standards",
+        "button_link": "shopify://blogs/skincare-by-naija/what-is-cosmos-ecocert-certified",
+        "color_scheme": "scheme-1",
+        "heading_font": "global",
+        "body_font": "global",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "home_reviews": {
+      "type": "naija-home-reviews",
+      "blocks": {
+        "rev_1": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "product_label": "Oudh & Green Tea Body Cleanser",
+            "quote": "Finally a cleanser with a grounded, real woody oudh aroma that cleans gently without leaving dry tightness after morning showers.",
+            "author": "Ananya R.",
+            "location": "Bengaluru",
+            "badge_text": "ECOCERT COSMOS Audited"
+          }
+        },
+        "rev_2": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "product_label": "Saffron & Lemon Face Cleanser",
+            "quote": "In coastal humidity my skin used to feel greasy by noon. Two weeks with the Saffron & Lemon wash kept it balanced and noticeably brighter.",
+            "author": "Rohan M.",
+            "location": "Mumbai",
+            "badge_text": "ECOCERT COSMOS Audited"
+          }
+        },
+        "rev_3": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "product_label": "Amla & Mulethi Hair Conditioner",
+            "quote": "Zero heavy silicone buildup. Leaves waves soft, detangled, and shiny even in hard water without weighing down fine strands.",
+            "author": "Meera K.",
+            "location": "Hyderabad",
+            "badge_text": "ECOCERT COSMOS Audited"
+          }
+        }
+      },
+      "block_order": [
+        "rev_1",
+        "rev_2",
+        "rev_3"
+      ],
+      "settings": {
+        "heading": "Trusted Across Every Routine",
+        "subtitle": "Real feedback from everyday botanical routines",
+        "color_scheme": "scheme-1",
+        "heading_font": "global",
+        "body_font": "global",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "shoppable_videos": {
+      "type": "naija-shoppable-videos",
+      "blocks": {
+        "vid_1": {
+          "type": "video_card",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/43af4f9e48ff40a4b806373da3b23089.mp4",
+            "handle": "@ananya.botanicals"
+          }
+        },
+        "vid_2": {
+          "type": "video_card",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/3d1548e5ee5045cbbac9a4dcfb7e5ee8.mp4",
+            "handle": "@tanya.skindiary"
+          }
+        },
+        "vid_3": {
+          "type": "video_card",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/664410fb1ca84d0cbc37a01d2ccd39bf.mp4",
+            "handle": "@arjun.hairrituals"
+          }
+        },
+        "vid_4": {
+          "type": "video_card",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/69fff73f5a2d418f9e2a9cc36319be77.mp4",
+            "handle": "@kavya.slowliving"
+          }
+        }
+      },
+      "block_order": [
+        "vid_1",
+        "vid_2",
+        "vid_3",
+        "vid_4"
+      ],
+      "settings": {
+        "heading": "In Real Routines",
+        "subtitle": "Creators & community members sharing daily rituals",
+        "color_scheme": "scheme-1",
+        "heading_font": "global",
+        "body_font": "global",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "our_story": {
+      "type": "naija-our-story",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "eyebrow": "Karnataka Origins",
+            "title": "Rooted in Pure Botanical Soil",
+            "description": "Born in Ankola along the lush foothills of the Western Ghats, Naija (“authentic” in Sanskrit) sources cold-pressed plant oils, leaves, and floral distillates close to our formulation studio.",
+            "image_caption": "Western Ghats harvest • Ankola, Karnataka"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "eyebrow": "Small-Batch Precision",
+            "title": "Unhurried Craft Without Shortcuts",
+            "description": "Every cleanser, lotion, and soap bar is poured in small batches—never diluted with petrochemicals, SLS/SLES sulphates, silicones, or synthetic perfumes.",
+            "image_caption": "Small-batch compounding • Fresh botanical batches"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "eyebrow": "Verified Integrity",
+            "title": "Independently Audited Standards",
+            "description": "From 100% vegan and cruelty-free formulas across the range to ECOCERT COSMOS-Organic audited cleansers and conditioners, every ingredient on our label is transparent.",
+            "image_caption": "Small-batch amber apothecary bottling"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "settings": {
+        "eyebrow": "OUR STORY • CRAFTED WITH PATIENCE",
+        "heading": "Where Nature Meets Nurture",
+        "subtitle": "Derived from Sanskrit meaning “authentic”, Naija blends organic Indian botanicals with unhurried small-batch integrity.",
+        "button_label": "Explore Our Story",
+        "color_scheme": "scheme-1",
+        "heading_font": "global",
+        "body_font": "global",
+        "padding_top": 56,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "hero_banner",
+    "categories",
+    "bestsellers",
+    "shop_by_concerns",
+    "botanical_results",
+    "certification",
+    "home_reviews",
+    "shoppable_videos",
+    "our_story"
+  ]
+}
