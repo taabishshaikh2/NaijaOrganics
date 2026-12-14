@@ -126,9 +126,29 @@
     margin-inline: -16px !important;
     padding: 4px 16px 10px !important;
     -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
     scrollbar-width: none;
     width: auto !important;
     max-width: none !important;
+    cursor: grab;
+  }
+
+  .naija-mobile-carousel.is-dragging,
+  .naija-concerns__tabs.is-dragging {
+    scroll-snap-type: none !important;
+    scroll-behavior: auto !important;
+    cursor: grabbing !important;
+    user-select: none;
+  }
+
+  .naija-mobile-carousel img,
+  .naija-mobile-carousel a,
+  .naija-concerns__tabs a {
+    -webkit-user-drag: none;
+  }
+
+  .naija-mobile-carousel > *:first-child {
+    margin-left: 0 !important;
   }
 
   .naija-mobile-carousel::after {
@@ -676,11 +696,13 @@
     flex-wrap: nowrap;
     overflow-x: auto;
     overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
     margin-inline: -16px;
     padding: 0 16px 4px;
     margin-bottom: 20px;
+    cursor: grab;
   }
 
   .naija-concerns__tabs::-webkit-scrollbar {

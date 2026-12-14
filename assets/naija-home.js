@@ -392,12 +392,68 @@
     naijaAddToCart(atcBtn.dataset.variantId, atcBtn);
   });
 
+  function initDragScroll(scope) {
+    (scope || document)
+      .querySelectorAll('.naija-mobile-carousel, .naija-concerns__tabs')
+      .forEach((el) => {
+        if (el.dataset.naijaDragBound === 'true') return;
+        el.dataset.naijaDragBound = 'true';
+
+        el.addEventListener('dragstart', (e) => e.preventDefault());
+
+        let isDown = false;
+        let startX = 0;
+        let startScroll = 0;
+        let moved = false;
+
+        el.addEventListener('pointerdown', (e) => {
+          if (e.pointerType !== 'mouse' || e.button !== 0) return;
+          isDown = true;
+          moved = false;
+          startX = e.clientX;
+          startScroll = el.scrollLeft;
+        });
+
+        window.addEventListener('pointermove', (e) => {
+          if (!isDown) return;
+          const dx = e.clientX - startX;
+          if (!moved && Math.abs(dx) > 6) {
+            moved = true;
+            el.classList.add('is-dragging');
+          }
+          if (moved) {
+            el.scrollLeft = startScroll - dx;
+          }
+        });
+
+        const endDrag = () => {
+          if (!isDown) return;
+          isDown = false;
+          el.classList.remove('is-dragging');
+          if (moved) {
+            const suppressClick = (ev) => {
+              ev.preventDefault();
+              ev.stopPropagation();
+            };
+            el.addEventListener('click', suppressClick, { capture: true, once: true });
+            setTimeout(() => {
+              el.removeEventListener('click', suppressClick, { capture: true });
+            }, 60);
+          }
+        };
+
+        window.addEventListener('pointerup', endDrag);
+        window.addEventListener('pointercancel', endDrag);
+      });
+  }
+
   function boot(scope) {
     initHeroSliders(scope);
     initConcernTabs(scope);
     initComparisonSliders(scope);
     initShoppableVideos(scope);
     initStoryTimelines(scope);
+    initDragScroll(scope);
   }
 
   if (document.readyState === 'loading') {
