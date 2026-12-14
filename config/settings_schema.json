@@ -1489,6 +1489,106 @@
         "id": "cart_color_scheme",
         "label": "t:sections.all.colors.label",
         "default": "scheme-1"
+      },
+      {
+        "type": "text",
+        "id": "cart_drawer_title",
+        "label": "Cart drawer title",
+        "default": "Your Ritual Bag"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_free_shipping_enable",
+        "label": "Show free shipping progress bar",
+        "default": true
+      },
+      {
+        "type": "number",
+        "id": "cart_free_shipping_threshold",
+        "label": "Free shipping threshold (₹)",
+        "default": 499
+      },
+      {
+        "type": "text",
+        "id": "cart_free_shipping_label",
+        "label": "Free shipping goal label",
+        "default": "Free Shipping (₹499+)"
+      },
+      {
+        "type": "text",
+        "id": "cart_free_shipping_unlocked",
+        "label": "Free shipping unlocked message",
+        "default": "You’ve unlocked Free Pan-India Shipping!"
+      },
+      {
+        "type": "number",
+        "id": "cart_shipping_fee",
+        "label": "Standard shipping fee displayed below threshold (₹)",
+        "default": 49
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_upsell_enable",
+        "label": "Show upsell card in cart drawer",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "cart_upsell_heading",
+        "label": "Upsell eyebrow heading",
+        "default": "Complete Your Bath Ritual"
+      },
+      {
+        "type": "product",
+        "id": "cart_upsell_product",
+        "label": "Upsell product"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_discount_enable",
+        "label": "Show discount code field in cart drawer",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "cart_discount_placeholder",
+        "label": "Discount code input placeholder",
+        "default": "Enter discount code (e.g. NAIJA10)"
+      },
+      {
+        "type": "text",
+        "id": "cart_empty_title",
+        "label": "Empty bag heading",
+        "default": "Your bag is empty"
+      },
+      {
+        "type": "textarea",
+        "id": "cart_empty_text",
+        "label": "Empty bag description",
+        "default": "Explore our ECOCERT COSMOS Organic cleansers, conditioners, and handmade essential-oil soaps."
+      },
+      {
+        "type": "text",
+        "id": "cart_empty_cta_label",
+        "label": "Empty bag button label",
+        "default": "Continue Shopping"
+      },
+      {
+        "type": "url",
+        "id": "cart_empty_cta_url",
+        "label": "Empty bag button link (optional, closes drawer if blank)"
+      },
+      {
+        "type": "text",
+        "id": "cart_tax_note",
+        "label": "Footer tax note",
+        "default": "Inclusive of all taxes."
+      },
+      {
+        "type": "text",
+        "id": "cart_checkout_label",
+        "label": "Checkout button prefix",
+        "default": "Proceed to Checkout"
       }
     ]
   },

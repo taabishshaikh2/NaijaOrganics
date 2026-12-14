@@ -370,6 +370,62 @@
       });
   }
 
+  function syncCartDiscount(scope) {
+    const root = scope || document;
+    const saved = (sessionStorage.getItem('naija_cart_discount') || '').trim();
+    root.querySelectorAll('[data-naija-cd-promo]').forEach((promo) => {
+      const form = document.getElementById('CartDrawer-Form');
+      const entryWrap = promo.querySelector('[data-naija-cd-promo-entry]');
+      const appliedWrap = promo.querySelector('[data-naija-cd-promo-applied]');
+      const codeEl = promo.querySelector('[data-naija-cd-promo-code]');
+      if (!entryWrap || !appliedWrap || !codeEl) return;
+
+      if (saved) {
+        codeEl.textContent = saved;
+        entryWrap.hidden = true;
+        appliedWrap.hidden = false;
+        if (form) {
+          let hiddenInput = form.querySelector('input[name="discount"]');
+          if (!hiddenInput) {
+            hiddenInput = document.createElement('input');
+            hiddenInput.type = 'hidden';
+            hiddenInput.name = 'discount';
+            form.appendChild(hiddenInput);
+          }
+          hiddenInput.value = saved;
+        }
+      } else {
+        entryWrap.hidden = false;
+        appliedWrap.hidden = true;
+        if (form) {
+          const hiddenInput = form.querySelector('input[name="discount"]');
+          if (hiddenInput) hiddenInput.remove();
+        }
+      }
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const applyBtn = e.target.closest('[data-naija-cd-promo-apply]');
+    if (applyBtn) {
+      const promo = applyBtn.closest('[data-naija-cd-promo]');
+      const input = promo && promo.querySelector('[data-naija-cd-promo-input]');
+      const code = input ? input.value.trim().toUpperCase() : '';
+      if (!code) return;
+      sessionStorage.setItem('naija_cart_discount', code);
+      fetch(`/discount/${encodeURIComponent(code)}`).catch(() => {});
+      syncCartDiscount(document);
+      return;
+    }
+
+    const removeBtn = e.target.closest('[data-naija-cd-promo-remove]');
+    if (removeBtn) {
+      sessionStorage.removeItem('naija_cart_discount');
+      fetch('/discount/CLEAR').catch(() => {});
+      syncCartDiscount(document);
+    }
+  });
+
   function boot(scope) {
     initHeroSliders(scope);
     initConcernTabs(scope);
@@ -377,6 +433,13 @@
     initShoppableVideos(scope);
     initStoryTimelines(scope);
     initDragScroll(scope);
+    syncCartDiscount(scope);
+  }
+
+  if (typeof subscribe === 'function' && window.PUB_SUB_EVENTS) {
+    subscribe(PUB_SUB_EVENTS.cartUpdate, () => {
+      setTimeout(() => syncCartDiscount(document), 50);
+    });
   }
 
   if (document.readyState === 'loading') {

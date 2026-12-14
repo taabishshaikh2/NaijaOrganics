@@ -1838,10 +1838,10 @@
    10. Desktop Header (Vercel Storefront Bar)
    ========================================================================== */
 
-.naija-dheader__util-label,
-.naija-dheader__track,
-.naija-dheader__search {
-  display: none;
+.naija-dheader .naija-dheader__util-label,
+.naija-dheader .naija-dheader__track,
+.naija-dheader .naija-dheader__search {
+  display: none !important;
 }
 
 @media screen and (max-width: 989px) {
@@ -2066,4 +2066,653 @@
   .naija-dheader .header__menu-item[aria-expanded='true'] {
     color: var(--naija-forest) !important;
   }
+}
+
+/* ==========================================================================
+   11. Side Cart Drawer (Vercel "Your Ritual Bag")
+   ========================================================================== */
+
+.naija-cart-drawer {
+  font-family: var(--naija-font-sans);
+  letter-spacing: 0;
+}
+
+.naija-cart-drawer .cart-drawer__overlay {
+  background: rgba(31, 36, 33, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.naija-cart-drawer .naija-cd__panel {
+  width: 44rem;
+  max-width: 100vw;
+  background: var(--naija-chalk) !important;
+  border-left: 1px solid var(--naija-beige) !important;
+  border-top: 0;
+  border-bottom: 0;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between;
+  box-shadow: -12px 0 38px rgba(31, 36, 33, 0.18);
+}
+
+.naija-cart-drawer.is-empty .drawer__header.naija-cd__header {
+  display: flex !important;
+}
+
+.naija-cd__header {
+  background: #ffffff;
+  border-bottom: 1px solid var(--naija-beige);
+  padding: 16px 20px !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.naija-cd__title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.naija-cd__bag-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--naija-forest);
+  flex-shrink: 0;
+}
+
+.naija-cd__title {
+  font-family: var(--naija-font-serif) !important;
+  font-size: 24px !important;
+  font-weight: 500 !important;
+  line-height: 1.15 !important;
+  color: var(--naija-ink) !important;
+  margin: 0 !important;
+  letter-spacing: 0 !important;
+}
+
+.naija-cd__count {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--naija-brown);
+}
+
+.naija-cd__close {
+  position: static !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  border-radius: 9999px;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  color: var(--naija-ink) !important;
+  background: transparent;
+  transition: background-color 0.2s ease;
+}
+
+.naija-cd__close:hover {
+  background: rgba(234, 226, 218, 0.6);
+}
+
+.naija-cd__close svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+/* Free Shipping Progress Bar */
+.naija-cd__shipbar {
+  background: rgba(228, 235, 219, 0.78);
+  border-bottom: 1px solid var(--naija-beige);
+  padding: 12px 20px;
+  flex-shrink: 0;
+}
+
+.naija-cd__ship-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--naija-ink);
+  margin-bottom: 8px;
+}
+
+.naija-cd__ship-text svg {
+  width: 16px;
+  height: 16px;
+  color: var(--naija-forest);
+  flex-shrink: 0;
+}
+
+.naija-cd__ship-text .is-unlocked,
+.naija-cd__ship-goal {
+  color: var(--naija-forest);
+  font-weight: 600;
+}
+
+.naija-cd__progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 1px solid var(--naija-beige);
+  overflow: hidden;
+}
+
+.naija-cd__progress-fill {
+  display: block !important;
+  height: 100%;
+  background: var(--naija-forest);
+  border-radius: 9999px;
+  transition: width 0.35s ease;
+}
+
+/* Empty Bag State */
+.naija-cd__empty-wrap {
+  flex: 1;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px !important;
+}
+
+.naija-cd__empty {
+  text-align: center;
+  max-width: 300px;
+}
+
+.naija-cd__empty-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  border-radius: 9999px;
+  background: var(--naija-mint);
+  color: var(--naija-forest);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.naija-cd__empty-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.naija-cd__empty-title {
+  font-family: var(--naija-font-serif) !important;
+  font-size: 24px !important;
+  font-weight: 500 !important;
+  color: var(--naija-ink);
+  margin: 0 0 8px !important;
+}
+
+.naija-cd__empty-desc {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--naija-ink-muted);
+  margin: 0 0 18px !important;
+}
+
+.naija-cd__empty-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 24px;
+  border-radius: 9999px;
+  border: 0;
+  background: var(--naija-forest);
+  color: #ffffff;
+  font-family: var(--naija-font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.naija-cd__empty-btn:hover {
+  background: var(--naija-forest-dark);
+}
+
+/* Scrollable Items + Upsell */
+.naija-cd__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.naija-cd__body.is-empty {
+  display: none !important;
+}
+
+.naija-cd__form {
+  display: block !important;
+  flex-grow: 0 !important;
+}
+
+.naija-cd__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.naija-cd__item {
+  display: flex !important;
+  gap: 12px !important;
+  padding: 12px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--naija-beige);
+  margin: 0 !important;
+  position: relative;
+}
+
+.naija-cd__thumb-link {
+  flex-shrink: 0;
+}
+
+.naija-cd__thumb {
+  width: 78px;
+  height: 78px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: var(--naija-chalk);
+  display: block;
+}
+
+.naija-cd__item-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.naija-cd__item-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.naija-cd__item-info {
+  min-width: 0;
+}
+
+.naija-cd__item-title {
+  font-family: var(--naija-font-serif) !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+  color: var(--naija-ink) !important;
+  text-decoration: none;
+  display: block;
+  margin: 0 !important;
+}
+
+.naija-cd__item-variant {
+  font-size: 11px;
+  color: var(--naija-brown);
+  margin-top: 2px;
+}
+
+.naija-cd__remove {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--naija-brown);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
+
+.naija-cd__remove:hover {
+  color: var(--naija-ink);
+}
+
+.naija-cd__remove svg {
+  width: 15px;
+  height: 15px;
+}
+
+.naija-cd__item-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.naija-cd__qty {
+  width: auto !important;
+  min-height: 30px !important;
+  border-radius: 9999px !important;
+  border: 1px solid var(--naija-beige) !important;
+  background: var(--naija-chalk) !important;
+  overflow: hidden;
+  display: inline-flex !important;
+  align-items: center;
+}
+
+.naija-cd__qty::before,
+.naija-cd__qty::after {
+  display: none !important;
+}
+
+.naija-cd__qty .quantity__button {
+  width: 28px !important;
+  height: 28px !important;
+  color: var(--naija-ink) !important;
+}
+
+.naija-cd__qty .quantity__input {
+  width: 28px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--naija-ink) !important;
+  padding: 0 !important;
+}
+
+.naija-cd__item-price-col {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.naija-cd__item-price {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--naija-ink);
+}
+
+.naija-cd__old-price {
+  font-size: 12px;
+  color: var(--naija-brown);
+  margin-right: 4px;
+}
+
+.naija-cd__item-error {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 2px;
+  font-size: 11px;
+  color: #b42318;
+}
+
+/* Upsell Card */
+.naija-cd__upsell {
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(234, 226, 218, 0.55);
+  border: 1px solid rgba(141, 124, 104, 0.25);
+}
+
+.naija-cd__upsell-head {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--naija-forest);
+  margin: 0 0 10px !important;
+}
+
+.naija-cd__upsell-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.naija-cd__upsell-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+.naija-cd__upsell-img {
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #ffffff;
+}
+
+.naija-cd__upsell-info {
+  min-width: 0;
+}
+
+.naija-cd__upsell-title {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--naija-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.naija-cd__upsell-meta {
+  font-size: 11.5px;
+  color: var(--naija-ink-muted);
+  margin-top: 2px;
+}
+
+.naija-cd__upsell-form {
+  margin: 0;
+}
+
+.naija-cd__upsell-add {
+  position: relative;
+  padding: 8px 14px;
+  border-radius: 9999px;
+  border: 0;
+  background: var(--naija-forest);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.naija-cd__upsell-add:hover {
+  background: var(--naija-forest-dark);
+}
+
+.naija-cd__upsell-add.loading > span:first-child {
+  opacity: 0;
+}
+
+.naija-cd__upsell-add .loading__spinner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  color: #ffffff;
+}
+
+.naija-cd__upsell-add .loading__spinner .path {
+  stroke: currentColor;
+}
+
+/* Sticky White Footer */
+.naija-cd__footer {
+  background: #ffffff;
+  border-top: 1px solid var(--naija-beige) !important;
+  padding: 16px 20px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.naija-cd__body.is-empty ~ .naija-cd__footer,
+.naija-cart-drawer.is-empty .naija-cd__footer {
+  display: none !important;
+}
+
+.naija-cd__promo-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.naija-cd__promo-input {
+  flex: 1;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  background: var(--naija-chalk);
+  border: 1px solid var(--naija-beige);
+  font-family: var(--naija-font-sans);
+  font-size: 12px;
+  color: var(--naija-ink);
+  outline: none;
+  min-width: 0;
+}
+
+.naija-cd__promo-input:focus {
+  border-color: var(--naija-forest);
+}
+
+.naija-cd__promo-input::placeholder {
+  color: var(--naija-brown);
+}
+
+.naija-cd__promo-btn {
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  border: 0;
+  background: var(--naija-beige);
+  color: var(--naija-ink);
+  font-family: var(--naija-font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.naija-cd__promo-btn:hover {
+  background: var(--naija-brown);
+  color: #ffffff;
+}
+
+.naija-cd__promo-applied {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--naija-mint);
+  font-size: 11.5px;
+  color: var(--naija-ink);
+}
+
+.naija-cd__promo-applied strong {
+  color: var(--naija-forest);
+}
+
+.naija-cd__promo-remove {
+  border: 0;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--naija-brown);
+  cursor: pointer;
+}
+
+.naija-cd__totals {
+  padding-top: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.naija-cd__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--naija-ink-muted);
+}
+
+.naija-cd__row--ship .is-free {
+  color: var(--naija-forest);
+}
+
+.naija-cd__row--sub {
+  padding-top: 8px;
+  border-top: 1px solid var(--naija-beige);
+  margin-top: 2px !important;
+  color: var(--naija-ink);
+}
+
+.naija-cd__sub-label {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.naija-cd__sub-val {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.naija-cd__tax {
+  font-size: 11px;
+  color: var(--naija-ink-muted);
+  margin: 0 !important;
+}
+
+.naija-cd__checkout {
+  width: 100%;
+  min-height: 46px !important;
+  border-radius: 9999px !important;
+  background: var(--naija-forest) !important;
+  color: #ffffff !important;
+  font-family: var(--naija-font-sans) !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0 !important;
+  box-shadow: 0 6px 18px rgba(74, 109, 82, 0.22) !important;
+}
+
+.naija-cd__checkout:hover:not(:disabled) {
+  background: var(--naija-forest-dark) !important;
+}
+
+.naija-cd__checkout svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
 }
