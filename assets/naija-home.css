@@ -1838,13 +1838,10 @@
    10. Desktop Header (Vercel Storefront Bar)
    ========================================================================== */
 
-.naija-dheader .naija-dheader__util-label,
-.naija-dheader .naija-dheader__track,
-.naija-dheader .naija-dheader__search {
-  display: none !important;
-}
-
 @media screen and (max-width: 989px) {
+  .naija-dheader .naija-dheader__util-label,
+  .naija-dheader .naija-dheader__track,
+  .naija-dheader .naija-dheader__search,
   .naija-dheader .cart-count-bubble--zero {
     display: none !important;
   }
@@ -2004,13 +2001,18 @@
   }
 
   .naija-dheader .header__icon--account svg,
-  .naija-dheader .header__icon--cart svg,
-  .naija-dheader__track svg {
+  .naija-dheader .naija-dheader__track svg {
     width: 20px !important;
     height: 20px !important;
   }
 
-  .naija-dheader__util-label {
+  .naija-dheader .header__icon--cart svg {
+    width: 38px !important;
+    height: 38px !important;
+    margin: -9px !important;
+  }
+
+  .naija-dheader .naija-dheader__util-label {
     display: block !important;
     font-family: var(--naija-font-sans);
     font-size: 11px;
@@ -2022,8 +2024,8 @@
   }
 
   .naija-dheader .cart-count-bubble {
-    top: -5px !important;
-    right: -4px !important;
+    top: -6px !important;
+    right: -7px !important;
     left: auto !important;
     bottom: auto !important;
     min-width: 18px !important;
