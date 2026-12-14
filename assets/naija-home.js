@@ -383,7 +383,9 @@
       if (saved) {
         codeEl.textContent = saved;
         entryWrap.hidden = true;
+        entryWrap.style.display = 'none';
         appliedWrap.hidden = false;
+        appliedWrap.style.display = 'flex';
         if (form) {
           let hiddenInput = form.querySelector('input[name="discount"]');
           if (!hiddenInput) {
@@ -395,8 +397,11 @@
           hiddenInput.value = saved;
         }
       } else {
+        codeEl.textContent = '';
         entryWrap.hidden = false;
+        entryWrap.style.display = 'flex';
         appliedWrap.hidden = true;
+        appliedWrap.style.display = 'none';
         if (form) {
           const hiddenInput = form.querySelector('input[name="discount"]');
           if (hiddenInput) hiddenInput.remove();
@@ -405,16 +410,27 @@
     });
   }
 
+  function applyPromoFromWrap(promo) {
+    const input = promo && promo.querySelector('[data-naija-cd-promo-input]');
+    const code = input ? input.value.trim().toUpperCase() : '';
+    if (!code) return;
+    sessionStorage.setItem('naija_cart_discount', code);
+    fetch(`/discount/${encodeURIComponent(code)}`).catch(() => {});
+    syncCartDiscount(document);
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    const input = e.target.closest('[data-naija-cd-promo-input]');
+    if (!input) return;
+    e.preventDefault();
+    applyPromoFromWrap(input.closest('[data-naija-cd-promo]'));
+  });
+
   document.addEventListener('click', (e) => {
     const applyBtn = e.target.closest('[data-naija-cd-promo-apply]');
     if (applyBtn) {
-      const promo = applyBtn.closest('[data-naija-cd-promo]');
-      const input = promo && promo.querySelector('[data-naija-cd-promo-input]');
-      const code = input ? input.value.trim().toUpperCase() : '';
-      if (!code) return;
-      sessionStorage.setItem('naija_cart_discount', code);
-      fetch(`/discount/${encodeURIComponent(code)}`).catch(() => {});
-      syncCartDiscount(document);
+      applyPromoFromWrap(applyBtn.closest('[data-naija-cd-promo]'));
       return;
     }
 
