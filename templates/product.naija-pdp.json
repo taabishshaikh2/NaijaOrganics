@@ -55,6 +55,8 @@
             "cosmos_conditional_1": true,
             "label_1": "COSMOS Certified",
             "icon_1": "ecocert",
+            "fallback_label_1": "100% Natural Extracts",
+            "fallback_icon_1": "natural_extracts",
             "show_2": true,
             "label_2": "Sulphate Free",
             "icon_2": "sulphate_free",
@@ -117,6 +119,7 @@
       "type": "naija-why-skin-loves",
       "settings": {
         "heading": "Why Skin Loves This",
+        "why_you_will_love_this": "",
         "color_scheme": "scheme-1",
         "heading_font": "global",
         "body_font": "global",
@@ -175,6 +178,7 @@
       "type": "naija-how-its-made",
       "settings": {
         "heading": "How It’s Made",
+        "how_it_is_made": "",
         "autoscroll_seconds": 4,
         "color_scheme": "scheme-1",
         "heading_font": "global",
@@ -187,6 +191,7 @@
       "type": "naija-video-section",
       "settings": {
         "heading": "Crafted in Small Batches",
+        "video": "{{ product.metafields.custom.video_section.value }}",
         "color_scheme": "scheme-1",
         "heading_font": "global",
         "body_font": "global",
