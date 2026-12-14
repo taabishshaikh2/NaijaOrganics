@@ -1,21 +1,73 @@
 {%- liquid
-  assign made_entry = section.settings.how_it_is_made
-  assign made_images = blank
-  if made_entry != blank
-    assign made_images = made_entry.images.value | default: made_entry.images
-  endif
+  assign made_list = section.settings.how_it_is_made
   assign slide_blocks = section.blocks | where: 'type', 'slide'
   assign total_slides = 0
-  if made_images != blank and made_images.size > 0
-    assign total_slides = made_images.size
-  else
-    for block in slide_blocks
-      if block.settings.image != blank
-        assign total_slides = total_slides | plus: 1
-      endif
-    endfor
-  endif
 -%}
+
+{%- capture made_slides_markup -%}
+  {%- if made_list != blank -%}
+    {%- for made_entry in made_list -%}
+      {%- assign made_images = made_entry.images.value | default: made_entry.images -%}
+      {%- if made_images != blank -%}
+        {%- for img in made_images -%}
+          <div
+            class="naija-made-slide{% if total_slides == 0 %} is-center{% endif %}"
+            data-naija-made-slide
+            data-index="{{ total_slides }}"
+          >
+            <div class="naija-made-card">
+              <img
+                src="{{ img | image_url: width: 900 }}"
+                srcset="
+                  {{ img | image_url: width: 480 }} 480w,
+                  {{ img | image_url: width: 720 }} 720w,
+                  {{ img | image_url: width: 900 }} 900w
+                "
+                sizes="(min-width: 990px) 34vw, (min-width: 640px) 46vw, 76vw"
+                alt="{{ img.alt | default: section.settings.heading | default: product.title | escape }}"
+                loading="lazy"
+                width="{{ img.width | default: 800 }}"
+                height="{{ img.height | default: 900 }}"
+              >
+            </div>
+          </div>
+          {%- assign total_slides = total_slides | plus: 1 -%}
+        {%- endfor -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+
+  {%- if total_slides == 0 and slide_blocks.size > 0 -%}
+    {%- for block in slide_blocks -%}
+      {%- assign img = block.settings.image -%}
+      {%- if img != blank -%}
+        <div
+          class="naija-made-slide{% if total_slides == 0 %} is-center{% endif %}"
+          data-naija-made-slide
+          data-index="{{ total_slides }}"
+          {{ block.shopify_attributes }}
+        >
+          <div class="naija-made-card">
+            <img
+              src="{{ img | image_url: width: 900 }}"
+              srcset="
+                {{ img | image_url: width: 480 }} 480w,
+                {{ img | image_url: width: 720 }} 720w,
+                {{ img | image_url: width: 900 }} 900w
+              "
+              sizes="(min-width: 990px) 34vw, (min-width: 640px) 46vw, 76vw"
+              alt="{{ img.alt | default: section.settings.heading | default: product.title | escape }}"
+              loading="lazy"
+              width="{{ img.width | default: 800 }}"
+              height="{{ img.height | default: 900 }}"
+            >
+          </div>
+        </div>
+        {%- assign total_slides = total_slides | plus: 1 -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
 
 {%- if total_slides > 0 -%}
   <div
@@ -50,61 +102,7 @@
 
         <div class="naija-made-stage">
           <div class="naija-made-track" data-naija-made-track>
-            {%- if made_images != blank and made_images.size > 0 -%}
-              {%- for img in made_images -%}
-                <div
-                  class="naija-made-slide{% if forloop.first %} is-center{% endif %}"
-                  data-naija-made-slide
-                  data-index="{{ forloop.index0 }}"
-                >
-                  <div class="naija-made-card">
-                    <img
-                      src="{{ img | image_url: width: 900 }}"
-                      srcset="
-                        {{ img | image_url: width: 480 }} 480w,
-                        {{ img | image_url: width: 720 }} 720w,
-                        {{ img | image_url: width: 900 }} 900w
-                      "
-                      sizes="(min-width: 990px) 34vw, (min-width: 640px) 46vw, 76vw"
-                      alt="{{ img.alt | default: section.settings.heading | default: product.title | escape }}"
-                      loading="lazy"
-                      width="{{ img.width | default: 800 }}"
-                      height="{{ img.height | default: 900 }}"
-                    >
-                  </div>
-                </div>
-              {%- endfor -%}
-            {%- else -%}
-              {%- assign slide_idx = 0 -%}
-              {%- for block in slide_blocks -%}
-                {%- assign img = block.settings.image -%}
-                {%- if img != blank -%}
-                  <div
-                    class="naija-made-slide{% if slide_idx == 0 %} is-center{% endif %}"
-                    data-naija-made-slide
-                    data-index="{{ slide_idx }}"
-                    {{ block.shopify_attributes }}
-                  >
-                    <div class="naija-made-card">
-                      <img
-                        src="{{ img | image_url: width: 900 }}"
-                        srcset="
-                          {{ img | image_url: width: 480 }} 480w,
-                          {{ img | image_url: width: 720 }} 720w,
-                          {{ img | image_url: width: 900 }} 900w
-                        "
-                        sizes="(min-width: 990px) 34vw, (min-width: 640px) 46vw, 76vw"
-                        alt="{{ img.alt | default: section.settings.heading | default: product.title | escape }}"
-                        loading="lazy"
-                        width="{{ img.width | default: 800 }}"
-                        height="{{ img.height | default: 900 }}"
-                      >
-                    </div>
-                  </div>
-                  {%- assign slide_idx = slide_idx | plus: 1 -%}
-                {%- endif -%}
-              {%- endfor -%}
-            {%- endif -%}
+            {{ made_slides_markup }}
           </div>
 
           {%- if total_slides > 1 -%}
@@ -148,9 +146,9 @@
       "default": "How It’s Made"
     },
     {
-      "type": "metaobject",
+      "type": "metaobject_list",
       "id": "how_it_is_made",
-      "label": "How it is made (Metaobject)",
+      "label": "How it is made (Metaobject list)",
       "metaobject_type": "how_it_is_made",
       "info": "Connect your product's How it is made metafield using the Dynamic Source icon, or add individual Slide blocks below."
     },

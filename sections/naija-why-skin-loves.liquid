@@ -1,49 +1,51 @@
 {%- liquid
-  assign love_entry = section.settings.why_you_will_love_this
+  assign love_list = section.settings.why_you_will_love_this
   assign card_blocks = section.blocks | where: 'type', 'card'
 -%}
 
 {%- capture love_cards -%}
-  {%- if love_entry != blank -%}
-    {%- for i in (1..4) -%}
-      {%- liquid
-        assign img_key = 'image_' | append: i
-        assign head_key = 'heading_' | append: i
-        assign desc_key = 'description_' | append: i
+  {%- if love_list != blank -%}
+    {%- for love_entry in love_list -%}
+      {%- for i in (1..4) -%}
+        {%- liquid
+          assign img_key = 'image_' | append: i
+          assign head_key = 'heading_' | append: i
+          assign desc_key = 'description_' | append: i
 
-        assign slot_img = love_entry[img_key].value | default: love_entry[img_key]
-        assign slot_heading = love_entry[head_key].value | default: love_entry[head_key]
-        assign slot_desc = love_entry[desc_key].value | default: love_entry[desc_key]
-      -%}
-      {%- if slot_img != blank or slot_heading != blank or slot_desc != blank -%}
-        <article class="naija-love-card">
-          {%- if slot_img != blank -%}
-            <div class="naija-love-card__media">
-              <img
-                src="{{ slot_img | image_url: width: 720 }}"
-                srcset="
-                  {{ slot_img | image_url: width: 360 }} 360w,
-                  {{ slot_img | image_url: width: 540 }} 540w,
-                  {{ slot_img | image_url: width: 720 }} 720w
-                "
-                sizes="(min-width: 990px) 24vw, (min-width: 640px) 46vw, 94vw"
-                alt="{{ slot_heading | default: product.title | escape }}"
-                loading="lazy"
-                width="{{ slot_img.width | default: 600 }}"
-                height="{{ slot_img.height | default: 600 }}"
-              >
-            </div>
-          {%- endif -%}
+          assign slot_img = love_entry[img_key].value | default: love_entry[img_key]
+          assign slot_heading = love_entry[head_key].value | default: love_entry[head_key]
+          assign slot_desc = love_entry[desc_key].value | default: love_entry[desc_key]
+        -%}
+        {%- if slot_img != blank or slot_heading != blank or slot_desc != blank -%}
+          <article class="naija-love-card">
+            {%- if slot_img != blank -%}
+              <div class="naija-love-card__media">
+                <img
+                  src="{{ slot_img | image_url: width: 720 }}"
+                  srcset="
+                    {{ slot_img | image_url: width: 360 }} 360w,
+                    {{ slot_img | image_url: width: 540 }} 540w,
+                    {{ slot_img | image_url: width: 720 }} 720w
+                  "
+                  sizes="(min-width: 990px) 24vw, (min-width: 640px) 46vw, 94vw"
+                  alt="{{ slot_heading | default: product.title | escape }}"
+                  loading="lazy"
+                  width="{{ slot_img.width | default: 600 }}"
+                  height="{{ slot_img.height | default: 600 }}"
+                >
+              </div>
+            {%- endif -%}
 
-          {%- if slot_heading != blank -%}
-            <h3 class="naija-love-card__title">{{ slot_heading | escape }}</h3>
-          {%- endif -%}
+            {%- if slot_heading != blank -%}
+              <h3 class="naija-love-card__title">{{ slot_heading | escape }}</h3>
+            {%- endif -%}
 
-          {%- if slot_desc != blank -%}
-            <p class="naija-love-card__desc">{{ slot_desc | escape }}</p>
-          {%- endif -%}
-        </article>
-      {%- endif -%}
+            {%- if slot_desc != blank -%}
+              <p class="naija-love-card__desc">{{ slot_desc | escape }}</p>
+            {%- endif -%}
+          </article>
+        {%- endif -%}
+      {%- endfor -%}
     {%- endfor -%}
   {%- elsif card_blocks.size > 0 -%}
     {%- for block in card_blocks limit: 4 -%}
@@ -136,9 +138,9 @@
       "default": "Why Skin Loves This"
     },
     {
-      "type": "metaobject",
+      "type": "metaobject_list",
       "id": "why_you_will_love_this",
-      "label": "Why you will love this (Metaobject)",
+      "label": "Why you will love this (Metaobject list)",
       "metaobject_type": "why_you_will_love_this",
       "info": "Connect your product's Why you will love this metafield using the Dynamic Source icon, or add Card blocks below."
     },
