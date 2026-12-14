@@ -119,7 +119,7 @@
       "type": "naija-why-skin-loves",
       "settings": {
         "heading": "Why Skin Loves This",
-        "why_you_will_love_this": "",
+        "why_you_will_love_this": "{{ product.metafields.custom.why_you_will_love_this.value }}",
         "color_scheme": "scheme-1",
         "heading_font": "global",
         "body_font": "global",
@@ -178,7 +178,9 @@
       "type": "naija-how-its-made",
       "settings": {
         "heading": "How It’s Made",
-        "how_it_is_made": "",
+        "how_it_is_made": [
+          "how-it-is-made-zb6gt5no"
+        ],
         "autoscroll_seconds": 4,
         "color_scheme": "scheme-1",
         "heading_font": "global",
