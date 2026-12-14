@@ -31,11 +31,29 @@
     if card_sub == blank and card_product.description != blank
       assign card_sub = card_product.description | strip_html | strip | truncate: 85
     endif
+
+    assign label_obj = card_product.metafields.custom.product_label.value
+    assign label_text = ''
+    assign label_bg = '#4a6d52'
+    assign label_fg = '#ffffff'
+    if label_obj != blank
+      assign label_text = label_obj.label_text.value | default: label_obj.label_text
+      assign label_bg = label_obj.label_bg_color.value | default: label_obj.label_bg_color | default: '#4a6d52'
+      assign label_fg = label_obj.label_font_color.value | default: label_obj.label_font_color | default: label_obj.label__font_color.value | default: label_obj.label__font_color | default: '#ffffff'
+    endif
   -%}
   <article
     class="naija-product-card{% if settings.card_style == 'standard' %} naija-product-card--standard{% endif %}{% if settings.card_color_scheme != blank and settings.card_color_scheme != 'scheme-1' %} color-{{ settings.card_color_scheme }}{% endif %}"
   >
     <a href="{{ card_product.url }}" class="naija-product-card__media" aria-label="{{ card_product.title | escape }}">
+      {%- if label_text != blank -%}
+        <span
+          class="naija-product-card__badge"
+          style="background-color: {{ label_bg | escape }}; color: {{ label_fg | escape }};"
+        >
+          {{- label_text | escape -}}
+        </span>
+      {%- endif -%}
       {%- if card_product.featured_media -%}
         <img
           src="{{ card_product.featured_media | image_url: width: 640 }}"
