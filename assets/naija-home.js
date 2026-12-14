@@ -294,7 +294,7 @@
 
       let activeIdx = 0;
 
-      const setActive = (idx) => {
+      const setActive = (idx, railPct) => {
         const clamped = Math.max(0, Math.min(steps.length - 1, idx));
         activeIdx = clamped;
 
@@ -321,8 +321,9 @@
         if (stageFill) stageFill.style.width = `${pct}%`;
 
         if (railFill) {
-          const progress = steps.length > 1 ? (clamped / (steps.length - 1)) * 100 : 100;
-          railFill.style.height = `${progress}%`;
+          const fallbackPct = steps.length > 1 ? (clamped / (steps.length - 1)) * 100 : 100;
+          const heightPct = typeof railPct === 'number' ? railPct : fallbackPct;
+          railFill.style.height = `${Math.max(0, Math.min(100, heightPct))}%`;
         }
       };
 
@@ -334,40 +335,52 @@
       });
 
       const onScroll = () => {
-        if (window.innerWidth < 990) {
-          setActive(activeIdx);
-          return;
-        }
-        const focusY = window.innerHeight * 0.45;
+        const focusY = window.innerHeight * 0.5;
         let bestIdx = 0;
-        let bestDist = Infinity;
         steps.forEach((step, i) => {
-          const rect = step.getBoundingClientRect();
-          const mid = rect.top + rect.height * 0.35;
-          const dist = Math.abs(mid - focusY);
-          if (dist < bestDist) {
-            bestDist = dist;
+          const node = step.querySelector('.naija-story__node') || step;
+          if (node.getBoundingClientRect().top <= focusY) {
             bestIdx = i;
           }
         });
-        if (bestIdx !== activeIdx) setActive(bestIdx);
+
+        const atBottom =
+          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+        const secRect = sec.getBoundingClientRect();
+        if (atBottom && secRect.top < window.innerHeight * 0.85) {
+          bestIdx = steps.length - 1;
+        }
+
+        let railPct = steps.length > 1 ? (bestIdx / (steps.length - 1)) * 100 : 100;
+        if (steps.length > 1) {
+          const firstNode = steps[0].querySelector('.naija-story__node') || steps[0];
+          const lastNode = steps[steps.length - 1].querySelector('.naija-story__node') || steps[steps.length - 1];
+          const startY = firstNode.getBoundingClientRect().top;
+          const endY = lastNode.getBoundingClientRect().top;
+          const span = endY - startY;
+          if (span > 0) {
+            const raw = ((focusY - startY) / span) * 100;
+            railPct = atBottom && secRect.top < window.innerHeight * 0.85 ? 100 : Math.max(0, Math.min(100, raw));
+          }
+        }
+
+        setActive(bestIdx, railPct);
       };
 
       let ticking = false;
-      window.addEventListener(
-        'scroll',
-        () => {
-          if (ticking) return;
-          ticking = true;
-          requestAnimationFrame(() => {
-            onScroll();
-            ticking = false;
-          });
-        },
-        { passive: true }
-      );
+      const scheduleScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          onScroll();
+          ticking = false;
+        });
+      };
 
-      setActive(0);
+      window.addEventListener('scroll', scheduleScroll, { passive: true });
+      window.addEventListener('resize', scheduleScroll, { passive: true });
+
+      onScroll();
     });
   }
 

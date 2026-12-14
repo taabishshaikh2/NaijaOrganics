@@ -1573,6 +1573,7 @@
 }
 
 .naija-story__stage-fill {
+  display: block !important;
   height: 100%;
   background: var(--naija-faint-orange);
   width: 33.33%;
@@ -1596,6 +1597,7 @@
 }
 
 .naija-story__rail-fill {
+  display: block !important;
   position: absolute;
   top: 0;
   left: 0;
@@ -1603,7 +1605,7 @@
   height: 0%;
   background: var(--naija-forest);
   border-radius: 2px;
-  transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: height 0.16s ease-out;
 }
 
 .naija-story__step {

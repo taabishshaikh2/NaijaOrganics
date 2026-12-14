@@ -32,7 +32,7 @@
       ],
       "settings": {
         "show_controls": true,
-        "show_arrows": false,
+        "show_arrows": true,
         "auto_rotate": true,
         "change_slides_speed": 5,
         "color_scheme": "scheme-1",
