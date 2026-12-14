@@ -134,6 +134,10 @@
     content: none !important;
   }
 
+  .naija-hreviews__grid.naija-mobile-carousel {
+    grid-auto-columns: 80% !important;
+  }
+
   .naija-mobile-carousel::-webkit-scrollbar {
     display: none;
   }
@@ -1178,9 +1182,10 @@
   padding-top: 12px;
   border-top: 1px solid var(--naija-beige);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px 8px;
   font-size: 11px;
   color: var(--naija-ink-muted);
 }
