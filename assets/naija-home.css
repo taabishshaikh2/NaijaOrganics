@@ -112,6 +112,7 @@
 @media (max-width: 749px) {
   .naija-mobile-carousel {
     display: grid !important;
+    grid-template-columns: none !important;
     grid-auto-flow: column !important;
     grid-auto-columns: 58% !important;
     gap: 14px !important;
@@ -126,6 +127,11 @@
     scrollbar-width: none;
     width: auto !important;
     max-width: none !important;
+  }
+
+  .naija-mobile-carousel::after {
+    display: none !important;
+    content: none !important;
   }
 
   .naija-mobile-carousel::-webkit-scrollbar {
@@ -531,8 +537,19 @@
 
 .naija-cats__grid {
   display: grid;
-  grid-template-columns: repeat(var(--naija-cat-cols, 6), minmax(0, 1fr));
   gap: 16px;
+}
+
+@media (min-width: 750px) {
+  .naija-cats__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 990px) {
+  .naija-cats__grid {
+    grid-template-columns: repeat(var(--naija-cat-cols, 6), minmax(0, 1fr));
+  }
 }
 
 .naija-cat-card {
@@ -1097,8 +1114,13 @@
 
 .naija-hreviews__grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
+}
+
+@media (min-width: 750px) {
+  .naija-hreviews__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .naija-hreview-card {
@@ -1191,8 +1213,19 @@
 
 .naija-videos__grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
+}
+
+@media (min-width: 750px) {
+  .naija-videos__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 990px) {
+  .naija-videos__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .naija-reel {
