@@ -115,6 +115,8 @@
     grid-template-columns: none !important;
     grid-auto-flow: column !important;
     grid-auto-columns: 58% !important;
+    justify-content: start !important;
+    align-items: stretch !important;
     gap: 14px !important;
     overflow-x: auto !important;
     overscroll-behavior-x: contain;
