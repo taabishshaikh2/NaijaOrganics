@@ -613,33 +613,115 @@
       if (section.dataset.naijaBound === 'true') return;
       section.dataset.naijaBound = 'true';
 
-      const slides = Array.from(section.querySelectorAll('[data-naija-made-slide]'));
-      if (!slides.length) return;
+      const stage = section.querySelector('.naija-made-stage');
+      const track = section.querySelector('[data-naija-made-track]');
+      const realSlides = Array.from(section.querySelectorAll('[data-naija-made-slide]'));
+      if (!stage || !track || !realSlides.length) return;
 
+      const count = realSlides.length;
+      if (count === 1) {
+        track.classList.add('is-single');
+        realSlides[0].classList.add('is-center');
+        return;
+      }
+
+      // Eager-load carousel images so side slides never pop in mid-glide
+      realSlides.forEach((slide) => {
+        slide.querySelectorAll('img').forEach((img) => {
+          img.loading = 'eager';
+        });
+      });
+
+      const makeClone = (sourceSlide) => {
+        const clone = sourceSlide.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        clone.dataset.naijaClone = 'true';
+        clone.querySelectorAll('img').forEach((img) => {
+          img.loading = 'eager';
+        });
+        return clone;
+      };
+
+      const cloneCount = 2;
+      const headClones = [];
+      for (let i = count - cloneCount; i < count; i += 1) {
+        headClones.push(makeClone(realSlides[((i % count) + count) % count]));
+      }
+      const tailClones = [];
+      for (let i = 0; i < cloneCount; i += 1) {
+        tailClones.push(makeClone(realSlides[i % count]));
+      }
+
+      headClones.reverse().forEach((clone) => track.insertBefore(clone, track.firstChild));
+      tailClones.forEach((clone) => track.appendChild(clone));
+
+      const allSlides = Array.from(track.children);
       const prevBtn = section.querySelector('[data-naija-made-prev]');
       const nextBtn = section.querySelector('[data-naija-made-next]');
       const intervalMs = Math.max(2000, Number(section.dataset.autoscrollMs) || 4000);
-      let activeIndex = 0;
+
+      let pos = cloneCount;
       let timerId = null;
+      let settleTimer = null;
 
-      const render = () => {
-        const count = slides.length;
-        const prevIdx = (activeIndex - 1 + count) % count;
-        const nextIdx = (activeIndex + 1) % count;
-
-        slides.forEach((slide, idx) => {
-          slide.classList.remove('is-prev', 'is-center', 'is-next', 'is-hidden');
-          if (idx === activeIndex) {
+      const syncClasses = () => {
+        allSlides.forEach((slide, idx) => {
+          slide.classList.remove('is-prev', 'is-center', 'is-next');
+          if (idx === pos) {
             slide.classList.add('is-center');
-          } else if (count >= 3 && idx === prevIdx) {
+          } else if (idx === pos - 1) {
             slide.classList.add('is-prev');
-          } else if (count >= 2 && idx === nextIdx) {
+          } else if (idx === pos + 1) {
             slide.classList.add('is-next');
-          } else {
-            slide.classList.add('is-hidden');
           }
         });
       };
+
+      const applyTransform = () => {
+        const target = allSlides[pos];
+        if (!target) return;
+        const offsetX = stage.clientWidth / 2 - (target.offsetLeft + target.offsetWidth / 2);
+        track.style.transform = `translate3d(${offsetX}px, 0, 0)`;
+      };
+
+      const jumpInstant = (nextPos) => {
+        pos = nextPos;
+        track.classList.add('is-jumping');
+        syncClasses();
+        applyTransform();
+        void track.offsetWidth;
+        track.classList.remove('is-jumping');
+      };
+
+      const normalizeIfClone = () => {
+        if (pos < cloneCount) {
+          jumpInstant(pos + count);
+        } else if (pos >= cloneCount + count) {
+          jumpInstant(pos - count);
+        }
+      };
+
+      const goTo = (nextPos) => {
+        clearTimeout(settleTimer);
+        const delta = nextPos - pos;
+        if (pos < cloneCount || pos >= cloneCount + count) {
+          normalizeIfClone();
+          nextPos = pos + delta;
+        }
+        pos = Math.max(0, Math.min(allSlides.length - 1, nextPos));
+        syncClasses();
+        applyTransform();
+
+        if (pos < cloneCount || pos >= cloneCount + count) {
+          settleTimer = setTimeout(normalizeIfClone, 760);
+        }
+      };
+
+      track.addEventListener('transitionend', (e) => {
+        if (e.target !== track || e.propertyName !== 'transform') return;
+        clearTimeout(settleTimer);
+        normalizeIfClone();
+      });
 
       const stopTimer = () => {
         if (timerId) {
@@ -650,44 +732,73 @@
 
       const startTimer = () => {
         stopTimer();
-        if (slides.length <= 1) return;
         if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         timerId = setInterval(() => {
-          activeIndex = (activeIndex + 1) % slides.length;
-          render();
+          if (document.hidden) return;
+          goTo(pos + 1);
         }, intervalMs);
       };
 
       if (prevBtn) {
         prevBtn.addEventListener('click', () => {
-          activeIndex = (activeIndex - 1 + slides.length) % slides.length;
-          render();
+          goTo(pos - 1);
           startTimer();
         });
       }
       if (nextBtn) {
         nextBtn.addEventListener('click', () => {
-          activeIndex = (activeIndex + 1) % slides.length;
-          render();
+          goTo(pos + 1);
           startTimer();
         });
       }
 
-      slides.forEach((slide, idx) => {
+      allSlides.forEach((slide, domIdx) => {
         slide.addEventListener('click', () => {
-          if (idx === activeIndex) return;
-          activeIndex = idx;
-          render();
+          if (domIdx === pos) return;
+          goTo(domIdx);
           startTimer();
         });
       });
+
+      // Smooth touch swipe support
+      let touchStartX = null;
+      stage.addEventListener(
+        'touchstart',
+        (e) => {
+          if (e.touches && e.touches.length === 1) {
+            touchStartX = e.touches[0].clientX;
+            stopTimer();
+          }
+        },
+        { passive: true }
+      );
+      stage.addEventListener(
+        'touchend',
+        (e) => {
+          if (touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          touchStartX = null;
+          if (Math.abs(dx) > 36) {
+            goTo(dx < 0 ? pos + 1 : pos - 1);
+          }
+          startTimer();
+        },
+        { passive: true }
+      );
 
       section.addEventListener('mouseenter', stopTimer);
       section.addEventListener('mouseleave', startTimer);
       section.addEventListener('focusin', stopTimer);
       section.addEventListener('focusout', startTimer);
 
-      render();
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => jumpInstant(pos));
+        ro.observe(stage);
+      } else {
+        window.addEventListener('resize', () => jumpInstant(pos));
+      }
+
+      jumpInstant(cloneCount);
       startTimer();
     });
   }
