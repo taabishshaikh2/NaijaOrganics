@@ -156,7 +156,7 @@
       assign localization_forms = true
     endif
   -%}
-  <header class="header header--{{ section.settings.logo_position }} header--mobile-{{ section.settings.mobile_logo_position }} page-width{% if section.settings.menu_type_desktop == 'drawer' %} drawer-menu{% endif %}{% if section.settings.menu != blank %} header--has-menu{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if social_links %} header--has-social{% endif %}{% if shop.customer_accounts_enabled %} header--has-account{% endif %}{% if localization_forms %} header--has-localizations{% endif %}">
+  <header class="header naija-dheader header--{{ section.settings.logo_position }} header--mobile-{{ section.settings.mobile_logo_position }} page-width{% if section.settings.menu_type_desktop == 'drawer' %} drawer-menu{% endif %}{% if section.settings.menu != blank %} header--has-menu{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if social_links %} header--has-social{% endif %}{% if shop.customer_accounts_enabled %} header--has-account{% endif %}{% if localization_forms %} header--has-localizations{% endif %}">
     {%- liquid
       assign mobile_menu_block = section.blocks | where: 'type', 'mobile_menu' | first
       if section.settings.menu != blank or mobile_menu_block.settings.menu != blank
@@ -238,6 +238,61 @@
       {%- endif -%}
     {%- endif -%}
 
+    <div class="naija-dheader__search small-hide medium-hide">
+      {%- assign d_search_ph = section.settings.desktop_search_placeholder | default: 'Search for "Oudh Body Wash" or botanical concerns...' -%}
+      {%- if settings.predictive_search_enabled -%}
+        <predictive-search class="naija-dheader__search-wrap" data-loading-text="{{ 'accessibility.loading' | t }}">
+      {%- else -%}
+        <search-form class="naija-dheader__search-wrap">
+      {%- endif -%}
+        <form action="{{ routes.search_url }}" method="get" role="search" class="naija-dheader__search-form">
+          <svg class="naija-dheader__search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            class="naija-dheader__search-input"
+            id="Naija-Desktop-Search-{{ section.id }}"
+            type="search"
+            name="q"
+            value="{{ search.terms | escape }}"
+            placeholder="{{ d_search_ph | escape }}"
+            aria-label="{{ d_search_ph | escape }}"
+            {%- if settings.predictive_search_enabled -%}
+              role="combobox"
+              aria-expanded="false"
+              aria-owns="predictive-search-results"
+              aria-controls="predictive-search-results"
+              aria-haspopup="listbox"
+              aria-autocomplete="list"
+              autocorrect="off"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+            {%- endif -%}
+          >
+          <input type="hidden" name="options[prefix]" value="last">
+          <button
+            type="reset"
+            class="naija-dheader__reset{% if search.terms == blank %} hidden{% endif %}"
+            aria-label="{{ 'general.search.reset' | t }}"
+          >
+            &times;
+          </button>
+          {%- if settings.predictive_search_enabled -%}
+            <div class="predictive-search predictive-search--header" tabindex="-1" data-predictive-search>
+              {%- render 'loading-spinner', class: 'predictive-search__loading-state' -%}
+            </div>
+            <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
+          {%- endif -%}
+        </form>
+      {%- if settings.predictive_search_enabled -%}
+        </predictive-search>
+      {%- else -%}
+        </search-form>
+      {%- endif -%}
+    </div>
+
     <div class="header__icons{% if section.settings.enable_country_selector or section.settings.enable_language_selector %} header__icons--localization header-localization{% endif %}">
       <div class="desktop-localization-wrapper">
         {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
@@ -301,6 +356,7 @@
       {%- if shop.customer_accounts_enabled -%}
         <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="header__icon header__icon--account link focus-inset{% if section.settings.menu != blank %} small-hide{% endif %}">
           {% render 'icon-account' %}
+          <span class="naija-dheader__util-label">{% if customer %}Account{% else %}Login{% endif %}</span>
           <span class="visually-hidden">
             {%- liquid
               if customer
@@ -310,6 +366,18 @@
               endif
             -%}
           </span>
+        </a>
+      {%- endif -%}
+
+      {%- if section.settings.mobile_track_order_label != blank -%}
+        <a href="{{ section.settings.mobile_track_order_url | default: '/pages/track-order' }}" class="naija-dheader__track link focus-inset small-hide medium-hide">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="1" y="3" width="15" height="13" rx="1"/>
+            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+            <circle cx="5.5" cy="18.5" r="2.5"/>
+            <circle cx="18.5" cy="18.5" r="2.5"/>
+          </svg>
+          <span class="naija-dheader__util-label">{{ section.settings.mobile_track_order_label | escape }}</span>
         </a>
       {%- endif -%}
 
@@ -329,14 +397,13 @@
           endif
         -%}
         <span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
-        {%- if cart != empty -%}
-          <div class="cart-count-bubble">
-            {%- if cart.item_count < 100 -%}
-              <span aria-hidden="true">{{ cart.item_count }}</span>
-            {%- endif -%}
-            <span class="visually-hidden">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>
-          </div>
-        {%- endif -%}
+        <div class="cart-count-bubble{% if cart == empty %} cart-count-bubble--zero{% endif %}">
+          {%- if cart.item_count < 100 -%}
+            <span aria-hidden="true">{{ cart.item_count }}</span>
+          {%- endif -%}
+          <span class="visually-hidden">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>
+        </div>
+        <span class="naija-dheader__util-label">Cart</span>
       </a>
     </div>
   </header>
@@ -623,6 +690,12 @@
       "id": "enable_language_selector",
       "default": false,
       "label": "t:sections.header.settings.enable_language_selector.label"
+    },
+    {
+      "type": "text",
+      "id": "desktop_search_placeholder",
+      "label": "Desktop search bar placeholder",
+      "default": "Search for \"Oudh Body Wash\" or botanical concerns..."
     },
     {
       "type": "header",

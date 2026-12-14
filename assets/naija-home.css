@@ -1833,3 +1833,237 @@
   width: 15px;
   height: 15px;
 }
+
+/* ==========================================================================
+   10. Desktop Header (Vercel Storefront Bar)
+   ========================================================================== */
+
+.naija-dheader__util-label,
+.naija-dheader__track,
+.naija-dheader__search {
+  display: none;
+}
+
+@media screen and (max-width: 989px) {
+  .naija-dheader .cart-count-bubble--zero {
+    display: none !important;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .header-wrapper:has(.naija-dheader) {
+    background: #ffffff !important;
+    border-bottom: 1px solid var(--naija-beige) !important;
+  }
+
+  .scrolled-past-header .header-wrapper:has(.naija-dheader) {
+    box-shadow: 0 6px 22px rgba(31, 36, 33, 0.06);
+  }
+
+  .header.naija-dheader {
+    display: grid !important;
+    grid-template-areas:
+      'heading search icons'
+      'navigation navigation navigation' !important;
+    grid-template-columns: auto minmax(260px, 500px) auto !important;
+    justify-content: space-between;
+    align-items: center !important;
+    column-gap: 24px !important;
+    row-gap: 0 !important;
+    padding-top: 12px !important;
+    padding-bottom: 0 !important;
+  }
+
+  .naija-dheader .header__heading,
+  .naija-dheader > .header__heading-link {
+    grid-area: heading !important;
+    justify-self: start !important;
+    text-align: left !important;
+  }
+
+  .naija-dheader > .header__search,
+  .naija-dheader .header__icons > .header__search {
+    display: none !important;
+  }
+
+  .naija-dheader__search {
+    display: block !important;
+    grid-area: search;
+    justify-self: center;
+    width: 100%;
+    position: relative;
+  }
+
+  .naija-dheader__search-wrap {
+    display: block;
+    position: relative;
+    width: 100%;
+  }
+
+  .naija-dheader__search-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 9999px;
+    background: var(--naija-chalk);
+    border: 1px solid var(--naija-beige);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .naija-dheader__search-form:focus-within {
+    border-color: var(--naija-forest);
+    box-shadow: 0 0 0 3px rgba(74, 109, 82, 0.12);
+  }
+
+  .naija-dheader__search-icon {
+    width: 15px;
+    height: 15px;
+    color: var(--naija-brown);
+    flex-shrink: 0;
+  }
+
+  .naija-dheader__search-input {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    font-family: var(--naija-font-sans);
+    font-size: 12.5px;
+    color: var(--naija-ink);
+    outline: none;
+    box-shadow: none !important;
+    min-width: 0;
+  }
+
+  .naija-dheader__search-input::placeholder {
+    color: var(--naija-brown);
+    opacity: 0.9;
+  }
+
+  .naija-dheader__search-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+  }
+
+  .naija-dheader__reset {
+    border: 0;
+    background: transparent;
+    color: var(--naija-brown);
+    font-size: 18px;
+    line-height: 1;
+    padding: 0 2px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .naija-dheader__search .predictive-search--header {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    width: 100%;
+    min-width: 420px;
+    max-width: min(560px, 92vw);
+    border-radius: 16px;
+    border: 1px solid var(--naija-beige);
+    background: #ffffff;
+    box-shadow: 0 16px 38px rgba(31, 36, 33, 0.14);
+    z-index: 40;
+  }
+
+  .naija-dheader .header__icons {
+    grid-area: icons !important;
+    justify-self: end !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 20px !important;
+    padding-right: 0 !important;
+  }
+
+  .naija-dheader .header__icon--account,
+  .naija-dheader .header__icon--cart,
+  .naija-dheader__track {
+    width: auto !important;
+    height: auto !important;
+    display: inline-flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    padding: 2px 4px !important;
+    margin: 0 !important;
+    position: relative;
+    text-decoration: none !important;
+    color: var(--naija-ink) !important;
+    transition: color 0.2s ease;
+  }
+
+  .naija-dheader .header__icon--account:hover,
+  .naija-dheader .header__icon--cart:hover,
+  .naija-dheader__track:hover {
+    color: var(--naija-forest) !important;
+  }
+
+  .naija-dheader .header__icon--account svg,
+  .naija-dheader .header__icon--cart svg,
+  .naija-dheader__track svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  .naija-dheader__util-label {
+    display: block !important;
+    font-family: var(--naija-font-sans);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--naija-ink-muted);
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  .naija-dheader .cart-count-bubble {
+    top: -5px !important;
+    right: -4px !important;
+    left: auto !important;
+    bottom: auto !important;
+    min-width: 18px !important;
+    height: 18px !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    background-color: var(--naija-faint-orange) !important;
+    color: var(--naija-ink) !important;
+    display: flex !important;
+  }
+
+  .naija-dheader .header__inline-menu {
+    grid-area: navigation !important;
+    width: 100% !important;
+    margin-top: 12px !important;
+    padding: 8px 0 10px !important;
+    border-top: 1px solid var(--naija-beige);
+    text-align: center !important;
+    justify-self: stretch !important;
+  }
+
+  .naija-dheader .header__inline-menu > .list-menu--inline {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 2px 18px !important;
+  }
+
+  .naija-dheader .header__menu-item {
+    font-family: var(--naija-font-sans) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: var(--naija-ink) !important;
+    padding: 5px 4px !important;
+    letter-spacing: 0 !important;
+  }
+
+  .naija-dheader .header__menu-item:hover,
+  .naija-dheader .header__menu-item[aria-expanded='true'] {
+    color: var(--naija-forest) !important;
+  }
+}
