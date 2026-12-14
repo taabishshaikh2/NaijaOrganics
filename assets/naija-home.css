@@ -2582,6 +2582,11 @@
   gap: 8px;
 }
 
+.naija-cd__promo-form[hidden],
+.naija-cd__promo-applied[hidden] {
+  display: none !important;
+}
+
 .naija-cd__promo-input {
   flex: 1;
   height: 38px;
@@ -2594,6 +2599,7 @@
   color: var(--naija-ink);
   outline: none;
   min-width: 0;
+  box-shadow: none !important;
 }
 
 .naija-cd__promo-input:focus {
@@ -2628,25 +2634,47 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 8px 12px;
+  gap: 10px;
+  padding: 9px 14px;
   border-radius: 12px;
   background: var(--naija-mint);
-  font-size: 11.5px;
+  border: 1px solid rgba(74, 109, 82, 0.22);
+  font-size: 12px;
+  line-height: 1.35;
   color: var(--naija-ink);
 }
 
 .naija-cd__promo-applied strong {
   color: var(--naija-forest);
+  font-weight: 600;
 }
 
 .naija-cd__promo-remove {
   border: 0;
+  padding: 2px 6px;
   background: transparent;
-  font-size: 11px;
+  font-family: var(--naija-font-sans);
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--naija-brown);
+  text-decoration: underline;
   cursor: pointer;
+  flex-shrink: 0;
+}
+
+.naija-cd__promo-remove:hover {
+  color: var(--naija-ink);
+}
+
+.naija-cd__footer > details.naija-cd__note-details {
+  margin-top: 0 !important;
+  border-bottom: 1px solid var(--naija-beige);
+}
+
+.naija-cd__footer > details.naija-cd__note-details summary {
+  padding: 8px 24px 10px 0 !important;
+  font-size: 12.5px;
+  color: var(--naija-ink-muted);
 }
 
 .naija-cd__totals {
@@ -2691,7 +2719,9 @@
   margin: 0 !important;
 }
 
-.naija-cd__checkout {
+.naija-cd__checkout,
+.naija-cd__ctas .button,
+.naija-cd__ctas .gokwik-marge {
   width: 100%;
   min-height: 46px !important;
   border-radius: 9999px !important;
@@ -2706,10 +2736,24 @@
   justify-content: center;
   gap: 8px;
   border: 0 !important;
+  outline: none !important;
   box-shadow: 0 6px 18px rgba(74, 109, 82, 0.22) !important;
 }
 
-.naija-cd__checkout:hover:not(:disabled) {
+.naija-cd__checkout::before,
+.naija-cd__checkout::after,
+.naija-cd__ctas .button::before,
+.naija-cd__ctas .button::after,
+.naija-cd__ctas .gokwik-marge::before,
+.naija-cd__ctas .gokwik-marge::after {
+  display: none !important;
+  content: none !important;
+  box-shadow: none !important;
+}
+
+.naija-cd__checkout:hover:not(:disabled),
+.naija-cd__ctas .button:hover:not(:disabled),
+.naija-cd__ctas .gokwik-marge:hover:not(:disabled) {
   background: var(--naija-forest-dark) !important;
 }
 

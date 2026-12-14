@@ -420,6 +420,9 @@
 
     const removeBtn = e.target.closest('[data-naija-cd-promo-remove]');
     if (removeBtn) {
+      const promo = removeBtn.closest('[data-naija-cd-promo]');
+      const input = promo && promo.querySelector('[data-naija-cd-promo-input]');
+      if (input) input.value = '';
       sessionStorage.removeItem('naija_cart_discount');
       fetch('/discount/CLEAR').catch(() => {});
       syncCartDiscount(document);
