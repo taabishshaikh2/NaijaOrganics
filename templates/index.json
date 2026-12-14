@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero_banner": {
@@ -7,21 +16,24 @@
           "type": "slide",
           "settings": {
             "desktop_image": "shopify://shop_images/1920_x_750_px.png",
-            "link": "shopify://collections/all"
+            "link": "shopify://collections/all",
+            "alt_text": ""
           }
         },
         "slide_2": {
           "type": "slide",
           "settings": {
             "desktop_image": "shopify://shop_images/hair-mask-ban.jpg",
-            "link": "shopify://collections/shampoo-conditioner-for-hair"
+            "link": "shopify://collections/shampoo-conditioner-for-hair",
+            "alt_text": ""
           }
         },
         "slide_3": {
           "type": "slide",
           "settings": {
             "desktop_image": "shopify://shop_images/Lip_Balm_Banner.png",
-            "link": "shopify://collections/all"
+            "link": "shopify://collections/all",
+            "alt_text": ""
           }
         }
       },
@@ -49,42 +61,48 @@
           "type": "category",
           "settings": {
             "collection": "shampoo-conditioner-for-hair",
-            "title": "Hair Care"
+            "title": "Hair Care",
+            "link": ""
           }
         },
         "cat_skin": {
           "type": "category",
           "settings": {
             "collection": "face-serum",
-            "title": "Skin Care"
+            "title": "Skin Care",
+            "link": ""
           }
         },
         "cat_body": {
           "type": "category",
           "settings": {
             "collection": "body-wash",
-            "title": "Body Care"
+            "title": "Body Care",
+            "link": ""
           }
         },
         "cat_soaps": {
           "type": "category",
           "settings": {
             "collection": "bathing-soaps",
-            "title": "Handmade Soaps"
+            "title": "Handmade Soaps",
+            "link": ""
           }
         },
         "cat_lotions": {
           "type": "category",
           "settings": {
             "collection": "skin-lotion",
-            "title": "Lotions & Care"
+            "title": "Lotions & Care",
+            "link": ""
           }
         },
         "cat_bestsellers": {
           "type": "category",
           "settings": {
             "collection": "bestsellers",
-            "title": "Bestsellers"
+            "title": "Bestsellers",
+            "link": ""
           }
         }
       },
@@ -191,6 +209,7 @@
         "before_label": "BEFORE",
         "after_label": "AFTER",
         "initial_position": 50,
+        "product": "",
         "cta_label": "+ Add",
         "color_scheme": "scheme-1",
         "heading_font": "global",
@@ -302,28 +321,36 @@
           "type": "video_card",
           "settings": {
             "video_url": "https://cdn.shopify.com/videos/c/o/v/43af4f9e48ff40a4b806373da3b23089.mp4",
-            "handle": "@ananya.botanicals"
+            "handle": "@ananya.botanicals",
+            "duration": "",
+            "product": "chamomile-and-narangi-organic-body-wash"
           }
         },
         "vid_2": {
           "type": "video_card",
           "settings": {
             "video_url": "https://cdn.shopify.com/videos/c/o/v/3d1548e5ee5045cbbac9a4dcfb7e5ee8.mp4",
-            "handle": "@tanya.skindiary"
+            "handle": "@tanya.skindiary",
+            "duration": "",
+            "product": ""
           }
         },
         "vid_3": {
           "type": "video_card",
           "settings": {
             "video_url": "https://cdn.shopify.com/videos/c/o/v/664410fb1ca84d0cbc37a01d2ccd39bf.mp4",
-            "handle": "@arjun.hairrituals"
+            "handle": "@arjun.hairrituals",
+            "duration": "",
+            "product": ""
           }
         },
         "vid_4": {
           "type": "video_card",
           "settings": {
             "video_url": "https://cdn.shopify.com/videos/c/o/v/69fff73f5a2d418f9e2a9cc36319be77.mp4",
-            "handle": "@kavya.slowliving"
+            "handle": "@kavya.slowliving",
+            "duration": "",
+            "product": ""
           }
         }
       },
@@ -384,6 +411,7 @@
         "heading": "Where Nature Meets Nurture",
         "subtitle": "Derived from Sanskrit meaning “authentic”, Naija blends organic Indian botanicals with unhurried small-batch integrity.",
         "button_label": "Explore Our Story",
+        "button_link": "",
         "color_scheme": "scheme-1",
         "heading_font": "global",
         "body_font": "global",
