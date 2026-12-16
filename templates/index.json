@@ -44,7 +44,9 @@
       ],
       "settings": {
         "show_controls": true,
+        "show_controls_mobile": true,
         "show_arrows": true,
+        "show_arrows_mobile": false,
         "auto_rotate": true,
         "change_slides_speed": 5,
         "color_scheme": "scheme-1",
@@ -52,6 +54,34 @@
         "body_font": "global",
         "padding_top": 16,
         "padding_bottom": 24
+      }
+    },
+    "bestsellers": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Bestsellers",
+        "heading_size": "h2",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "collection": "bestsellers",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "full_width": false,
+        "show_view_all": false,
+        "view_all_style": "solid",
+        "enable_desktop_slider": false,
+        "color_scheme": "scheme-1",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "enable_quick_add": true,
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 44,
+        "padding_bottom": 48
       }
     },
     "categories": {
@@ -123,34 +153,6 @@
         "body_font": "global",
         "padding_top": 40,
         "padding_bottom": 44
-      }
-    },
-    "bestsellers": {
-      "type": "featured-collection",
-      "settings": {
-        "title": "Bestsellers",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "collection": "bestsellers",
-        "products_to_show": 4,
-        "columns_desktop": 4,
-        "full_width": false,
-        "show_view_all": false,
-        "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "color_scheme": "scheme-1",
-        "image_ratio": "adapt",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "enable_quick_add": true,
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 44,
-        "padding_bottom": 48
       }
     },
     "shop_by_concerns": {
@@ -423,8 +425,8 @@
   },
   "order": [
     "hero_banner",
-    "categories",
     "bestsellers",
+    "categories",
     "shop_by_concerns",
     "botanical_results",
     "certification",
