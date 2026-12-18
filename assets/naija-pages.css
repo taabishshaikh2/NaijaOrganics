@@ -1,0 +1,715 @@
+/* ==========================================================================
+   Naija ORGANICS — Contact & Policy Page Styles
+   Note: Uses px units because Sense theme sets html { font-size: 62.5% }.
+   ========================================================================== */
+
+.naija-page-section,
+.naija-page-section *,
+.naija-page-section *::before,
+.naija-page-section *::after {
+  box-sizing: border-box;
+}
+
+.naija-page-section {
+  background-color: #fbf9eb;
+  color: #1f2421;
+  font-family: var(--naija-font-sans, 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif);
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+.naija-page-container {
+  width: 100%;
+  max-width: 1152px;
+  margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+@media (min-width: 640px) {
+  .naija-page-container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .naija-page-container {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+/* Shared page hero header */
+.naija-page-hero {
+  background: linear-gradient(
+    to bottom,
+    rgba(228, 235, 219, 0.65),
+    rgba(228, 235, 219, 0.25),
+    #fbf9eb
+  );
+  border-bottom: 1px solid #eae2da;
+  padding-top: 24px;
+  padding-bottom: 28px;
+}
+
+@media (min-width: 640px) {
+  .naija-page-hero {
+    padding-top: 36px;
+    padding-bottom: 40px;
+  }
+}
+
+.naija-page-hero__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.naija-page-hero__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  border: 1px solid #eae2da;
+  font-size: 12px;
+  font-weight: 500;
+  color: #1f2421;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.naija-page-hero__back:hover {
+  border-color: #4a6d52;
+  color: #4a6d52;
+}
+
+.naija-page-hero__breadcrumb {
+  font-size: 11.5px;
+  color: #8d7c68;
+}
+
+.naija-page-hero__breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.naija-page-hero__breadcrumb a:hover {
+  color: #4a6d52;
+}
+
+.naija-page-hero__breadcrumb-sep {
+  margin: 0 6px;
+}
+
+.naija-page-hero__breadcrumb-current {
+  color: #1f2421;
+  font-weight: 500;
+}
+
+.naija-page-hero__copy {
+  max-width: 768px;
+}
+
+.naija-page-hero__eyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #4a6d52;
+  line-height: 1.4;
+}
+
+.naija-page-hero__title {
+  margin: 8px 0 0;
+  font-family: var(--naija-font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: #1f2421;
+}
+
+@media (min-width: 640px) {
+  .naija-page-hero__title {
+    font-size: 36px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .naija-page-hero__title {
+    font-size: 46px;
+  }
+}
+
+.naija-page-hero__subtitle {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.625;
+  color: #525854;
+}
+
+@media (min-width: 640px) {
+  .naija-page-hero__subtitle {
+    font-size: 14px;
+  }
+}
+
+/* Main page body */
+.naija-page-body {
+  padding-top: 32px;
+  padding-bottom: 44px;
+}
+
+@media (min-width: 640px) {
+  .naija-page-body {
+    padding-top: 44px;
+    padding-bottom: 52px;
+  }
+}
+
+/* Shared icon badge */
+.naija-icon-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  background-color: #e4ebdb;
+  color: #4a6d52;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.naija-icon-badge svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   Contact Page
+   -------------------------------------------------------------------------- */
+.naija-contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .naija-contact-grid {
+    grid-template-columns: 5fr 7fr;
+    gap: 36px;
+  }
+}
+
+.naija-contact-info-card {
+  border-radius: 16px;
+  background-color: #ffffff;
+  border: 1px solid #eae2da;
+  padding: 20px;
+}
+
+.naija-contact-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.naija-contact-info-item + .naija-contact-info-item {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #eae2da;
+}
+
+.naija-contact-info-label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1f2421;
+  line-height: 1.4;
+}
+
+.naija-contact-info-link {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #4a6d52;
+  text-decoration: none;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+.naija-contact-info-link:hover {
+  text-decoration: underline;
+}
+
+.naija-contact-info-text {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #525854;
+  line-height: 1.625;
+}
+
+.naija-contact-info-sub {
+  margin: 4px 0 0;
+  font-size: 11px;
+  font-weight: 500;
+  color: #8d7c68;
+  line-height: 1.4;
+}
+
+/* Contact form card */
+.naija-contact-form-card {
+  border-radius: 24px;
+  background-color: #ffffff;
+  border: 1px solid #eae2da;
+  padding: 20px;
+  box-shadow: 0 10px 28px rgba(31, 36, 33, 0.04);
+}
+
+@media (min-width: 640px) {
+  .naija-contact-form-card {
+    padding: 28px;
+  }
+}
+
+.naija-contact-form__heading {
+  margin: 0 0 16px;
+  font-family: var(--naija-font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.25;
+  color: #1f2421;
+}
+
+.naija-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.naija-contact-form__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 640px) {
+  .naija-contact-form__row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.naija-contact-field__label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #1f2421;
+  line-height: 1.4;
+}
+
+.naija-contact-field__control {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background-color: #fbf9eb;
+  border: 1px solid #eae2da;
+  font-family: var(--naija-font-sans, 'Poppins', sans-serif);
+  font-size: 13px;
+  line-height: 1.5;
+  color: #1f2421;
+  transition: border-color 0.2s ease;
+  box-shadow: none;
+  outline: none;
+}
+
+@media (min-width: 640px) {
+  .naija-contact-field__control {
+    font-size: 14px;
+  }
+}
+
+.naija-contact-field__control::placeholder {
+  color: #8d7c68;
+  opacity: 0.85;
+}
+
+.naija-contact-field__control:focus {
+  border-color: #4a6d52;
+  outline: none;
+  box-shadow: none;
+}
+
+select.naija-contact-field__control {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231f2421' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 38px;
+  cursor: pointer;
+}
+
+textarea.naija-contact-field__control {
+  resize: vertical;
+  min-height: 106px;
+}
+
+.naija-contact-form__submit {
+  width: 100%;
+  padding: 12px 28px;
+  border-radius: 9999px;
+  border: 0;
+  background-color: #4a6d52;
+  color: #fbf9eb;
+  font-family: var(--naija-font-sans, 'Poppins', sans-serif);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  align-self: flex-start;
+}
+
+@media (min-width: 640px) {
+  .naija-contact-form__submit {
+    width: auto;
+  }
+}
+
+.naija-contact-form__submit:hover {
+  background-color: #3b5842;
+}
+
+.naija-contact-success {
+  padding: 32px 12px;
+  text-align: center;
+}
+
+.naija-contact-success__icon {
+  width: 44px;
+  height: 44px;
+  color: #4a6d52;
+  margin: 0 auto 12px;
+  display: block;
+}
+
+.naija-contact-success__title {
+  margin: 0;
+  font-family: var(--naija-font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-weight: 500;
+  font-size: 24px;
+  color: #1f2421;
+}
+
+.naija-contact-success__body {
+  margin: 10px auto 0;
+  max-width: 448px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #525854;
+}
+
+.naija-contact-error {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  font-size: 12.5px;
+  color: #991b1b;
+}
+
+/* --------------------------------------------------------------------------
+   Policy Pages
+   -------------------------------------------------------------------------- */
+.naija-policy-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* 3-card summary strip */
+.naija-policy-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .naija-policy-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.naija-policy-card {
+  border-radius: 16px;
+  background-color: #ffffff;
+  border: 1px solid #eae2da;
+  padding: 20px;
+  box-shadow: 0 6px 18px rgba(31, 36, 33, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.naija-policy-card__title {
+  margin: 0;
+  font-family: var(--naija-font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.25;
+  color: #1f2421;
+}
+
+.naija-policy-card__detail {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #525854;
+}
+
+/* Main policy document container */
+.naija-policy-doc {
+  border-radius: 24px;
+  background-color: #ffffff;
+  border: 1px solid #eae2da;
+  padding: 24px;
+}
+
+@media (min-width: 640px) {
+  .naija-policy-doc {
+    padding: 32px;
+  }
+}
+
+.naija-policy-doc__item {
+  scroll-margin-top: 96px;
+}
+
+.naija-policy-doc__item + .naija-policy-doc__item {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #eae2da;
+}
+
+.naija-policy-doc__heading {
+  margin: 0 0 6px;
+  font-family: var(--naija-font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.3;
+  color: #1f2421;
+}
+
+@media (min-width: 640px) {
+  .naija-policy-doc__heading {
+    font-size: 24px;
+  }
+}
+
+.naija-policy-doc__body {
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: #525854;
+}
+
+@media (min-width: 640px) {
+  .naija-policy-doc__body {
+    font-size: 14px;
+  }
+}
+
+.naija-policy-doc__body p {
+  margin: 0;
+}
+
+.naija-policy-doc__body p + p {
+  margin-top: 10px;
+}
+
+.naija-policy-doc__body a {
+  color: #4a6d52;
+  text-decoration: underline;
+}
+
+/* 2-column layouts for Return Policy and Legal/TOC pages */
+.naija-policy-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .naija-policy-split--steps {
+    grid-template-columns: 8fr 4fr;
+  }
+
+  .naija-policy-split--toc {
+    grid-template-columns: 4fr 8fr;
+    gap: 28px;
+  }
+}
+
+/* Return Policy "How Resolutions Work" sidebar */
+.naija-policy-steps-card {
+  border-radius: 24px;
+  background-color: rgba(228, 235, 219, 0.65);
+  border: 1px solid rgba(74, 109, 82, 0.15);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .naija-policy-steps-card {
+    padding: 24px;
+  }
+}
+
+.naija-policy-steps__eyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #4a6d52;
+}
+
+.naija-policy-steps__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 12px;
+  color: #525854;
+}
+
+.naija-policy-steps__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.6;
+}
+
+.naija-policy-steps__num {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background-color: #4a6d52;
+  color: #fbf9eb;
+  font-size: 10px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.naija-policy-steps__actions {
+  padding-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.naija-policy-btn {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.naija-policy-btn--primary {
+  background-color: #4a6d52;
+  color: #fbf9eb;
+}
+
+.naija-policy-btn--primary:hover {
+  background-color: #3b5842;
+}
+
+.naija-policy-btn--secondary {
+  background-color: #ffffff;
+  border: 1px solid #eae2da;
+  color: #1f2421;
+}
+
+.naija-policy-btn--secondary:hover {
+  border-color: #4a6d52;
+}
+
+/* Privacy / Terms "On This Page" sticky TOC sidebar */
+.naija-policy-toc {
+  border-radius: 16px;
+  background-color: #ffffff;
+  border: 1px solid #eae2da;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 1024px) {
+  .naija-policy-toc {
+    position: sticky;
+    top: 92px;
+  }
+}
+
+.naija-policy-toc__eyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #4a6d52;
+}
+
+.naija-policy-toc__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.naija-policy-toc__link {
+  display: block;
+  padding: 2px 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #525854;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.naija-policy-toc__link:hover {
+  color: #4a6d52;
+}
+
+.naija-policy-toc__footer {
+  padding-top: 12px;
+  border-top: 1px solid #eae2da;
+  font-size: 11px;
+  color: #8d7c68;
+}

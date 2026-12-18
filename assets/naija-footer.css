@@ -1,0 +1,713 @@
+/* ==========================================================================
+   Naija ORGANICS — Botanical Arch Footer
+   Note: Uses px units because Sense theme sets html { font-size: 62.5% }.
+   ========================================================================== */
+
+.naija-footer,
+.naija-footer *,
+.naija-footer *::before,
+.naija-footer *::after {
+  box-sizing: border-box;
+}
+
+.naija-footer {
+  position: relative;
+  background-color: var(--naija-chalk, #fbf9eb);
+  color: #fbf9eb;
+  font-family: var(--naija-font-sans, 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif);
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+/* Curved botanical arch & sprout emblem */
+.naija-footer__arch-wrap {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+  line-height: 0;
+  background-color: var(--naija-chalk, #fbf9eb);
+}
+
+.naija-footer__arch-clip {
+  width: 100%;
+  overflow: hidden;
+}
+
+.naija-footer__arch-svg {
+  display: block;
+  width: 100%;
+  height: 40px;
+  margin-bottom: -1px;
+}
+
+@media (min-width: 640px) {
+  .naija-footer__arch-svg {
+    height: 56px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .naija-footer__arch-svg {
+    height: 72px;
+  }
+}
+
+.naija-footer__sprout-badge {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  top: 29%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  background-color: #4a6d52;
+  border: 2px solid #fbf9eb;
+  box-shadow: 0 6px 18px rgba(31, 36, 33, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #dbb489;
+  z-index: 2;
+}
+
+@media (min-width: 640px) {
+  .naija-footer__sprout-badge {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.naija-footer__sprout-icon {
+  width: 16px;
+  height: 16px;
+}
+
+@media (min-width: 640px) {
+  .naija-footer__sprout-icon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Main green footer surface */
+.naija-footer__surface {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--naija-footer-bg, #4a6d52);
+  border-top: 1px solid rgba(251, 249, 235, 0.16);
+}
+
+.naija-footer__surface::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 8% 18%, rgba(219, 180, 137, 0.13), transparent 36%),
+    radial-gradient(circle at 92% 20%, rgba(228, 235, 219, 0.11), transparent 36%);
+}
+
+@media (min-width: 1280px) {
+  .naija-footer__surface::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    left: 32px;
+    right: 32px;
+    top: 8px;
+    bottom: 20px;
+    border-radius: 36px;
+    border: 1px solid rgba(219, 180, 137, 0.12);
+  }
+}
+
+/* Botanical SVG illustrations */
+.naija-footer__art {
+  pointer-events: none;
+  user-select: none;
+  display: none;
+  position: absolute;
+  top: 8px;
+  height: 340px;
+  width: auto;
+  opacity: 0.3;
+}
+
+.naija-footer__art--left {
+  left: -32px;
+}
+
+.naija-footer__art--right {
+  right: -32px;
+}
+
+@media (min-width: 768px) {
+  .naija-footer__art {
+    display: block;
+  }
+}
+
+@media (min-width: 1024px) {
+  .naija-footer__art {
+    height: 390px;
+    opacity: 0.4;
+  }
+
+  .naija-footer__art--left {
+    left: 0;
+  }
+
+  .naija-footer__art--right {
+    right: 0;
+  }
+}
+
+/* Giant watermark behind content */
+.naija-footer__watermark {
+  pointer-events: none;
+  user-select: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .naija-footer__watermark {
+    bottom: 4px;
+  }
+}
+
+.naija-footer__watermark-text {
+  font-family: var(--naija-font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-weight: 400;
+  white-space: nowrap;
+  font-size: 14vw;
+  line-height: 0.78;
+  letter-spacing: 0.01em;
+  color: rgba(251, 249, 235, 0.055);
+}
+
+@media (min-width: 640px) {
+  .naija-footer__watermark-text {
+    font-size: 12vw;
+  }
+}
+
+@media (min-width: 1024px) {
+  .naija-footer__watermark-text {
+    font-size: 10.5vw;
+  }
+}
+
+/* Inner container */
+.naija-footer__inner {
+  position: relative;
+  z-index: 10;
+  max-width: 1340px;
+  margin: 0 auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+@media (min-width: 640px) {
+  .naija-footer__inner {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .naija-footer__inner {
+    padding-left: 56px;
+    padding-right: 56px;
+  }
+}
+
+/* Top two-zone grid */
+.naija-footer__top-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .naija-footer__top-grid {
+    grid-template-columns: 40fr 60fr;
+    gap: 56px;
+  }
+
+  .naija-footer__top-grid--no-newsletter {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Eyebrow + accent bar */
+.naija-footer__eyebrow {
+  position: relative;
+  margin: 0;
+  padding-top: 10px;
+  font-family: var(--naija-font-sans, 'Poppins', sans-serif);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #dbb489;
+  line-height: 1.3;
+}
+
+.naija-footer__eyebrow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 1.5px;
+  background-color: rgba(219, 180, 137, 0.8);
+}
+
+/* Newsletter column */
+.naija-footer__newsletter {
+  max-width: 384px;
+}
+
+@media (min-width: 1024px) {
+  .naija-footer__newsletter {
+    padding-top: 8px;
+  }
+}
+
+.naija-footer__nl-heading {
+  margin: 6px 0 0;
+  font-family: var(--naija-font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.35;
+  color: rgba(251, 249, 235, 0.95);
+  letter-spacing: -0.01em;
+}
+
+@media (min-width: 640px) {
+  .naija-footer__nl-heading {
+    font-size: 20px;
+  }
+}
+
+.naija-footer__nl-sub {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(228, 235, 219, 0.8);
+}
+
+.naija-footer__nl-form {
+  margin-top: 14px;
+}
+
+.naija-footer__nl-pill {
+  display: flex;
+  align-items: center;
+  border-radius: 9999px;
+  background-color: rgba(251, 249, 235, 0.06);
+  border: 1px solid rgba(228, 235, 219, 0.2);
+  padding: 4px 4px 4px 14px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.naija-footer__nl-pill:focus-within {
+  border-color: rgba(219, 180, 137, 0.75);
+  background-color: rgba(251, 249, 235, 0.1);
+}
+
+.naija-footer__nl-input {
+  flex: 1 1 0%;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  font-family: var(--naija-font-sans, 'Poppins', sans-serif);
+  font-size: 12px;
+  color: #fbf9eb;
+  padding: 6px 8px 6px 0;
+  line-height: 1.4;
+}
+
+.naija-footer__nl-input::placeholder {
+  color: rgba(228, 235, 219, 0.55);
+  opacity: 1;
+}
+
+.naija-footer__nl-input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.naija-footer__nl-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  border: 0;
+  background-color: rgba(219, 180, 137, 0.9);
+  color: #1f2421;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  padding: 0;
+}
+
+.naija-footer__nl-btn:hover {
+  background-color: #fbf9eb;
+}
+
+.naija-footer__nl-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.naija-footer__nl-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 9999px;
+  background-color: rgba(251, 249, 235, 0.08);
+  border: 1px solid rgba(219, 180, 137, 0.45);
+  padding: 8px 14px;
+  font-size: 12px;
+  color: #fbf9eb;
+  max-width: 100%;
+  margin-top: 12px;
+}
+
+.naija-footer__nl-status--error {
+  border-color: rgba(248, 113, 113, 0.6);
+  color: #fee2e2;
+}
+
+.naija-footer__nl-status-badge {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background-color: rgba(219, 180, 137, 0.9);
+  color: #1f2421;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.naija-footer__nl-status-badge svg {
+  width: 11px;
+  height: 11px;
+}
+
+.naija-footer__follow-shop {
+  margin-top: 14px;
+}
+
+/* Right columns grid */
+.naija-footer__columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+@media (min-width: 640px) {
+  .naija-footer__columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .naija-footer__columns {
+    padding-top: 8px;
+  }
+}
+
+.naija-footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@media (max-width: 639px) {
+  .naija-footer__col--span-mobile {
+    grid-column: span 2 / span 2;
+  }
+}
+
+.naija-footer__menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.naija-footer__menu-link {
+  display: inline-block;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #e4ebdb;
+  text-decoration: none;
+  padding: 2px 0;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+@media (min-width: 640px) {
+  .naija-footer__menu-link {
+    font-size: 13.5px;
+  }
+}
+
+.naija-footer__menu-link:hover,
+.naija-footer__menu-link--active {
+  color: #dbb489;
+  transform: translateX(2px);
+}
+
+.naija-footer__rte {
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(228, 235, 219, 0.85);
+}
+
+.naija-footer__rte a {
+  color: #dbb489;
+}
+
+/* Support block contact rows */
+.naija-footer__support-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 2px;
+  font-size: 12px;
+  color: rgba(228, 235, 219, 0.82);
+}
+
+.naija-footer__support-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(228, 235, 219, 0.85);
+  text-decoration: none;
+  line-height: 1.45;
+  margin: 0;
+  transition: color 0.2s ease;
+}
+
+a.naija-footer__support-item:hover {
+  color: #dbb489;
+}
+
+.naija-footer__support-item--email {
+  word-break: break-all;
+}
+
+.naija-footer__support-icon {
+  width: 14px;
+  height: 14px;
+  color: rgba(219, 180, 137, 0.85);
+  flex-shrink: 0;
+}
+
+/* Brand & Social middle bar */
+.naija-footer__mid-row {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+@media (min-width: 640px) {
+  .naija-footer__mid-row {
+    margin-top: 28px;
+    flex-direction: row;
+    gap: 20px;
+  }
+}
+
+.naija-footer__wordmark {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  color: #ffffff;
+  text-decoration: none;
+  user-select: none;
+}
+
+@media (min-width: 640px) {
+  .naija-footer__wordmark {
+    align-items: flex-start;
+  }
+}
+
+.naija-footer__wordmark-main {
+  font-family: var(--naija-font-sans, 'Poppins', sans-serif);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.naija-footer__wordmark-sub {
+  font-family: var(--naija-font-sans, 'Poppins', sans-serif);
+  font-weight: 400;
+  font-size: 8.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.29em;
+  margin-top: 3px;
+  padding-left: 0.25em;
+  color: #ffffff;
+}
+
+/* Social icons */
+.naija-footer__social-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.naija-footer__social-link {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  background-color: rgba(251, 249, 235, 0.1);
+  border: 1px solid rgba(228, 235, 219, 0.2);
+  color: #e4ebdb;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.naija-footer__social-link:hover {
+  border-color: #dbb489;
+  background-color: #dbb489;
+  color: #1f2421;
+  transform: translateY(-2px);
+}
+
+.naija-footer__social-link svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Optional Sense localization & payment row */
+.naija-footer__utility-row {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(228, 235, 219, 0.14);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.naija-footer__utility-row .localization-form__select,
+.naija-footer__utility-row .disclosure__button {
+  color: #fbf9eb;
+  border-color: rgba(228, 235, 219, 0.3);
+}
+
+/* Bottom copyright & tagline row */
+.naija-footer__bottom-row {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .naija-footer__bottom-row {
+    margin-top: 28px;
+    flex-direction: row;
+    gap: 12px;
+    text-align: left;
+  }
+}
+
+.naija-footer__copyright-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+}
+
+@media (min-width: 640px) {
+  .naija-footer__copyright-group {
+    justify-content: flex-start;
+  }
+}
+
+.naija-footer__copyright {
+  margin: 0;
+  font-size: 12px;
+  color: rgba(228, 235, 219, 0.8);
+}
+
+.naija-footer__copyright a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.naija-footer__policies {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  color: rgba(228, 235, 219, 0.8);
+}
+
+.naija-footer__policies a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.naija-footer__policies a:hover {
+  color: #dbb489;
+}
+
+.naija-footer__tagline {
+  margin: 0;
+  font-family: var(--naija-font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1;
+  color: #dbb489;
+}
+
+@media (min-width: 640px) {
+  .naija-footer__tagline {
+    font-size: 20px;
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "sections": {
+    "main": {
+      "type": "naija-policy-page",
+      "blocks": {
+        "sec_1": {
+          "type": "policy_section",
+          "settings": {
+            "heading": "1. Storefront Overview",
+            "body": "<p>This storefront is operated by Prakruti Products Pvt. Ltd., Navagadde, Agsoor Village, Ankola-581314, Karnataka, India (Mfg License: AUS-725) under the brand Naija ORGANICS. By accessing or purchasing from our storefront, you agree to the guidelines outlined on this page.</p>"
+          }
+        },
+        "sec_2": {
+          "type": "policy_section",
+          "settings": {
+            "heading": "2. Natural Batch Variations",
+            "body": "<p>Because our cleansers, lotions, and cold-processed soaps are crafted in small batches without synthetic dyes or artificial fragrance stabilizers, gentle seasonal shifts in natural color, thickness, or essential oil aroma may occur and indicate authentic plant origin.</p>"
+          }
+        },
+        "sec_3": {
+          "type": "policy_section",
+          "settings": {
+            "heading": "3. External Use & Patch Testing",
+            "body": "<p>All Naija ORGANICS formulations are intended strictly for external personal care use. Although formulated with mild COSMOS-Organic actives and zero harsh sulphates or parabens, perform a small inner-arm patch test before first use if you have known botanical sensitivities.</p>"
+          }
+        },
+        "sec_4": {
+          "type": "policy_section",
+          "settings": {
+            "heading": "4. Pricing, Taxes & Promotional Codes",
+            "body": "<p>All listed prices in Indian Rupees (₹) are inclusive of applicable GST. Multi-pack bundle savings and promotional codes (such as NAIJA10, RITUAL150, PUREGIFT) apply according to minimum cart thresholds and cannot be exchanged for cash.</p>"
+          }
+        },
+        "sec_5": {
+          "type": "policy_section",
+          "settings": {
+            "heading": "5. Intellectual Property & Governing Law",
+            "body": "<p>All Naija ORGANICS wordmarks, packaging photography, and formulations remain the exclusive property of Prakruti Products Pvt. Ltd. Disputes, if any, are subject to applicable Indian law under Karnataka jurisdiction.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "sec_1",
+        "sec_2",
+        "sec_3",
+        "sec_4",
+        "sec_5"
+      ],
+      "settings": {
+        "show_breadcrumb": false,
+        "eyebrow": "Policies & Legal",
+        "heading": "Terms & Conditions",
+        "subtitle": "Storefront usage, botanical batch variations, GST pricing, and safe external-use guidelines.",
+        "layout_mode": "with_toc_sidebar",
+        "toc_heading": "On This Page",
+        "toc_footer_text": "Effective 2026 • www.naijaorganics.in",
+        "heading_font": "global",
+        "body_font": "global",
+        "padding_top": 44,
+        "padding_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

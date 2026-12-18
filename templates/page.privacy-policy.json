@@ -1,0 +1,67 @@
+{
+  "sections": {
+    "main": {
+      "type": "naija-policy-page",
+      "blocks": {
+        "sec_1": {
+          "type": "policy_section",
+          "settings": {
+            "heading": "1. Information We Collect",
+            "body": "<p>When you place an order, join the Small-Batch List, or message Customer Care, Prakruti Products Pvt. Ltd. collects only the details required to fulfill your ritual: your name, shipping address, phone number, email address, and encrypted payment confirmation.</p>"
+          }
+        },
+        "sec_2": {
+          "type": "policy_section",
+          "settings": {
+            "heading": "2. How We Use Your Details",
+            "body": "<p>Your information is used strictly to process orders, send AWB shipment tracking notifications, assist with returns or ritual questions, and share batch updates if you opted into our mailing list. We never sell, rent, or trade customer records to third-party data brokers.</p>"
+          }
+        },
+        "sec_3": {
+          "type": "policy_section",
+          "settings": {
+            "heading": "3. Payment Security & Sharing",
+            "body": "<p>Online payments are processed through PCI-DSS compliant payment gateways. We share necessary delivery details (recipient name, address, contact number) exclusively with verified logistics partners and order-fulfillment infrastructure so your parcel arrives safely.</p>"
+          }
+        },
+        "sec_4": {
+          "type": "policy_section",
+          "settings": {
+            "heading": "4. Cookies & Preferences",
+            "body": "<p>Essential cookies preserve items in your cart drawer and remember applied offer codes across sessions. You may manage or clear browser storage preferences at any time via browser settings.</p>"
+          }
+        },
+        "sec_5": {
+          "type": "policy_section",
+          "settings": {
+            "heading": "5. Your Rights & Contact",
+            "body": "<p>You may request access, correction, or deletion of your customer account data at any time by writing to info@naijaorganics.in or calling 1800-425-5191 (Monday to Saturday, 9:30 AM – 6:30 PM IST).</p>"
+          }
+        }
+      },
+      "block_order": [
+        "sec_1",
+        "sec_2",
+        "sec_3",
+        "sec_4",
+        "sec_5"
+      ],
+      "settings": {
+        "show_breadcrumb": false,
+        "eyebrow": "Policies & Legal",
+        "heading": "Privacy Policy",
+        "subtitle": "How Prakruti Products Pvt. Ltd. collects, safeguards, and respects your personal information.",
+        "layout_mode": "with_toc_sidebar",
+        "toc_heading": "On This Page",
+        "toc_footer_text": "Effective 2026 • www.naijaorganics.in",
+        "heading_font": "global",
+        "body_font": "global",
+        "padding_top": 44,
+        "padding_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

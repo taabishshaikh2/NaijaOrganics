@@ -1,0 +1,443 @@
+{{ 'naija-pages.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .naija-policy-{{ section.id }} .naija-page-body {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .naija-policy-{{ section.id }} .naija-page-body {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign highlight_blocks = section.blocks | where: 'type', 'highlight_card'
+  assign section_blocks = section.blocks | where: 'type', 'policy_section'
+  assign sidebar_blocks = section.blocks | where: 'type', 'resolution_sidebar'
+-%}
+
+<section
+  class="naija-page-section naija-policy-{{ section.id }}"
+  style="{% render 'naija-pdp-fonts', section: section %}"
+>
+  <header class="naija-page-hero">
+    <div class="naija-page-container">
+      {%- if section.settings.show_breadcrumb -%}
+        <div class="naija-page-hero__nav">
+          <a href="{{ routes.root_url }}" class="naija-page-hero__back">
+            <span>&larr;</span>
+            <span>Back to Storefront</span>
+          </a>
+          <nav aria-label="Breadcrumb" class="naija-page-hero__breadcrumb">
+            <a href="{{ routes.root_url }}">Home</a>
+            <span class="naija-page-hero__breadcrumb-sep">/</span>
+            <span class="naija-page-hero__breadcrumb-current">
+              {{ section.settings.heading | default: page.title | escape }}
+            </span>
+          </nav>
+        </div>
+      {%- endif -%}
+
+      <div class="naija-page-hero__copy">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="naija-page-hero__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h1 class="naija-page-hero__title">
+          {{ section.settings.heading | default: page.title | escape }}
+        </h1>
+        {%- if section.settings.subtitle != blank -%}
+          <p class="naija-page-hero__subtitle">{{ section.settings.subtitle | escape }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  </header>
+
+  <div class="naija-page-container naija-page-body">
+    <div class="naija-policy-stack">
+      {%- if highlight_blocks.size > 0 -%}
+        <div class="naija-policy-cards">
+          {%- for block in highlight_blocks -%}
+            <article class="naija-policy-card" {{ block.shopify_attributes }}>
+              <span class="naija-icon-badge">
+                {% render 'naija-icon', name: block.settings.icon %}
+              </span>
+              {%- if block.settings.title != blank -%}
+                <h2 class="naija-policy-card__title">{{ block.settings.title | escape }}</h2>
+              {%- endif -%}
+              {%- if block.settings.detail != blank -%}
+                <p class="naija-policy-card__detail">{{ block.settings.detail | escape }}</p>
+              {%- endif -%}
+            </article>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- case section.settings.layout_mode -%}
+        {%- when 'with_steps_sidebar' -%}
+          <div class="naija-policy-split naija-policy-split--steps">
+            {%- if section_blocks.size > 0 -%}
+              <div class="naija-policy-doc">
+                {%- for block in section_blocks -%}
+                  <div id="policy-{{ block.id }}" class="naija-policy-doc__item" {{ block.shopify_attributes }}>
+                    {%- if block.settings.heading != blank -%}
+                      <h3 class="naija-policy-doc__heading">{{ block.settings.heading | escape }}</h3>
+                    {%- endif -%}
+                    {%- if block.settings.body != blank -%}
+                      <div class="naija-policy-doc__body">{{ block.settings.body }}</div>
+                    {%- endif -%}
+                  </div>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+
+            {%- if sidebar_blocks.size > 0 -%}
+              <aside>
+                {%- for block in sidebar_blocks -%}
+                  <div class="naija-policy-steps-card" {{ block.shopify_attributes }}>
+                    {%- if block.settings.heading != blank -%}
+                      <p class="naija-policy-steps__eyebrow">{{ block.settings.heading | escape }}</p>
+                    {%- endif -%}
+
+                    <ol class="naija-policy-steps__list">
+                      {%- assign step_keys = 'step_1,step_2,step_3,step_4' | split: ',' -%}
+                      {%- assign step_num = 0 -%}
+                      {%- for key in step_keys -%}
+                        {%- assign step_val = block.settings[key] -%}
+                        {%- if step_val != blank -%}
+                          {%- assign step_num = step_num | plus: 1 -%}
+                          <li class="naija-policy-steps__item">
+                            <span class="naija-policy-steps__num">0{{ step_num }}</span>
+                            <span>{{ step_val | escape }}</span>
+                          </li>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </ol>
+
+                    {%- if block.settings.primary_label != blank or block.settings.secondary_label != blank -%}
+                      <div class="naija-policy-steps__actions">
+                        {%- if block.settings.primary_label != blank -%}
+                          <a
+                            href="{{ block.settings.primary_link | default: '/pages/contact' }}"
+                            class="naija-policy-btn naija-policy-btn--primary"
+                          >
+                            {{ block.settings.primary_label | escape }}
+                          </a>
+                        {%- endif -%}
+                        {%- if block.settings.secondary_label != blank -%}
+                          <a
+                            href="{{ block.settings.secondary_link | default: '#' }}"
+                            class="naija-policy-btn naija-policy-btn--secondary"
+                          >
+                            {{ block.settings.secondary_label | escape }}
+                          </a>
+                        {%- endif -%}
+                      </div>
+                    {%- endif -%}
+                  </div>
+                {%- endfor -%}
+              </aside>
+            {%- endif -%}
+          </div>
+
+        {%- when 'with_toc_sidebar' -%}
+          <div class="naija-policy-split naija-policy-split--toc">
+            <aside class="naija-policy-toc">
+              {%- if section.settings.toc_heading != blank -%}
+                <p class="naija-policy-toc__eyebrow">{{ section.settings.toc_heading | escape }}</p>
+              {%- endif -%}
+
+              {%- if section_blocks.size > 0 -%}
+                <ul class="naija-policy-toc__list">
+                  {%- for block in section_blocks -%}
+                    {%- if block.settings.heading != blank -%}
+                      <li>
+                        <a href="#policy-{{ block.id }}" class="naija-policy-toc__link">
+                          {{ block.settings.heading | escape }}
+                        </a>
+                      </li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+
+              {%- if section.settings.toc_footer_text != blank -%}
+                <div class="naija-policy-toc__footer">
+                  {{ section.settings.toc_footer_text | escape }}
+                </div>
+              {%- endif -%}
+            </aside>
+
+            {%- if section_blocks.size > 0 -%}
+              <div class="naija-policy-doc">
+                {%- for block in section_blocks -%}
+                  <div id="policy-{{ block.id }}" class="naija-policy-doc__item" {{ block.shopify_attributes }}>
+                    {%- if block.settings.heading != blank -%}
+                      <h2 class="naija-policy-doc__heading">{{ block.settings.heading | escape }}</h2>
+                    {%- endif -%}
+                    {%- if block.settings.body != blank -%}
+                      <div class="naija-policy-doc__body">{{ block.settings.body }}</div>
+                    {%- endif -%}
+                  </div>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          </div>
+
+        {%- else -%}
+          {%- if section_blocks.size > 0 -%}
+            <div class="naija-policy-doc">
+              {%- for block in section_blocks -%}
+                <div id="policy-{{ block.id }}" class="naija-policy-doc__item" {{ block.shopify_attributes }}>
+                  {%- if block.settings.heading != blank -%}
+                    <h3 class="naija-policy-doc__heading">{{ block.settings.heading | escape }}</h3>
+                  {%- endif -%}
+                  {%- if block.settings.body != blank -%}
+                    <div class="naija-policy-doc__body">{{ block.settings.body }}</div>
+                  {%- endif -%}
+                </div>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+      {%- endcase -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Naija Policy Page",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Page header"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumb",
+      "default": false,
+      "label": "Show back button & breadcrumb"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "default": "Policies & Legal",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Policy Title",
+      "label": "Heading (uses page title if blank)"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "default": "Clear and transparent storefront policies.",
+      "label": "Subtitle"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "layout_mode",
+      "label": "Page layout",
+      "options": [
+        { "value": "stacked", "label": "Full-width document (Shipping style)" },
+        { "value": "with_steps_sidebar", "label": "Document + steps sidebar (Return style)" },
+        { "value": "with_toc_sidebar", "label": "Sticky table of contents + document (Privacy / Terms style)" }
+      ],
+      "default": "stacked"
+    },
+    {
+      "type": "text",
+      "id": "toc_heading",
+      "default": "On This Page",
+      "label": "Table of contents heading (TOC layout)"
+    },
+    {
+      "type": "text",
+      "id": "toc_footer_text",
+      "default": "Effective 2026 • www.naijaorganics.in",
+      "label": "Table of contents footer note"
+    },
+    {
+      "type": "header",
+      "content": "Typography (Brand Guide)"
+    },
+    {
+      "type": "select",
+      "id": "heading_font",
+      "label": "Heading font",
+      "options": [
+        { "value": "global", "label": "Use Theme Settings" },
+        { "value": "cormorant_garamond", "label": "Cormorant Garamond (Serif)" },
+        { "value": "poppins", "label": "Poppins (Sans)" },
+        { "value": "theme_default", "label": "Theme Header Font" }
+      ],
+      "default": "global"
+    },
+    {
+      "type": "select",
+      "id": "body_font",
+      "label": "Body font",
+      "options": [
+        { "value": "global", "label": "Use Theme Settings" },
+        { "value": "poppins", "label": "Poppins (Sans)" },
+        { "value": "cormorant_garamond", "label": "Cormorant Garamond (Serif)" },
+        { "value": "theme_default", "label": "Theme Body Font" }
+      ],
+      "default": "global"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 48
+    }
+  ],
+  "blocks": [
+    {
+      "type": "highlight_card",
+      "name": "Top summary card",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "truck", "label": "Delivery truck" },
+            { "value": "clock", "label": "Clock" },
+            { "value": "map_pin", "label": "Location pin" },
+            { "value": "package", "label": "Package box" },
+            { "value": "refresh", "label": "Refresh / return" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "sprout", "label": "Sprout" }
+          ],
+          "default": "truck"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "default": "Free Shipping ₹499+",
+          "label": "Card title"
+        },
+        {
+          "type": "textarea",
+          "id": "detail",
+          "default": "Complimentary standard shipping across India; flat ₹49 below ₹499.",
+          "label": "Card description"
+        }
+      ]
+    },
+    {
+      "type": "policy_section",
+      "name": "Policy clause / section",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "1. Section Heading",
+          "label": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "default": "<p>Add your policy details here.</p>",
+          "label": "Body text"
+        }
+      ]
+    },
+    {
+      "type": "resolution_sidebar",
+      "name": "Resolution steps sidebar",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "How Resolutions Work",
+          "label": "Sidebar eyebrow"
+        },
+        {
+          "type": "textarea",
+          "id": "step_1",
+          "default": "Email your Order ID & photo within 48 hours for transit issues, or request return within 7 days.",
+          "label": "Step 01"
+        },
+        {
+          "type": "textarea",
+          "id": "step_2",
+          "default": "Our Ankola care desk verifies the claim within 1 business day.",
+          "label": "Step 02"
+        },
+        {
+          "type": "textarea",
+          "id": "step_3",
+          "default": "Pickup/replacement ships immediately or refund settles in 5–7 business days.",
+          "label": "Step 03"
+        },
+        {
+          "type": "textarea",
+          "id": "step_4",
+          "label": "Step 04 (optional)"
+        },
+        {
+          "type": "text",
+          "id": "primary_label",
+          "default": "Initiate a Request",
+          "label": "Primary button label"
+        },
+        {
+          "type": "url",
+          "id": "primary_link",
+          "label": "Primary button link"
+        },
+        {
+          "type": "text",
+          "id": "secondary_label",
+          "default": "Track My Order",
+          "label": "Secondary button label"
+        },
+        {
+          "type": "url",
+          "id": "secondary_link",
+          "label": "Secondary button link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Naija Policy Page"
+    }
+  ]
+}
+{% endschema %}

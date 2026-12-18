@@ -1,1 +1,74 @@
-{"name":"t:sections.footer.name","type":"footer","sections":{"footer":{"type":"footer","settings":{"color_scheme":"scheme-2","newsletter_enable":true,"newsletter_heading":"Subscribe to our emails","enable_follow_on_shop":true,"show_social":true,"enable_country_selector":true,"enable_language_selector":true,"payment_enable":false,"show_policy":true,"margin_top":0,"padding_top":44,"padding_bottom":48}}},"order":["footer"]}
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "important_links": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Important Links",
+            "menu": "footer"
+          }
+        },
+        "information": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Information",
+            "menu": ""
+          }
+        },
+        "support": {
+          "type": "support",
+          "settings": {
+            "heading": "Support",
+            "contact_label": "Contact Us",
+            "contact_url": "",
+            "phone": "1800-425-5191",
+            "email": "info@naijaorganics.in",
+            "address": "Ankola, Karnataka"
+          }
+        }
+      },
+      "block_order": [
+        "important_links",
+        "information",
+        "support"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "show_arch": true,
+        "show_botanical_art": true,
+        "watermark_text": "Naija ORGANICS",
+        "newsletter_enable": true,
+        "newsletter_eyebrow": "Join the Small-Batch List",
+        "newsletter_heading": "Notes from the Apothecary",
+        "newsletter_subtitle": "Early access to fresh batches, zero spam.",
+        "newsletter_placeholder": "Enter your email address",
+        "newsletter_button_label": "Subscribe to the Small-Batch List",
+        "newsletter_success_text": "Subscribed to the Small-Batch List",
+        "enable_follow_on_shop": false,
+        "show_social": true,
+        "show_brand_wordmark": true,
+        "brand_wordmark_title": "Naija",
+        "brand_wordmark_subtitle": "ORGANICS",
+        "copyright_text": "© 2026 Naija Organics. All rights reserved.",
+        "show_powered_by": false,
+        "tagline": "Where Nature meets Nurture",
+        "enable_country_selector": false,
+        "enable_language_selector": false,
+        "payment_enable": false,
+        "show_policy": false,
+        "heading_font": "global",
+        "body_font": "global",
+        "margin_top": 0,
+        "padding_top": 28,
+        "padding_bottom": 24
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

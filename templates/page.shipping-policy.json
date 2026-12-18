@@ -1,0 +1,86 @@
+{
+  "sections": {
+    "main": {
+      "type": "naija-policy-page",
+      "blocks": {
+        "card_1": {
+          "type": "highlight_card",
+          "settings": {
+            "icon": "truck",
+            "title": "Free Shipping ₹499+",
+            "detail": "Complimentary standard shipping across India; flat ₹49 below ₹499."
+          }
+        },
+        "card_2": {
+          "type": "highlight_card",
+          "settings": {
+            "icon": "clock",
+            "title": "24–48 Hr Dispatch",
+            "detail": "Packed & dispatched fresh from Ankola within 1–2 business days."
+          }
+        },
+        "card_3": {
+          "type": "highlight_card",
+          "settings": {
+            "icon": "map_pin",
+            "title": "3–7 Days Delivery",
+            "detail": "3–5 days in metros & Karnataka; 5–7 business days pan-India."
+          }
+        },
+        "sec_1": {
+          "type": "policy_section",
+          "settings": {
+            "heading": "1. Dispatch Schedule from Ankola, Karnataka",
+            "body": "<p>All orders placed Monday through Saturday before 1:00 PM IST are hand-packed with cushioning protection and dispatched within 24–48 business hours from our Ankola formulation studio.</p>"
+          }
+        },
+        "sec_2": {
+          "type": "policy_section",
+          "settings": {
+            "heading": "2. Free Shipping Threshold & Charges",
+            "body": "<p>Standard pan-India shipping is complimentary on all orders of ₹499 or above. Orders below ₹499 incur a flat ₹49 standard delivery charge shown transparently at checkout.</p>"
+          }
+        },
+        "sec_3": {
+          "type": "policy_section",
+          "settings": {
+            "heading": "3. Delivery Timelines & Serviceability",
+            "body": "<p>Deliveries across Bengaluru, coastal Karnataka, and major Indian metros arrive within 3–5 business days. Rest-of-India pin codes arrive in 5–7 business days via trusted surface and air courier partners.</p>"
+          }
+        },
+        "sec_4": {
+          "type": "policy_section",
+          "settings": {
+            "heading": "4. Tracking & Failed Delivery Attempts",
+            "body": "<p>An automated tracking link (AWB) is sent via email and SMS once dispatched. In case of an unreachable pin code or missed doorstep delivery, couriers attempt 2–3 re-deliveries before returning the parcel to our warehouse.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "sec_1",
+        "sec_2",
+        "sec_3",
+        "sec_4"
+      ],
+      "settings": {
+        "show_breadcrumb": false,
+        "eyebrow": "Policies & Legal",
+        "heading": "Shipping & Delivery Policy",
+        "subtitle": "Fresh-batch dispatch from Ankola, Karnataka with complimentary pan-India delivery on ₹499+ orders.",
+        "layout_mode": "stacked",
+        "toc_heading": "On This Page",
+        "toc_footer_text": "Effective 2026 • www.naijaorganics.in",
+        "heading_font": "global",
+        "body_font": "global",
+        "padding_top": 44,
+        "padding_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

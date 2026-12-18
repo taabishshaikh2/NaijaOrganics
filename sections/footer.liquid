@@ -1,371 +1,456 @@
 {% comment %}theme-check-disable UndefinedObject{% endcomment %}
-{{ 'section-footer.css' | asset_url | stylesheet_tag }}
-{{ 'component-newsletter.css' | asset_url | stylesheet_tag }}
-{{ 'component-list-menu.css' | asset_url | stylesheet_tag }}
-{{ 'component-list-payment.css' | asset_url | stylesheet_tag }}
-{{ 'component-list-social.css' | asset_url | stylesheet_tag }}
+{{ 'naija-footer.css' | asset_url | stylesheet_tag }}
+{%- if section.settings.payment_enable -%}
+  {{ 'component-list-payment.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
 
 {%- style -%}
-  .footer {
+  .naija-footer-{{ section.id }} {
     margin-top: {{ section.settings.margin_top | times: 0.75 | round: 0 }}px;
   }
 
-  .section-{{ section.id }}-padding {
+  .naija-footer-{{ section.id }} .naija-footer__inner {
     padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
     padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
   }
 
   @media screen and (min-width: 750px) {
-    .footer {
+    .naija-footer-{{ section.id }} {
       margin-top: {{ section.settings.margin_top }}px;
     }
 
-    .section-{{ section.id }}-padding {
+    .naija-footer-{{ section.id }} .naija-footer__inner {
       padding-top: {{ section.settings.padding_top }}px;
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
 {%- endstyle -%}
 
-<footer class="footer color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
-  {%- liquid
+{%- liquid
+  assign has_social_icons = false
+  if settings.social_instagram_link != blank or settings.social_facebook_link != blank or settings.social_youtube_link != blank or settings.social_whatsapp_link != blank or settings.social_tiktok_link != blank or settings.social_twitter_link != blank or settings.social_pinterest_link != blank or settings.social_snapchat_link != blank or settings.social_tumblr_link != blank or settings.social_vimeo_link != blank
     assign has_social_icons = true
-    if settings.social_facebook_link == blank and settings.social_instagram_link == blank and settings.social_youtube_link == blank and settings.social_tiktok_link == blank and settings.social_twitter_link == blank and settings.social_pinterest_link == blank and settings.social_snapchat_link == blank and settings.social_tumblr_link == blank and settings.social_vimeo_link == blank
-      assign has_social_icons = false
-    endif
+  endif
 
-    if settings.brand_image == blank and settings.brand_headline == blank and settings.brand_description == blank
-      assign brand_empty = true
-    endif
+  assign show_utility_row = false
+  if section.settings.enable_country_selector and localization.available_countries.size > 1
+    assign show_utility_row = true
+  elsif section.settings.enable_language_selector and localization.available_languages.size > 1
+    assign show_utility_row = true
+  elsif section.settings.payment_enable
+    assign show_utility_row = true
+  endif
+-%}
 
-    if section.blocks.size == 1 and section.blocks[0].type == 'brand_information' and brand_empty and has_social_icons == false and section.settings.newsletter_enable == false and section.settings.enable_follow_on_shop == false
-      assign only_empty_brand = true
-    endif
-  -%}
-  {%- if section.blocks.size > 0
-    or section.settings.newsletter_enable
-    or section.settings.show_social and has_social_icons == true
-    or section.settings.enable_follow_on_shop
-  -%}
-    {%- unless only_empty_brand -%}
-      <div class="footer__content-top page-width">
+<footer
+  id="footer"
+  class="naija-footer naija-footer-{{ section.id }}{% if section.settings.color_scheme != blank and section.settings.color_scheme != 'scheme-2' %} color-{{ section.settings.color_scheme }}{% endif %}"
+  style="{% render 'naija-pdp-fonts', section: section %}{% if section.settings.color_scheme != blank and section.settings.color_scheme != 'scheme-2' %} --naija-footer-bg: rgb(var(--color-background));{% endif %}"
+  aria-label="Site footer"
+>
+  {%- if section.settings.show_arch -%}
+    <div class="naija-footer__arch-wrap">
+      <div class="naija-footer__arch-clip" aria-hidden="true">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none" class="naija-footer__arch-svg">
+          <path d="M0,80 C380,4 1060,4 1440,80 L1440,80 L0,80 Z" fill="#4a6d52" />
+        </svg>
+      </div>
+      <div class="naija-footer__sprout-badge" aria-hidden="true">
+        {% render 'naija-icon', name: 'sprout', class: 'naija-footer__sprout-icon' %}
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="naija-footer__surface">
+    {%- if section.settings.show_botanical_art -%}
+      <svg
+        viewBox="0 0 260 420"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        class="naija-footer__art naija-footer__art--left"
+      >
+        <circle cx="34" cy="180" r="145" stroke="#dbb489" stroke-width="0.7" stroke-opacity="0.32" stroke-dasharray="3 5" />
+        <circle cx="34" cy="180" r="105" stroke="#e4ebdb" stroke-width="0.6" stroke-opacity="0.24" />
+        <path d="M-10 390 C38 320, 72 245, 76 168 C80 96, 114 48, 178 14" stroke="#dbb489" stroke-width="1.25" stroke-opacity="0.65" stroke-linecap="round" />
+        <path d="M68 232 C108 214, 152 224, 172 252 C136 270, 96 262, 68 232 Z" stroke="#e4ebdb" stroke-width="1.15" stroke-opacity="0.65" />
+        <path d="M68 232 C110 236, 140 242, 166 250" stroke="#e4ebdb" stroke-width="0.75" stroke-opacity="0.45" />
+        <path d="M78 158 C34 134, 12 96, 18 58 C56 76, 80 112, 78 158 Z" stroke="#dbb489" stroke-width="1.15" stroke-opacity="0.6" />
+        <path d="M78 158 C54 122, 34 90, 22 64" stroke="#dbb489" stroke-width="0.75" stroke-opacity="0.42" />
+        <path d="M92 104 C132 82, 174 88, 200 114 C168 138, 124 134, 92 104 Z" stroke="#dbb489" stroke-width="1.1" stroke-opacity="0.58" />
+        <path d="M92 104 C130 104, 164 108, 192 113" stroke="#dbb489" stroke-width="0.75" stroke-opacity="0.38" />
+        <path d="M42 296 C12 280, -4 252, 2 222 C32 238, 50 264, 42 296 Z" stroke="#e4ebdb" stroke-width="1" stroke-opacity="0.45" />
+        <circle cx="148" cy="176" r="3" stroke="#dbb489" stroke-width="1" stroke-opacity="0.65" />
+        <circle cx="116" cy="52" r="2.2" fill="#dbb489" fill-opacity="0.55" />
+        <circle cx="204" cy="154" r="1.8" fill="#e4ebdb" fill-opacity="0.45" />
+      </svg>
+
+      <svg
+        viewBox="0 0 260 420"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        class="naija-footer__art naija-footer__art--right"
+      >
+        <circle cx="226" cy="205" r="150" stroke="#e4ebdb" stroke-width="0.7" stroke-opacity="0.28" stroke-dasharray="3 5" />
+        <circle cx="226" cy="205" r="102" stroke="#dbb489" stroke-width="0.65" stroke-opacity="0.28" />
+        <path d="M270 398 C218 332, 186 258, 184 182 C182 110, 148 58, 86 18" stroke="#dbb489" stroke-width="1.25" stroke-opacity="0.62" stroke-linecap="round" />
+        <g transform="translate(154 114)" stroke="#dbb489" stroke-opacity="0.65" stroke-width="1.05">
+          <circle cx="0" cy="0" r="7" />
+          <ellipse cx="0" cy="-19" rx="6" ry="12" />
+          <ellipse cx="18" cy="-6" rx="12" ry="6" transform="rotate(-18 18 -6)" />
+          <ellipse cx="11" cy="16" rx="6" ry="12" transform="rotate(-36 11 16)" />
+          <ellipse cx="-11" cy="16" rx="6" ry="12" transform="rotate(36 -11 16)" />
+          <ellipse cx="-18" cy="-6" rx="12" ry="6" transform="rotate(18 -18 -6)" />
+        </g>
+        <path d="M185 212 C142 198, 108 210, 88 236 C126 250, 162 240, 185 212 Z" stroke="#e4ebdb" stroke-width="1.15" stroke-opacity="0.62" />
+        <path d="M185 212 C146 218, 118 224, 94 234" stroke="#e4ebdb" stroke-width="0.75" stroke-opacity="0.42" />
+        <path d="M196 278 C228 258, 250 226, 248 190 C216 208, 194 240, 196 278 Z" stroke="#dbb489" stroke-width="1.1" stroke-opacity="0.52" />
+        <path d="M138 66 C168 42, 206 38, 238 52 C214 78, 174 82, 138 66 Z" stroke="#e4ebdb" stroke-width="1" stroke-opacity="0.48" />
+        <path d="M108 292 C108 292 100 304 100 310 C100 314.4 103.6 318 108 318 C112.4 318 116 314.4 116 310 C116 304 108 292 108 292 Z" stroke="#dbb489" stroke-width="1.05" stroke-opacity="0.6" />
+        <circle cx="88" cy="156" r="2.2" fill="#e4ebdb" fill-opacity="0.5" />
+      </svg>
+    {%- endif -%}
+
+    {%- if section.settings.watermark_text != blank -%}
+      <div class="naija-footer__watermark" aria-hidden="true">
+        <span class="naija-footer__watermark-text">{{ section.settings.watermark_text | escape }}</span>
+      </div>
+    {%- endif -%}
+
+    <div class="naija-footer__inner">
+      <div class="naija-footer__top-grid{% unless section.settings.newsletter_enable %} naija-footer__top-grid--no-newsletter{% endunless %}">
+        {%- if section.settings.newsletter_enable -%}
+          <div class="naija-footer__newsletter">
+            {%- if section.settings.newsletter_eyebrow != blank -%}
+              <p class="naija-footer__eyebrow">{{ section.settings.newsletter_eyebrow | escape }}</p>
+            {%- endif -%}
+
+            {%- if section.settings.newsletter_heading != blank -%}
+              <h2 class="naija-footer__nl-heading inline-richtext">{{ section.settings.newsletter_heading }}</h2>
+            {%- endif -%}
+
+            {%- if section.settings.newsletter_subtitle != blank -%}
+              <p class="naija-footer__nl-sub">{{ section.settings.newsletter_subtitle | escape }}</p>
+            {%- endif -%}
+
+            {%- form 'customer', id: 'ContactFooter', class: 'naija-footer__nl-form' -%}
+              <input type="hidden" name="contact[tags]" value="newsletter">
+              {%- if form.posted_successfully? -%}
+                <div role="status" class="naija-footer__nl-status" id="ContactFooter-success" tabindex="-1" autofocus>
+                  <span class="naija-footer__nl-status-badge">
+                    {% render 'naija-icon', name: 'check' %}
+                  </span>
+                  <span>{{ section.settings.newsletter_success_text | default: 'Subscribed' | escape }}</span>
+                </div>
+              {%- else -%}
+                <div class="naija-footer__nl-pill">
+                  <label class="visually-hidden" for="NewsletterForm--{{ section.id }}">
+                    {{ section.settings.newsletter_placeholder | default: 'Enter your email address' | escape }}
+                  </label>
+                  <input
+                    id="NewsletterForm--{{ section.id }}"
+                    type="email"
+                    name="contact[email]"
+                    class="naija-footer__nl-input"
+                    value="{{ form.email }}"
+                    aria-required="true"
+                    autocorrect="off"
+                    autocapitalize="off"
+                    autocomplete="email"
+                    {% if form.errors %}
+                      autofocus
+                      aria-invalid="true"
+                      aria-describedby="ContactFooter-error"
+                    {% endif %}
+                    placeholder="{{ section.settings.newsletter_placeholder | default: 'Enter your email address' | escape }}"
+                    required
+                  >
+                  <button
+                    type="submit"
+                    class="naija-footer__nl-btn"
+                    name="commit"
+                    id="Subscribe"
+                    aria-label="{{ section.settings.newsletter_button_label | default: 'Subscribe' | escape }}"
+                  >
+                    {% render 'naija-icon', name: 'arrow_right' %}
+                  </button>
+                </div>
+                {%- if form.errors -%}
+                  <div class="naija-footer__nl-status naija-footer__nl-status--error" id="ContactFooter-error" role="alert">
+                    <span>
+                      {{ form.errors.translated_fields.email | capitalize }}
+                      {{ form.errors.messages.email }}
+                    </span>
+                  </div>
+                {%- endif -%}
+              {%- endif -%}
+            {%- endform -%}
+
+            {%- if shop.features.follow_on_shop? and section.settings.enable_follow_on_shop -%}
+              <div class="naija-footer__follow-shop">
+                {% # theme-check-disable %}
+                {{ shop | login_button: action: 'follow' }}
+                {% # theme-check-enable %}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
         {%- if section.blocks.size > 0 -%}
-          {%- liquid
-            if section.blocks.size == 9
-              assign footer_grid_class = 'grid--3-col-tablet'
-            elsif section.blocks.size > 6
-              assign footer_grid_class = 'grid--4-col-desktop'
-            elsif section.blocks.size > 4
-              assign footer_grid_class = 'grid--3-col-tablet'
-            endif
-          -%}
-          <div
-            class="footer__blocks-wrapper grid grid--1-col grid--2-col grid--4-col-tablet {{ footer_grid_class }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-            {% if settings.animations_reveal_on_scroll %}
-              data-cascade
-            {% endif %}
-          >
+          <div class="naija-footer__columns">
             {%- for block in section.blocks -%}
+              {%- assign col_index_mod = forloop.index | modulo: 3 -%}
               <div
-                class="footer-block grid__item{% if block.type == 'link_list' %} footer-block--menu{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                class="naija-footer__col{% if col_index_mod == 0 %} naija-footer__col--span-mobile{% endif %}"
                 {{ block.shopify_attributes }}
-                {% if settings.animations_reveal_on_scroll %}
-                  data-cascade
-                  style="--animation-order: {{ forloop.index }};"
-                {% endif %}
               >
                 {%- if block.settings.heading != blank -%}
-                  <h2 class="footer-block__heading inline-richtext">{{- block.settings.heading -}}</h2>
+                  <h3 class="naija-footer__eyebrow">{{ block.settings.heading | escape }}</h3>
                 {%- endif -%}
 
                 {%- case block.type -%}
                   {%- when '@app' -%}
                     {% render block %}
-                  {%- when 'text' -%}
-                    <div class="footer-block__details-content rte">
-                      {{ block.settings.subtext }}
-                    </div>
+
                   {%- when 'link_list' -%}
                     {%- if block.settings.menu != blank -%}
-                      <ul class="footer-block__details-content list-unstyled">
+                      <ul class="naija-footer__menu">
                         {%- for link in block.settings.menu.links -%}
                           <li>
                             <a
                               href="{{ link.url }}"
-                              class="link link--text list-menu__item list-menu__item--link{% if link.active %} list-menu__item--active{% endif %}"
+                              class="naija-footer__menu-link{% if link.active %} naija-footer__menu-link--active{% endif %}"
                             >
-                              {{ link.title }}
+                              {{ link.title | escape }}
                             </a>
                           </li>
                         {%- endfor -%}
                       </ul>
                     {%- endif -%}
-                  {%- when 'brand_information' -%}
-                    <div class="footer-block__brand-info">
-                      {%- if settings.brand_image != blank -%}
-                        {%- assign brand_image_height = settings.brand_image_width
-                          | divided_by: settings.brand_image.aspect_ratio
-                        -%}
-                        <div
-                          class="footer-block__image-wrapper"
-                          style="max-width: min(100%, {{ settings.brand_image_width }}px);"
-                        >
-                          {{
-                            settings.brand_image
-                            | image_url: width: 1100
-                            | image_tag:
-                              loading: 'lazy',
-                              widths: '50, 100, 150, 200, 300, 400, 550, 800, 1100',
-                              height: brand_image_height,
-                              width: settings.brand_image_width
-                          }}
-                        </div>
-                      {%- endif -%}
-                      {%- if settings.brand_headline != blank -%}
-                        <h2 class="footer-block__heading rte">{{ settings.brand_headline }}</h2>
-                      {%- endif -%}
-                      {%- if settings.brand_description != blank -%}
-                        <div class="rte">{{ settings.brand_description }}</div>
-                      {%- endif -%}
-                      {%- if block.settings.show_social and has_social_icons -%}
-                        {%- render 'social-icons', class: 'footer__list-social' -%}
-                      {%- endif -%}
-                    </div>
-                  {%- when 'image' -%}
-                    <div class="footer-block__details-content footer-block-image {{ block.settings.alignment }}">
-                      {%- if block.settings.image != blank -%}
-                        {%- assign image_size_2x = block.settings.image_width | times: 2 | at_most: 5760 -%}
-                        <div
-                          class="footer-block__image-wrapper"
-                          style="max-width: min(100%, {{ block.settings.image_width }}px);"
-                        >
-                          <img
-                            srcset="{{ block.settings.image | image_url: width: block.settings.image_width }}, {{ block.settings.image | image_url: width: image_size_2x }} 2x"
-                            src="{{ block.settings.image | image_url: width: 760 }}"
-                            alt="{{ block.settings.image.alt | escape }}"
-                            loading="lazy"
-                            width="{{ block.settings.image.width }}"
-                            height="{{ block.settings.image.height }}"
+
+                  {%- when 'support' -%}
+                    {%- if block.settings.contact_label != blank -%}
+                      <ul class="naija-footer__menu">
+                        <li>
+                          <a
+                            href="{{ block.settings.contact_url | default: '/pages/contact' }}"
+                            class="naija-footer__menu-link"
                           >
-                        </div>
-                      {%- else -%}
-                        {{ 'image' | placeholder_svg_tag: 'placeholder-svg placeholder' }}
-                      {%- endif -%}
-                    </div>
+                            {{ block.settings.contact_label | escape }}
+                          </a>
+                        </li>
+                      </ul>
+                    {%- endif -%}
+                    {%- if block.settings.phone != blank or block.settings.email != blank or block.settings.address != blank -%}
+                      <div class="naija-footer__support-details">
+                        {%- if block.settings.phone != blank -%}
+                          <a href="tel:{{ block.settings.phone | remove: ' ' }}" class="naija-footer__support-item">
+                            {% render 'naija-icon', name: 'phone', class: 'naija-footer__support-icon' %}
+                            <span>{{ block.settings.phone | escape }}</span>
+                          </a>
+                        {%- endif -%}
+                        {%- if block.settings.email != blank -%}
+                          <a href="mailto:{{ block.settings.email | strip }}" class="naija-footer__support-item naija-footer__support-item--email">
+                            {% render 'naija-icon', name: 'mail', class: 'naija-footer__support-icon' %}
+                            <span>{{ block.settings.email | escape }}</span>
+                          </a>
+                        {%- endif -%}
+                        {%- if block.settings.address != blank -%}
+                          <p class="naija-footer__support-item">
+                            {% render 'naija-icon', name: 'map_pin', class: 'naija-footer__support-icon' %}
+                            <span>{{ block.settings.address | escape }}</span>
+                          </p>
+                        {%- endif -%}
+                      </div>
+                    {%- endif -%}
+
+                  {%- when 'text' -%}
+                    {%- if block.settings.subtext != blank -%}
+                      <div class="naija-footer__rte">{{ block.settings.subtext }}</div>
+                    {%- endif -%}
+
+                  {%- when 'brand_information' -%}
+                    {%- if settings.brand_description != blank -%}
+                      <div class="naija-footer__rte">{{ settings.brand_description }}</div>
+                    {%- endif -%}
+
+                  {%- when 'image' -%}
+                    {%- if block.settings.image != blank -%}
+                      <div style="max-width: min(100%, {{ block.settings.image_width }}px);">
+                        {{
+                          block.settings.image
+                          | image_url: width: 760
+                          | image_tag:
+                            loading: 'lazy',
+                            widths: '150, 300, 550, 760',
+                            style: 'width: 100%; height: auto; display: block;'
+                        }}
+                      </div>
+                    {%- endif -%}
                 {%- endcase -%}
               </div>
             {%- endfor -%}
           </div>
         {%- endif -%}
+      </div>
 
-        <div
-          class="footer-block--newsletter{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-          {% if settings.animations_reveal_on_scroll %}
-            data-cascade
-          {% endif %}
-        >
-          {%- if section.settings.newsletter_enable -%}
-            <div class="footer-block__newsletter">
-              {%- if section.settings.newsletter_heading != blank -%}
-                <h2 class="footer-block__heading inline-richtext">{{ section.settings.newsletter_heading }}</h2>
+      {%- if section.settings.show_brand_wordmark or section.settings.show_social and has_social_icons -%}
+        <div class="naija-footer__mid-row">
+          {%- if section.settings.show_brand_wordmark -%}
+            <a href="{{ routes.root_url }}" class="naija-footer__wordmark" aria-label="{{ shop.name | escape }}">
+              <span class="naija-footer__wordmark-main">{{ section.settings.brand_wordmark_title | default: 'Naija' | escape }}</span>
+              {%- if section.settings.brand_wordmark_subtitle != blank -%}
+                <span class="naija-footer__wordmark-sub">{{ section.settings.brand_wordmark_subtitle | escape }}</span>
               {%- endif -%}
-              {%- form 'customer', id: 'ContactFooter', class: 'footer__newsletter newsletter-form' -%}
-                <input type="hidden" name="contact[tags]" value="newsletter">
-                <div class="newsletter-form__field-wrapper">
-                  <div class="field">
-                    <input
-                      id="NewsletterForm--{{ section.id }}"
-                      type="email"
-                      name="contact[email]"
-                      class="field__input"
-                      value="{{ form.email }}"
-                      aria-required="true"
-                      autocorrect="off"
-                      autocapitalize="off"
-                      autocomplete="email"
-                      {% if form.errors %}
-                        autofocus
-                        aria-invalid="true"
-                        aria-describedby="ContactFooter-error"
-                      {% elsif form.posted_successfully? %}
-                        aria-describedby="ContactFooter-success"
-                      {% endif %}
-                      placeholder="{{ 'newsletter.label' | t }}"
-                      required
-                    >
-                    <label class="field__label" for="NewsletterForm--{{ section.id }}">
-                      {{ 'newsletter.label' | t }}
-                    </label>
-                    <button
-                      type="submit"
-                      class="newsletter-form__button field__button"
-                      name="commit"
-                      id="Subscribe"
-                      aria-label="{{ 'newsletter.button_label' | t }}"
-                    >
-                      {% render 'icon-arrow' %}
-                    </button>
-                  </div>
-                  {%- if form.errors -%}
-                    <small class="newsletter-form__message form__message" id="ContactFooter-error">
-                      {%- render 'icon-error' -%}
-                      {{- form.errors.translated_fields.email | capitalize }}
-                      {{ form.errors.messages.email -}}
-                    </small>
-                  {%- endif -%}
-                </div>
-                {%- if form.posted_successfully? -%}
-                  <h3
-                    class="newsletter-form__message newsletter-form__message--success form__message"
-                    id="ContactFooter-success"
-                    tabindex="-1"
-                    autofocus
-                  >
-                    {% render 'icon-success' -%}
-                    {{- 'newsletter.success' | t }}
-                  </h3>
-                {%- endif -%}
-              {%- endform -%}
-            </div>
-          {%- endif -%}
-
-          {%- if shop.features.follow_on_shop? and section.settings.enable_follow_on_shop -%}
-            <div class="footer__follow-on-shop">
-              {% comment %} TODO: enable theme-check once `login_button` is accepted as valid filter {% endcomment %}
-              {% # theme-check-disable %}
-              {{ shop | login_button: action: 'follow' }}
-              {% # theme-check-enable %}
-            </div>
+            </a>
           {%- endif -%}
 
           {%- if section.settings.show_social and has_social_icons -%}
-            {%- render 'social-icons', class: 'footer__list-social' -%}
-          {%- endif -%}
-        </div>
-      </div>
-    {%- endunless -%}
-  {%- endif -%}
-
-  <div
-    class="footer__content-bottom{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-    {% if settings.animations_reveal_on_scroll %}
-      data-cascade
-    {% endif %}
-  >
-    <div class="footer__content-bottom-wrapper page-width">
-      <div class="footer__column footer__localization isolate">
-        {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
-          <noscript>
-            {%- form 'localization', id: 'FooterCountryFormNoScript', class: 'localization-form' -%}
-              <div class="localization-form__select">
-                <h2 class="visually-hidden" id="FooterCountryLabelNoScript">{{ 'localization.country_label' | t }}</h2>
-                <select
-                  class="localization-selector link"
-                  name="country_code"
-                  aria-labelledby="FooterCountryLabelNoScript"
-                >
-                  {%- for country in localization.available_countries -%}
-                    <option
-                      value="{{ country.iso_code }}"
-                      {%- if country.iso_code == localization.country.iso_code %}
-                        selected
-                      {% endif %}
-                    >
-                      {{ country.name }} ({{ country.currency.iso_code }}
-                      {{ country.currency.symbol }})
-                    </option>
-                  {%- endfor -%}
-                </select>
-                {% render 'icon-caret' %}
-              </div>
-              <button class="button button--tertiary">{{ 'localization.update_country' | t }}</button>
-            {%- endform -%}
-          </noscript>
-          <localization-form>
-            {%- form 'localization', id: 'FooterCountryForm', class: 'localization-form' -%}
-              <div class="no-js-hidden">
-                <h2 class="caption-large text-body" id="FooterCountryLabel">{{ 'localization.country_label' | t }}</h2>
-                {%- render 'country-localization', localPosition: 'FooterCountry' -%}
-              </div>
-            {%- endform -%}
-          </localization-form>
-        {%- endif -%}
-
-        {%- if section.settings.enable_language_selector and localization.available_languages.size > 1 -%}
-          <noscript>
-            {%- form 'localization', id: 'FooterLanguageFormNoScript', class: 'localization-form' -%}
-              <div class="localization-form__select">
-                <h2 class="visually-hidden" id="FooterLanguageLabelNoScript">
-                  {{ 'localization.language_label' | t }}
-                </h2>
-                <select
-                  class="localization-selector link"
-                  name="locale_code"
-                  aria-labelledby="FooterLanguageLabelNoScript"
-                >
-                  {%- for language in localization.available_languages -%}
-                    <option
-                      value="{{ language.iso_code }}"
-                      lang="{{ language.iso_code }}"
-                      {%- if language.iso_code == localization.language.iso_code %}
-                        selected
-                      {% endif %}
-                    >
-                      {{ language.endonym_name | capitalize }}
-                    </option>
-                  {%- endfor -%}
-                </select>
-                {% render 'icon-caret' %}
-              </div>
-              <button class="button button--tertiary">{{ 'localization.update_language' | t }}</button>
-            {%- endform -%}
-          </noscript>
-
-          <localization-form>
-            {%- form 'localization', id: 'FooterLanguageForm', class: 'localization-form' -%}
-              <div class="no-js-hidden">
-                <h2 class="caption-large text-body" id="FooterLanguageLabel">
-                  {{ 'localization.language_label' | t }}
-                </h2>
-                {%- render 'language-localization', localPosition: 'FooterLanguage' -%}
-              </div>
-            {%- endform -%}
-          </localization-form>
-        {%- endif -%}
-      </div>
-      <div class="footer__column footer__column--info">
-        {%- if section.settings.payment_enable -%}
-          <div class="footer__payment">
-            <span class="visually-hidden">{{ 'sections.footer.payment' | t }}</span>
-            <ul class="list list-payment" role="list">
-              {%- for type in shop.enabled_payment_types -%}
-                <li class="list-payment__item">
-                  {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}
-                </li>
-              {%- endfor -%}
-            </ul>
-          </div>
-        {%- endif -%}
-      </div>
-    </div>
-    <div class="footer__content-bottom-wrapper page-width{% if section.settings.enable_country_selector == false and section.settings.enable_language_selector == false %} footer__content-bottom-wrapper--center{% endif %}">
-      <div class="footer__copyright caption">
-        <small class="copyright__content"
-          >&copy; {{ 'now' | date: '%Y' }}, {{ shop.name | link_to: routes.root_url -}}
-        </small>
-        <small class="copyright__content">{{ powered_by_link }}</small>
-        {%- if section.settings.show_policy -%}
-          <ul class="policies list-unstyled">
-            {%- for policy in shop.policies -%}
-              {%- if policy != blank -%}
+            <ul class="naija-footer__social-list" role="list">
+              {%- if settings.social_instagram_link != blank -%}
                 <li>
-                  <small class="copyright__content"
-                    ><a href="{{ policy.url }}">{{ policy.title }}</a></small
-                  >
+                  <a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener noreferrer" aria-label="{{ 'general.social.links.instagram' | t }}" class="naija-footer__social-link">
+                    {%- render 'icon-instagram' -%}
+                  </a>
                 </li>
               {%- endif -%}
-            {%- endfor -%}
-          </ul>
+              {%- if settings.social_facebook_link != blank -%}
+                <li>
+                  <a href="{{ settings.social_facebook_link }}" target="_blank" rel="noopener noreferrer" aria-label="{{ 'general.social.links.facebook' | t }}" class="naija-footer__social-link">
+                    {%- render 'icon-facebook' -%}
+                  </a>
+                </li>
+              {%- endif -%}
+              {%- if settings.social_youtube_link != blank -%}
+                <li>
+                  <a href="{{ settings.social_youtube_link }}" target="_blank" rel="noopener noreferrer" aria-label="{{ 'general.social.links.youtube' | t }}" class="naija-footer__social-link">
+                    {%- render 'icon-youtube' -%}
+                  </a>
+                </li>
+              {%- endif -%}
+              {%- if settings.social_whatsapp_link != blank -%}
+                <li>
+                  <a href="{{ settings.social_whatsapp_link }}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="naija-footer__social-link">
+                    {%- render 'icon-whatsapp' -%}
+                  </a>
+                </li>
+              {%- endif -%}
+              {%- if settings.social_tiktok_link != blank -%}
+                <li>
+                  <a href="{{ settings.social_tiktok_link }}" target="_blank" rel="noopener noreferrer" aria-label="{{ 'general.social.links.tiktok' | t }}" class="naija-footer__social-link">
+                    {%- render 'icon-tiktok' -%}
+                  </a>
+                </li>
+              {%- endif -%}
+              {%- if settings.social_twitter_link != blank -%}
+                <li>
+                  <a href="{{ settings.social_twitter_link }}" target="_blank" rel="noopener noreferrer" aria-label="{{ 'general.social.links.twitter' | t }}" class="naija-footer__social-link">
+                    {%- render 'icon-twitter' -%}
+                  </a>
+                </li>
+              {%- endif -%}
+              {%- if settings.social_pinterest_link != blank -%}
+                <li>
+                  <a href="{{ settings.social_pinterest_link }}" target="_blank" rel="noopener noreferrer" aria-label="{{ 'general.social.links.pinterest' | t }}" class="naija-footer__social-link">
+                    {%- render 'icon-pinterest' -%}
+                  </a>
+                </li>
+              {%- endif -%}
+              {%- if settings.social_snapchat_link != blank -%}
+                <li>
+                  <a href="{{ settings.social_snapchat_link }}" target="_blank" rel="noopener noreferrer" aria-label="{{ 'general.social.links.snapchat' | t }}" class="naija-footer__social-link">
+                    {%- render 'icon-snapchat' -%}
+                  </a>
+                </li>
+              {%- endif -%}
+              {%- if settings.social_tumblr_link != blank -%}
+                <li>
+                  <a href="{{ settings.social_tumblr_link }}" target="_blank" rel="noopener noreferrer" aria-label="{{ 'general.social.links.tumblr' | t }}" class="naija-footer__social-link">
+                    {%- render 'icon-tumblr' -%}
+                  </a>
+                </li>
+              {%- endif -%}
+              {%- if settings.social_vimeo_link != blank -%}
+                <li>
+                  <a href="{{ settings.social_vimeo_link }}" target="_blank" rel="noopener noreferrer" aria-label="{{ 'general.social.links.vimeo' | t }}" class="naija-footer__social-link">
+                    {%- render 'icon-vimeo' -%}
+                  </a>
+                </li>
+              {%- endif -%}
+            </ul>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if show_utility_row -%}
+        <div class="naija-footer__utility-row">
+          <div class="footer__localization isolate">
+            {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
+              <localization-form>
+                {%- form 'localization', id: 'FooterCountryForm', class: 'localization-form' -%}
+                  <div class="no-js-hidden">
+                    <h2 class="caption-large text-body" id="FooterCountryLabel">{{ 'localization.country_label' | t }}</h2>
+                    {%- render 'country-localization', localPosition: 'FooterCountry' -%}
+                  </div>
+                {%- endform -%}
+              </localization-form>
+            {%- endif -%}
+
+            {%- if section.settings.enable_language_selector and localization.available_languages.size > 1 -%}
+              <localization-form>
+                {%- form 'localization', id: 'FooterLanguageForm', class: 'localization-form' -%}
+                  <div class="no-js-hidden">
+                    <h2 class="caption-large text-body" id="FooterLanguageLabel">{{ 'localization.language_label' | t }}</h2>
+                    {%- render 'language-localization', localPosition: 'FooterLanguage' -%}
+                  </div>
+                {%- endform -%}
+              </localization-form>
+            {%- endif -%}
+          </div>
+
+          {%- if section.settings.payment_enable -%}
+            <div class="footer__payment">
+              <span class="visually-hidden">{{ 'sections.footer.payment' | t }}</span>
+              <ul class="list list-payment" role="list">
+                {%- for type in shop.enabled_payment_types -%}
+                  <li class="list-payment__item">
+                    {{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      <div class="naija-footer__bottom-row">
+        <div class="naija-footer__copyright-group">
+          <p class="naija-footer__copyright">
+            {%- if section.settings.copyright_text != blank -%}
+              {{ section.settings.copyright_text | escape }}
+            {%- else -%}
+              &copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}. All rights reserved.
+            {%- endif -%}
+          </p>
+          {%- if section.settings.show_powered_by -%}
+            <small class="naija-footer__copyright">{{ powered_by_link }}</small>
+          {%- endif -%}
+          {%- if section.settings.show_policy -%}
+            <ul class="naija-footer__policies">
+              {%- for policy in shop.policies -%}
+                {%- if policy != blank -%}
+                  <li>
+                    <a href="{{ policy.url }}">{{ policy.title }}</a>
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+
+        {%- if section.settings.tagline != blank -%}
+          <p class="naija-footer__tagline">{{ section.settings.tagline | escape }}</p>
         {%- endif -%}
       </div>
     </div>
@@ -381,13 +466,13 @@
     },
     {
       "type": "link_list",
-      "name": "t:sections.footer.blocks.link_list.name",
+      "name": "Menu column",
       "settings": [
         {
-          "type": "inline_richtext",
+          "type": "text",
           "id": "heading",
-          "default": "Quick links",
-          "label": "t:sections.footer.blocks.link_list.settings.heading.label"
+          "default": "Important Links",
+          "label": "Column heading"
         },
         {
           "type": "link_list",
@@ -399,23 +484,44 @@
       ]
     },
     {
-      "type": "brand_information",
-      "name": "t:sections.footer.blocks.brand_information.name",
+      "type": "support",
+      "name": "Support details",
+      "limit": 1,
       "settings": [
         {
-          "type": "paragraph",
-          "content": "t:sections.footer.blocks.brand_information.settings.paragraph.content"
+          "type": "text",
+          "id": "heading",
+          "default": "Support",
+          "label": "Column heading"
         },
         {
-          "type": "header",
-          "content": "t:sections.footer.blocks.brand_information.settings.header__1.content"
+          "type": "text",
+          "id": "contact_label",
+          "default": "Contact Us",
+          "label": "Top link label (leave blank to hide)"
         },
         {
-          "type": "checkbox",
-          "id": "show_social",
-          "default": true,
-          "label": "t:sections.footer.blocks.brand_information.settings.show_social.label",
-          "info": "t:sections.footer.blocks.brand_information.settings.show_social.info"
+          "type": "url",
+          "id": "contact_url",
+          "label": "Top link URL"
+        },
+        {
+          "type": "text",
+          "id": "phone",
+          "default": "1800-425-5191",
+          "label": "Phone number"
+        },
+        {
+          "type": "text",
+          "id": "email",
+          "default": "info@naijaorganics.in",
+          "label": "Email address"
+        },
+        {
+          "type": "text",
+          "id": "address",
+          "default": "Ankola, Karnataka",
+          "label": "Address / location"
         }
       ]
     },
@@ -424,7 +530,7 @@
       "name": "t:sections.footer.blocks.text.name",
       "settings": [
         {
-          "type": "inline_richtext",
+          "type": "text",
           "id": "heading",
           "default": "Heading",
           "label": "t:sections.footer.blocks.text.settings.heading.label"
@@ -434,6 +540,16 @@
           "id": "subtext",
           "default": "<p>Share contact information, store details, and brand content with your customers.</p>",
           "label": "t:sections.footer.blocks.text.settings.subtext.label"
+        }
+      ]
+    },
+    {
+      "type": "brand_information",
+      "name": "t:sections.footer.blocks.brand_information.name",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "t:sections.footer.blocks.brand_information.settings.paragraph.content"
         }
       ]
     },
@@ -455,26 +571,6 @@
           "unit": "px",
           "label": "Image width",
           "default": 100
-        },
-        {
-          "type": "select",
-          "id": "alignment",
-          "label": "Image alignment on large screen",
-          "options": [
-            {
-              "value": "",
-              "label": "Left"
-            },
-            {
-              "value": "center",
-              "label": "Center"
-            },
-            {
-              "value": "right",
-              "label": "Right"
-            }
-          ],
-          "default": "center"
         }
       ]
     }
@@ -484,7 +580,29 @@
       "type": "color_scheme",
       "id": "color_scheme",
       "label": "t:sections.all.colors.label",
-      "default": "scheme-1"
+      "default": "scheme-2"
+    },
+    {
+      "type": "header",
+      "content": "Botanical styling"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arch",
+      "default": true,
+      "label": "Show curved arch & sprout badge"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_botanical_art",
+      "default": true,
+      "label": "Show side botanical illustrations"
+    },
+    {
+      "type": "text",
+      "id": "watermark_text",
+      "default": "Naija ORGANICS",
+      "label": "Background watermark text"
     },
     {
       "type": "header",
@@ -498,10 +616,40 @@
       "label": "t:sections.footer.settings.newsletter_enable.label"
     },
     {
+      "type": "text",
+      "id": "newsletter_eyebrow",
+      "default": "Join the Small-Batch List",
+      "label": "Newsletter eyebrow"
+    },
+    {
       "type": "inline_richtext",
       "id": "newsletter_heading",
-      "default": "Subscribe to our emails",
+      "default": "Notes from the Apothecary",
       "label": "t:sections.footer.settings.newsletter_heading.label"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_subtitle",
+      "default": "Early access to fresh batches, zero spam.",
+      "label": "Newsletter subtitle"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_placeholder",
+      "default": "Enter your email address",
+      "label": "Email input placeholder"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_button_label",
+      "default": "Subscribe to the Small-Batch List",
+      "label": "Submit button accessible label"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_success_text",
+      "default": "Subscribed to the Small-Batch List",
+      "label": "Success message"
     },
     {
       "type": "header",
@@ -511,13 +659,13 @@
     {
       "type": "checkbox",
       "id": "enable_follow_on_shop",
-      "default": true,
+      "default": false,
       "label": "t:sections.footer.settings.enable_follow_on_shop.label"
     },
     {
       "type": "header",
       "content": "t:sections.footer.settings.header__2.content",
-      "info": "t:sections.footer.settings.header__2.info"
+      "info": "Social icons only display when both this toggle is on and at least one link is set in Theme settings > Social media."
     },
     {
       "type": "checkbox",
@@ -527,13 +675,53 @@
     },
     {
       "type": "header",
+      "content": "Brand wordmark & bottom bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_brand_wordmark",
+      "default": true,
+      "label": "Show brand wordmark"
+    },
+    {
+      "type": "text",
+      "id": "brand_wordmark_title",
+      "default": "Naija",
+      "label": "Wordmark primary text"
+    },
+    {
+      "type": "text",
+      "id": "brand_wordmark_subtitle",
+      "default": "ORGANICS",
+      "label": "Wordmark subtitle"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "default": "© 2026 Naija Organics. All rights reserved.",
+      "label": "Copyright text"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_powered_by",
+      "default": false,
+      "label": "Show Powered by Shopify link"
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "default": "Where Nature meets Nurture",
+      "label": "Right-side italic tagline"
+    },
+    {
+      "type": "header",
       "content": "t:sections.footer.settings.header__3.content",
       "info": "t:sections.footer.settings.header__4.info"
     },
     {
       "type": "checkbox",
       "id": "enable_country_selector",
-      "default": true,
+      "default": false,
       "label": "t:sections.footer.settings.enable_country_selector.label"
     },
     {
@@ -544,7 +732,7 @@
     {
       "type": "checkbox",
       "id": "enable_language_selector",
-      "default": true,
+      "default": false,
       "label": "t:sections.footer.settings.enable_language_selector.label"
     },
     {
@@ -554,7 +742,7 @@
     {
       "type": "checkbox",
       "id": "payment_enable",
-      "default": true,
+      "default": false,
       "label": "t:sections.footer.settings.payment_enable.label"
     },
     {
@@ -567,6 +755,34 @@
       "id": "show_policy",
       "default": false,
       "label": "t:sections.footer.settings.show_policy.label"
+    },
+    {
+      "type": "header",
+      "content": "Typography (Brand Guide)"
+    },
+    {
+      "type": "select",
+      "id": "heading_font",
+      "label": "Heading font",
+      "options": [
+        { "value": "global", "label": "Use Theme Settings" },
+        { "value": "cormorant_garamond", "label": "Cormorant Garamond (Serif)" },
+        { "value": "poppins", "label": "Poppins (Sans)" },
+        { "value": "theme_default", "label": "Theme Header Font" }
+      ],
+      "default": "global"
+    },
+    {
+      "type": "select",
+      "id": "body_font",
+      "label": "Body font",
+      "options": [
+        { "value": "global", "label": "Use Theme Settings" },
+        { "value": "poppins", "label": "Poppins (Sans)" },
+        { "value": "cormorant_garamond", "label": "Cormorant Garamond (Serif)" },
+        { "value": "theme_default", "label": "Theme Body Font" }
+      ],
+      "default": "global"
     },
     {
       "type": "header",
@@ -594,7 +810,7 @@
       "step": 4,
       "unit": "px",
       "label": "t:sections.all.padding.padding_top",
-      "default": 36
+      "default": 28
     },
     {
       "type": "range",
@@ -604,16 +820,25 @@
       "step": 4,
       "unit": "px",
       "label": "t:sections.all.padding.padding_bottom",
-      "default": 36
+      "default": 24
     }
   ],
   "default": {
     "blocks": [
       {
-        "type": "link_list"
+        "type": "link_list",
+        "settings": {
+          "heading": "Important Links"
+        }
       },
       {
-        "type": "text"
+        "type": "link_list",
+        "settings": {
+          "heading": "Information"
+        }
+      },
+      {
+        "type": "support"
       }
     ]
   }

@@ -1,0 +1,469 @@
+{{ 'naija-pages.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .naija-contact-{{ section.id }} .naija-page-body {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .naija-contact-{{ section.id }} .naija-page-body {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section
+  class="naija-page-section naija-contact-{{ section.id }}"
+  style="{% render 'naija-pdp-fonts', section: section %}"
+>
+  <header class="naija-page-hero">
+    <div class="naija-page-container">
+      {%- if section.settings.show_breadcrumb -%}
+        <div class="naija-page-hero__nav">
+          <a href="{{ routes.root_url }}" class="naija-page-hero__back">
+            <span>&larr;</span>
+            <span>Back to Storefront</span>
+          </a>
+          <nav aria-label="Breadcrumb" class="naija-page-hero__breadcrumb">
+            <a href="{{ routes.root_url }}">Home</a>
+            <span class="naija-page-hero__breadcrumb-sep">/</span>
+            <span class="naija-page-hero__breadcrumb-current">
+              {{ section.settings.heading | default: page.title | escape }}
+            </span>
+          </nav>
+        </div>
+      {%- endif -%}
+
+      <div class="naija-page-hero__copy">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="naija-page-hero__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h1 class="naija-page-hero__title">
+          {{ section.settings.heading | default: page.title | escape }}
+        </h1>
+        {%- if section.settings.subtitle != blank -%}
+          <p class="naija-page-hero__subtitle">{{ section.settings.subtitle | escape }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  </header>
+
+  <div class="naija-page-container naija-page-body">
+    <div class="naija-contact-grid">
+      {%- if section.blocks.size > 0 -%}
+        <div class="naija-contact-info-card">
+          {%- for block in section.blocks -%}
+            <div class="naija-contact-info-item" {{ block.shopify_attributes }}>
+              <span class="naija-icon-badge">
+                {% render 'naija-icon', name: block.settings.icon %}
+              </span>
+              <div>
+                {%- if block.settings.label != blank -%}
+                  <p class="naija-contact-info-label">{{ block.settings.label | escape }}</p>
+                {%- endif -%}
+
+                {%- if block.settings.value != blank -%}
+                  {%- case block.settings.link_type -%}
+                    {%- when 'tel' -%}
+                      <a href="tel:{{ block.settings.value | remove: ' ' }}" class="naija-contact-info-link">
+                        {{ block.settings.value | escape }}
+                      </a>
+                    {%- when 'mailto' -%}
+                      <a href="mailto:{{ block.settings.value | strip }}" class="naija-contact-info-link">
+                        {{ block.settings.value | escape }}
+                      </a>
+                    {%- when 'url' -%}
+                      {%- if block.settings.link_url != blank -%}
+                        <a href="{{ block.settings.link_url }}" class="naija-contact-info-link">
+                          {{ block.settings.value | escape }}
+                        </a>
+                      {%- else -%}
+                        <p class="naija-contact-info-text">{{ block.settings.value | escape }}</p>
+                      {%- endif -%}
+                    {%- else -%}
+                      <p class="naija-contact-info-text">{{ block.settings.value | escape }}</p>
+                  {%- endcase -%}
+                {%- endif -%}
+
+                {%- if block.settings.subtext != blank -%}
+                  <p class="naija-contact-info-sub">{{ block.settings.subtext | escape }}</p>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      <div class="naija-contact-form-card">
+        {%- form 'contact', id: 'NaijaContactForm', class: 'naija-contact-form' -%}
+          {%- if form.posted_successfully? -%}
+            <div class="naija-contact-success" tabindex="-1" autofocus>
+              {% render 'naija-icon', name: 'check_circle', class: 'naija-contact-success__icon' %}
+              <h2 class="naija-contact-success__title">
+                {{ section.settings.success_heading | default: 'Thank You' | escape }}
+              </h2>
+              <p class="naija-contact-success__body">
+                {{ section.settings.success_message | default: "Your message has been sent to our care team. We'll reply within 1 business day." | escape }}
+              </p>
+            </div>
+          {%- else -%}
+            {%- if section.settings.form_heading != blank -%}
+              <h2 class="naija-contact-form__heading">{{ section.settings.form_heading | escape }}</h2>
+            {%- endif -%}
+
+            {%- if form.errors -%}
+              <div class="naija-contact-error" role="alert" tabindex="-1" autofocus>
+                {{ form.errors | default_errors }}
+              </div>
+            {%- endif -%}
+
+            <div class="naija-contact-form__row">
+              <div>
+                <label class="naija-contact-field__label" for="NaijaContact-name-{{ section.id }}">
+                  {{ section.settings.name_label | default: 'Your Name' | escape }}
+                </label>
+                <input
+                  id="NaijaContact-name-{{ section.id }}"
+                  type="text"
+                  name="contact[name]"
+                  autocomplete="name"
+                  required
+                  value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+                  placeholder="{{ section.settings.name_placeholder | default: 'Ananya Rao' | escape }}"
+                  class="naija-contact-field__control"
+                >
+              </div>
+
+              <div>
+                <label class="naija-contact-field__label" for="NaijaContact-email-{{ section.id }}">
+                  {{ section.settings.email_label | default: 'Email Address' | escape }}
+                </label>
+                <input
+                  id="NaijaContact-email-{{ section.id }}"
+                  type="email"
+                  name="contact[email]"
+                  autocomplete="email"
+                  spellcheck="false"
+                  autocapitalize="off"
+                  required
+                  value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+                  placeholder="{{ section.settings.email_placeholder | default: 'ananya@example.com' | escape }}"
+                  class="naija-contact-field__control"
+                >
+              </div>
+            </div>
+
+            {%- if section.settings.show_topic and section.settings.topic_options != blank -%}
+              {%- assign topics = section.settings.topic_options | newline_to_br | split: '<br />' -%}
+              <div>
+                <label class="naija-contact-field__label" for="NaijaContact-topic-{{ section.id }}">
+                  {{ section.settings.topic_label | default: 'Topic' | escape }}
+                </label>
+                <select
+                  id="NaijaContact-topic-{{ section.id }}"
+                  name="contact[Topic]"
+                  class="naija-contact-field__control"
+                >
+                  {%- for topic in topics -%}
+                    {%- assign clean_topic = topic | strip -%}
+                    {%- if clean_topic != blank -%}
+                      <option value="{{ clean_topic | escape }}">{{ clean_topic | escape }}</option>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </select>
+              </div>
+            {%- endif -%}
+
+            <div>
+              <label class="naija-contact-field__label" for="NaijaContact-body-{{ section.id }}">
+                {{ section.settings.message_label | default: 'Message' | escape }}
+              </label>
+              <textarea
+                id="NaijaContact-body-{{ section.id }}"
+                name="contact[body]"
+                rows="4"
+                required
+                placeholder="{{ section.settings.message_placeholder | default: 'Include your Order ID (e.g. #NO-4821) if asking about an order...' | escape }}"
+                class="naija-contact-field__control"
+              >{%- if form.body -%}{{ form.body }}{%- endif -%}</textarea>
+            </div>
+
+            <button type="submit" class="naija-contact-form__submit">
+              {{ section.settings.button_label | default: 'Send Message →' | escape }}
+            </button>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Naija Contact Page",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Page header"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumb",
+      "default": false,
+      "label": "Show back button & breadcrumb"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "default": "Apothecary Care",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Contact Us",
+      "label": "Heading (uses page title if blank)"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "default": "Reach our small-batch team in Karnataka for order assistance, routine advice, or bulk enquiries.",
+      "label": "Subtitle"
+    },
+    {
+      "type": "header",
+      "content": "Contact form labels & inputs"
+    },
+    {
+      "type": "text",
+      "id": "form_heading",
+      "default": "Write to Our Care Team",
+      "label": "Form heading"
+    },
+    {
+      "type": "text",
+      "id": "name_label",
+      "default": "Your Name",
+      "label": "Name field label"
+    },
+    {
+      "type": "text",
+      "id": "name_placeholder",
+      "default": "Ananya Rao",
+      "label": "Name field placeholder"
+    },
+    {
+      "type": "text",
+      "id": "email_label",
+      "default": "Email Address",
+      "label": "Email field label"
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "default": "ananya@example.com",
+      "label": "Email field placeholder"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_topic",
+      "default": true,
+      "label": "Show topic dropdown"
+    },
+    {
+      "type": "text",
+      "id": "topic_label",
+      "default": "Topic",
+      "label": "Topic field label"
+    },
+    {
+      "type": "textarea",
+      "id": "topic_options",
+      "default": "Order & Delivery Support\nReturn or Damage Claim\nIngredient & Routine Advice\nBulk / Retail Enquiry",
+      "label": "Topic options (one per line)"
+    },
+    {
+      "type": "text",
+      "id": "message_label",
+      "default": "Message",
+      "label": "Message field label"
+    },
+    {
+      "type": "text",
+      "id": "message_placeholder",
+      "default": "Include your Order ID (e.g. #NO-4821) if asking about an order...",
+      "label": "Message field placeholder"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "default": "Send Message →",
+      "label": "Submit button text"
+    },
+    {
+      "type": "text",
+      "id": "success_heading",
+      "default": "Thank You",
+      "label": "Success heading"
+    },
+    {
+      "type": "textarea",
+      "id": "success_message",
+      "default": "Your note has been logged for our Ankola care desk (info@naijaorganics.in). We’ll reply within 1 business day.",
+      "label": "Success message"
+    },
+    {
+      "type": "header",
+      "content": "Typography (Brand Guide)"
+    },
+    {
+      "type": "select",
+      "id": "heading_font",
+      "label": "Heading font",
+      "options": [
+        { "value": "global", "label": "Use Theme Settings" },
+        { "value": "cormorant_garamond", "label": "Cormorant Garamond (Serif)" },
+        { "value": "poppins", "label": "Poppins (Sans)" },
+        { "value": "theme_default", "label": "Theme Header Font" }
+      ],
+      "default": "global"
+    },
+    {
+      "type": "select",
+      "id": "body_font",
+      "label": "Body font",
+      "options": [
+        { "value": "global", "label": "Use Theme Settings" },
+        { "value": "poppins", "label": "Poppins (Sans)" },
+        { "value": "cormorant_garamond", "label": "Cormorant Garamond (Serif)" },
+        { "value": "theme_default", "label": "Theme Body Font" }
+      ],
+      "default": "global"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 48
+    }
+  ],
+  "blocks": [
+    {
+      "type": "contact_info",
+      "name": "Contact info item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "phone", "label": "Phone" },
+            { "value": "mail", "label": "Email" },
+            { "value": "map_pin", "label": "Location pin" },
+            { "value": "clock", "label": "Clock" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "package", "label": "Package" }
+          ],
+          "default": "phone"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "default": "Toll-Free Care",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "value",
+          "default": "1800-425-5191",
+          "label": "Main value / address"
+        },
+        {
+          "type": "select",
+          "id": "link_type",
+          "label": "Link behavior",
+          "options": [
+            { "value": "none", "label": "Plain text" },
+            { "value": "tel", "label": "Phone link (tel:)" },
+            { "value": "mailto", "label": "Email link (mailto:)" },
+            { "value": "url", "label": "Custom URL" }
+          ],
+          "default": "tel"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Custom URL (only if Link behavior is Custom URL)"
+        },
+        {
+          "type": "text",
+          "id": "subtext",
+          "default": "Monday to Saturday • 9:30 AM – 6:30 PM IST",
+          "label": "Subtext"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Naija Contact Page",
+      "blocks": [
+        {
+          "type": "contact_info",
+          "settings": {
+            "icon": "phone",
+            "label": "Toll-Free Care",
+            "value": "1800-425-5191",
+            "link_type": "tel",
+            "subtext": "Monday to Saturday • 9:30 AM – 6:30 PM IST"
+          }
+        },
+        {
+          "type": "contact_info",
+          "settings": {
+            "icon": "mail",
+            "label": "Email Support",
+            "value": "info@naijaorganics.in",
+            "link_type": "mailto",
+            "subtext": "Replies within 1 business day"
+          }
+        },
+        {
+          "type": "contact_info",
+          "settings": {
+            "icon": "map_pin",
+            "label": "Manufacturing Studio",
+            "value": "Prakruti Products Pvt. Ltd., Navagadde, Agsoor Village, Ankola-581314, Karnataka, India",
+            "link_type": "none",
+            "subtext": "Mfg License: AUS-725"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -82,4 +82,12 @@
       </a>
     </li>
   {%- endif -%}
+  {%- if settings.social_whatsapp_link != blank -%}
+    <li class="list-social__item">
+      <a href="{{ settings.social_whatsapp_link }}" class="link list-social__link" target="_blank" rel="noopener noreferrer">
+        {%- render 'icon-whatsapp' -%}
+        <span class="visually-hidden">WhatsApp</span>
+      </a>
+    </li>
+  {%- endif -%}
 </ul>

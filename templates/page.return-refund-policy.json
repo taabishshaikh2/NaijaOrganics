@@ -1,0 +1,101 @@
+{
+  "sections": {
+    "main": {
+      "type": "naija-policy-page",
+      "blocks": {
+        "card_1": {
+          "type": "highlight_card",
+          "settings": {
+            "icon": "package",
+            "title": "7-Day Sealed Return",
+            "detail": "Unopened items with original tamper-evident seals intact."
+          }
+        },
+        "card_2": {
+          "type": "highlight_card",
+          "settings": {
+            "icon": "refresh",
+            "title": "48-Hour Damage Claim",
+            "detail": "Fast replacement or refund for transit leakage or wrong SKU."
+          }
+        },
+        "card_3": {
+          "type": "highlight_card",
+          "settings": {
+            "icon": "clock",
+            "title": "5–7 Business Days",
+            "detail": "Refund credited promptly back to your original payment method."
+          }
+        },
+        "sec_1": {
+          "type": "policy_section",
+          "settings": {
+            "heading": "1. Return Eligibility Window",
+            "body": "<p>We accept returns on sealed, unused products within 7 days of delivery with all original tamper-evident seals, outer cartons, and batch labels intact.</p>"
+          }
+        },
+        "sec_2": {
+          "type": "policy_section",
+          "settings": {
+            "heading": "2. Damaged, Leaking, or Incorrect Items",
+            "body": "<p>If your parcel arrives damaged in transit or contains an incorrect item, share your Order ID and a clear parcel photo within 48 hours to info@naijaorganics.in or 1800-425-5191. We will arrange an immediate complimentary replacement or full refund.</p>"
+          }
+        },
+        "sec_3": {
+          "type": "policy_section",
+          "settings": {
+            "heading": "3. Non-Returnable Hygiene Exceptions",
+            "body": "<p>Because personal care formulas contain active plant extracts without harsh synthetic preservatives, opened pumps, broken bottle seals, or partially used soap bars cannot be restocked or refunded unless defective on arrival.</p>"
+          }
+        },
+        "sec_4": {
+          "type": "policy_section",
+          "settings": {
+            "heading": "4. Order Cancellations & Refund Timelines",
+            "body": "<p>Orders may be cancelled prior to dispatch from our Ankola facility. Approved refunds are processed back to the original payment method within 5–7 business days (UPI/cards/netbanking).</p>"
+          }
+        },
+        "sidebar_1": {
+          "type": "resolution_sidebar",
+          "settings": {
+            "heading": "How Resolutions Work",
+            "step_1": "Email your Order ID & photo within 48 hours for transit issues, or request return within 7 days.",
+            "step_2": "Our Ankola care desk verifies the claim within 1 business day.",
+            "step_3": "Pickup/replacement ships immediately or refund settles in 5–7 business days.",
+            "step_4": "",
+            "primary_label": "Initiate a Request",
+            "primary_link": "/pages/contact",
+            "secondary_label": "Track My Order",
+            "secondary_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "sec_1",
+        "sec_2",
+        "sec_3",
+        "sec_4",
+        "sidebar_1"
+      ],
+      "settings": {
+        "show_breadcrumb": false,
+        "eyebrow": "Policies & Legal",
+        "heading": "Return & Refund Policy",
+        "subtitle": "Transparent, fair resolutions when your parcel arrives damaged, incomplete, or sealed-unopened.",
+        "layout_mode": "with_steps_sidebar",
+        "toc_heading": "On This Page",
+        "toc_footer_text": "Effective 2026 • www.naijaorganics.in",
+        "heading_font": "global",
+        "body_font": "global",
+        "padding_top": 44,
+        "padding_bottom": 48
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
