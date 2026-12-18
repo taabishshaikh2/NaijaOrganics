@@ -42,10 +42,18 @@
   endif
 -%}
 
+{%- liquid
+  assign scheme_id = section.settings.color_scheme.id | default: section.settings.color_scheme
+  assign use_custom_scheme = false
+  if scheme_id != blank and scheme_id != 'scheme-2'
+    assign use_custom_scheme = true
+  endif
+-%}
+
 <footer
   id="footer"
-  class="naija-footer naija-footer-{{ section.id }}{% if section.settings.color_scheme != blank and section.settings.color_scheme != 'scheme-2' %} color-{{ section.settings.color_scheme }}{% endif %}"
-  style="{% render 'naija-pdp-fonts', section: section %}{% if section.settings.color_scheme != blank and section.settings.color_scheme != 'scheme-2' %} --naija-footer-bg: rgb(var(--color-background));{% endif %}"
+  class="naija-footer naija-footer-{{ section.id }}{% if use_custom_scheme %} color-{{ scheme_id }}{% endif %}"
+  style="{% render 'naija-pdp-fonts', section: section %}{% if use_custom_scheme %} --naija-footer-bg: rgb(var(--color-background));{% endif %}"
   aria-label="Site footer"
 >
   {%- if section.settings.show_arch -%}
